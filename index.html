@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="RAN — Record Am Now. Manage inventory, record sales, and get AI market insights using just your voice and camera. Built for Nigerian businesses."/>
+  <title>RAN — Record Am Now | Inventory & Business Intelligence for Nigerian SMEs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <link href="assets/css/ran.css" rel="stylesheet"/>
+  <link href="assets/css/landing.css" rel="stylesheet"/>
+  
+</head>
+<body>
+
+<!-- ════ NAVBAR ════ -->
+<nav class="site-nav" id="siteNav">
+  <div class="container">
+    <div class="d-flex align-items-center justify-content-between">
+      <a href="index.html" class="nav-brand">RAN <span>Record Am Now</span></a>
+
+      <div class="d-none d-lg-flex align-items-center gap-1">
+        <a href="#features"     class="nav-link-land">Features</a>
+        <a href="#how-it-works" class="nav-link-land">How It Works</a>
+        <a href="#preview"      class="nav-link-land">See the Platform</a>
+        <a href="#pricing"      class="nav-link-land">Pricing</a>
+        <a href="about.html"    class="nav-link-land">About</a>
+      </div>
+
+      <div class="d-flex align-items-center gap-2">
+        <a href="auth/login.html" class="d-none d-md-inline nav-link-land" style="font-size:.875rem;">Sign In</a>
+        <a href="auth/register.html" class="nav-link-land nav-cta">Get Started Free</a>
+        <button class="nav-hamburger d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" aria-label="Menu">
+          <i class="bi bi-list"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Off-canvas Mobile Menu -->
+<div class="offcanvas offcanvas-start offcanvas-nav" id="mobileMenu" tabindex="-1">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title"><i class="bi bi-grid-fill me-2"></i>Record Am Now</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <a href="#features"     class="oc-link" data-bs-dismiss="offcanvas"><i class="bi bi-lightning-charge-fill"></i> Features</a>
+    <a href="#how-it-works" class="oc-link" data-bs-dismiss="offcanvas"><i class="bi bi-signpost-2-fill"></i> How It Works</a>
+    <a href="#preview"      class="oc-link" data-bs-dismiss="offcanvas"><i class="bi bi-display-fill"></i> See the Platform</a>
+    <a href="#pricing"      class="oc-link" data-bs-dismiss="offcanvas"><i class="bi bi-tag-fill"></i> Pricing</a>
+    <a href="about.html"    class="oc-link"><i class="bi bi-info-circle-fill"></i> About RAN</a>
+    <hr class="oc-divider"/>
+    <a href="auth/login.html"  class="oc-link"><i class="bi bi-box-arrow-in-right"></i> Sign In</a>
+    <div class="mt-auto pt-3">
+      <a href="auth/register.html" class="btn-ran btn-ran-primary btn-ran-full" style="display:flex;justify-content:center;align-items:center;gap:.5rem;border-radius:25px;padding:.75rem;">
+        <i class="bi bi-rocket-takeoff-fill"></i> Create Free Account
+      </a>
+      <p class="text-center mt-2 mb-0" style="font-size:.73rem;color:#94a3b8;">No credit card required</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════ HERO ════ -->
+<section class="hero" id="top">
+  <div class="container">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-6" data-animate>
+        <div class="hero-eyebrow"><span class="hero-pulse"></span> Now live across Nigeria</div>
+        <h1>Run your business smarter — with just your <em>voice</em> and <em>camera</em></h1>
+        <p class="hero-desc">RAN is the first inventory management system built for Nigerian entrepreneurs. Snap a product to add it, speak a sale to record it — and receive your business intelligence on WhatsApp every morning.</p>
+        <div class="hero-btns">
+          <a href="auth/register.html" class="btn-hm"><i class="bi bi-rocket-takeoff-fill"></i> Start Free Today</a>
+          <a href="#how-it-works"      class="btn-hg"><i class="bi bi-play-circle"></i> See How It Works</a>
+        </div>
+        <div class="hero-stats">
+          <div><div class="hs-val">500+</div><div class="hs-lbl">Businesses Using RAN</div></div>
+          <div><div class="hs-val">₦2.5B</div><div class="hs-lbl">Transactions Recorded</div></div>
+          <div><div class="hs-val">98%</div><div class="hs-lbl">Would Recommend</div></div>
+        </div>
+      </div>
+
+      <div class="col-lg-6" data-animate>
+        <div class="hero-phone-wrap">
+          <div class="float-badge fb1"><i class="bi bi-mic-fill" style="color:var(--ran-primary)"></i><div><div style="font-size:.7rem;font-weight:800;">Voice Entry</div><div style="font-size:.63rem;color:#64748b;">Hands-free recording</div></div></div>
+          <div class="float-badge fb2"><i class="bi bi-whatsapp" style="color:#25d366"></i><div><div style="font-size:.7rem;font-weight:800;">WhatsApp Reports</div><div style="font-size:.63rem;color:#64748b;">Daily intelligence</div></div></div>
+          <div class="hero-phone">
+            <div class="hp-notch"></div>
+            <div class="hp-screen">
+              <div class="hp-bar"><div class="hp-bar-dot"></div><div class="hp-bar-dot"></div><div class="hp-bar-dot"></div><span class="hp-bar-lbl">RAN Cashier</span></div>
+              <div class="hp-body">
+                <div class="hp-search"><i class="bi bi-search" style="font-size:.52rem;color:#94a3b8;"></i> Search products...</div>
+                <div class="hp-prod"><div><div class="hp-prod-n">Samsung 43" TV</div><div class="hp-prod-p">4 in stock</div></div><div class="hp-prod-price">₦195K</div><div class="hp-prod-add">+Add</div></div>
+                <div class="hp-prod"><div><div class="hp-prod-n">LG Fridge 200L</div><div class="hp-prod-p">2 in stock</div></div><div class="hp-prod-price">₦320K</div><div class="hp-prod-add">+Add</div></div>
+                <div class="hp-prod"><div><div class="hp-prod-n">Haier AC 1.5HP</div><div class="hp-prod-p">3 in stock</div></div><div class="hp-prod-price">₦280K</div><div class="hp-prod-add">+Add</div></div>
+              </div>
+              <div class="hp-cart">
+                <div class="hp-cart-row"><div class="hp-cart-lbl">Cart Total (2 items)</div><div class="hp-cart-total">₦515,000</div></div>
+                <div class="hp-cart-btn">✓ Customer Has Paid — Approve Sale</div>
+              </div>
+            </div>
+          </div>
+          <div class="hero-phone-shadow"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════ TRUST BAR ════ -->
+<div class="trust-bar">
+  <div class="container">
+    <div class="d-flex flex-wrap align-items-center justify-content-center gap-2">
+      <span style="font-size:.76rem;font-weight:600;color:#94a3b8;white-space:nowrap;">Trusted by businesses in</span>
+      <span class="trust-tag"><i class="bi bi-geo-alt-fill"></i>Alaba International</span>
+      <span class="trust-tag"><i class="bi bi-geo-alt-fill"></i>Computer Village, Ikeja</span>
+      <span class="trust-tag"><i class="bi bi-geo-alt-fill"></i>Trade Fair Complex</span>
+      <span class="trust-tag"><i class="bi bi-geo-alt-fill"></i>Wuse Market, Abuja</span>
+      <span class="trust-tag"><i class="bi bi-geo-alt-fill"></i>Main Market, Onitsha</span>
+      <span class="trust-tag"><i class="bi bi-geo-alt-fill"></i>Ariaria Market, Aba</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════ PROBLEM ════ -->
+<section class="py-5" id="problem">
+  <div class="container py-4">
+    <div class="text-center mb-5" data-animate>
+      <div class="sec-eye">The Struggle is Real</div>
+      <h2 class="sec-h">Every day, Nigerian business owners face the same problems</h2>
+      <p class="sec-p mx-auto" style="max-width:580px;">Before RAN, most small businesses had no reliable way to know what they own, what they've sold, or what they owe in tax — because recording was just too hard.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3" data-animate><div class="prob-card"><span class="prob-icon">😓</span><h5 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem;">Stock disappears without records</h5><p style="font-size:.83rem;color:var(--ran-text-muted);margin:0;line-height:1.65;">Products come and go but nobody writes it down. You never know exactly what's in the warehouse, what's on display, or what's already sold to customers.</p></div></div>
+      <div class="col-md-6 col-lg-3" data-animate><div class="prob-card"><span class="prob-icon">⏱️</span><h5 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem;">Recording takes too long</h5><p style="font-size:.83rem;color:var(--ran-text-muted);margin:0;line-height:1.65;">Cashiers and sales staff won't stop to type product names and prices all day. If recording is hard, it doesn't happen — and your data becomes useless.</p></div></div>
+      <div class="col-md-6 col-lg-3" data-animate><div class="prob-card"><span class="prob-icon">📊</span><h5 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem;">Tax season is a disaster</h5><p style="font-size:.83rem;color:var(--ran-text-muted);margin:0;line-height:1.65;">No organised records means scrambling every quarter, expensive accountant fees, and the constant fear of FIRS penalties — all from completely avoidable problems.</p></div></div>
+      <div class="col-md-6 col-lg-3" data-animate><div class="prob-card"><span class="prob-icon">🔍</span><h5 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem;">No idea how you compare</h5><p style="font-size:.83rem;color:var(--ran-text-muted);margin:0;line-height:1.65;">You see other dealers moving products but you have no numbers. Are you gaining market share or losing ground? Without data, you're just guessing.</p></div></div>
+    </div>
+    <p class="text-center mt-5 fw-700" style="font-size:1.1rem;color:var(--ran-primary);" data-animate>RAN solves all four — in one simple tool.</p>
+  </div>
+</section>
+
+
+<!-- ════ FEATURES ════ -->
+<section class="feat-sec py-5" id="features">
+  <div class="container py-4">
+    <div class="text-center mb-5" data-animate>
+      <div class="sec-eye">What RAN Does</div>
+      <h2 class="sec-h">Everything your business needs, nothing it doesn't</h2>
+      <p class="sec-p mx-auto" style="max-width:580px;">Six core features designed to work together — from the moment a product arrives in your store to the moment it leaves with a customer.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4" data-animate><div class="feat-card"><div class="feat-icon"><i class="bi bi-mic-fill"></i></div><h5 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem;">Snap &amp; Voice Product Entry</h5><p style="font-size:.83rem;color:var(--ran-text-muted);margin:0;line-height:1.65;">Point your camera at a product, speak the price and quantity — done in 10 seconds. No typing, no forms. RAN understands Nigerian English, Pidgin, and number speech fluently.</p></div></div>
+      <div class="col-md-6 col-lg-4" data-animate><div class="feat-card"><div class="feat-icon"><i class="bi bi-cart3"></i></div><h5 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem;">Cashier Cart &amp; Instant Receipts</h5><p style="font-size:.83rem;color:var(--ran-text-muted);margin:0;line-height:1.65;">Cashier adds items, customer pays, one tap records the sale. Receipt sent to the customer's WhatsApp or email instantly. Zero training needed — if they can use a phone, they can use this.</p></div></div>
+      <div class="col-md-6 col-lg-4" data-animate><div class="feat-card"><div class="feat-icon"><i class="bi bi-arrow-left-right"></i></div><h5 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem;">Full Inventory Journey Tracking</h5><p style="font-size:.83rem;color:var(--ran-text-muted);margin:0;line-height:1.65;">Track every unit: Order Placed → Warehouse → Showroom → Sold. Spot delivery discrepancies instantly, get low-stock alerts before you run out, and always know where every unit is.</p></div></div>
+      <div class="col-md-6 col-lg-4" data-animate><div class="feat-card"><div class="feat-icon"><i class="bi bi-whatsapp"></i></div><h5 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem;">WhatsApp Business Intelligence</h5><p style="font-size:.83rem;color:var(--ran-text-muted);margin:0;line-height:1.65;">Every morning, RAN delivers your store summary to WhatsApp — revenue, top products, stock alerts, best cashier. Ask questions in plain English and get instant answers from your own data.</p></div></div>
+      <div class="col-md-6 col-lg-4" data-animate><div class="feat-card"><div class="feat-icon"><i class="bi bi-graph-up-arrow"></i></div><h5 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem;">Market Share &amp; Competitor Intel</h5><p style="font-size:.83rem;color:var(--ran-text-muted);margin:0;line-height:1.65;">See your exact percentage of the market. "Samsung TVs: 246 sold across the market this week — you sold 44, that's 17.9%." AI tells you which products are underperforming and exactly what to do.</p></div></div>
+      <div class="col-md-6 col-lg-4" data-animate><div class="feat-card"><div class="feat-icon"><i class="bi bi-file-earmark-text"></i></div><h5 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem;">Automatic Nigerian Tax Reports</h5><p style="font-size:.83rem;color:var(--ran-text-muted);margin:0;line-height:1.65;">PITA and CITA tax obligations calculated automatically from your daily activity. One tap generates an audit-ready PDF for any date range — no accountant needed for the numbers.</p></div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════ HOW IT WORKS ════ -->
+<section class="py-5 bg-white" id="how-it-works">
+  <div class="container py-4">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-5" data-animate>
+        <div class="sec-eye">Getting Started</div>
+        <h2 class="sec-h">Up and running in under 5 minutes</h2>
+        <p class="sec-p mb-5">No installation, no IT setup, no training manual. If your staff can use WhatsApp, they can use RAN from day one.</p>
+        <div class="hiw-step mb-2"><div class="hiw-num">1</div><h5 style="font-size:1rem;font-weight:700;margin-bottom:.4rem;">Sign up and choose your mode</h5><p style="font-size:.84rem;color:var(--ran-text-muted);margin:0;line-height:1.65;">Tell us if you run solo or have a team. RAN sets up your entire workspace — inventory, staff roles, and tax settings — based on your answer. Takes 3 minutes.</p></div>
+        <div class="hiw-connector"></div>
+        <div class="hiw-step mb-2"><div class="hiw-num">2</div><h5 style="font-size:1rem;font-weight:700;margin-bottom:.4rem;">Snap your products or speak to add them</h5><p style="font-size:.84rem;color:var(--ran-text-muted);margin:0;line-height:1.65;">Point your camera at each product, speak the price and quantity. Your cashiers start recording sales the same day. No training session, no printed manual, no confusion.</p></div>
+        <div class="hiw-connector"></div>
+        <div class="hiw-step"><div class="hiw-num">3</div><h5 style="font-size:1rem;font-weight:700;margin-bottom:.4rem;">Watch your business intelligence build up</h5><p style="font-size:.84rem;color:var(--ran-text-muted);margin:0;line-height:1.65;">Every sale, expense, and stock movement is recorded automatically. Tax calculates itself. Your WhatsApp brief arrives every morning. Your market position updates every week.</p></div>
+      </div>
+
+      <div class="col-lg-7" data-animate>
+        <div class="row g-3">
+          <div class="col-12">
+            <div style="background:linear-gradient(135deg,var(--ran-primary),#0d7a4e);border-radius:16px;padding:1.75rem;color:#fff;display:flex;align-items:center;gap:1.25rem;">
+              <div style="width:56px;height:56px;background:rgba(255,255,255,.15);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;">🎤</div>
+              <div><div style="font-weight:700;font-size:.95rem;margin-bottom:.3rem;">Say "ninety-five thousand" → RAN writes ₦95,000</div><div style="font-size:.82rem;opacity:.82;">Our AI understands Nigerian English, Pidgin, and mixed-language speech. You speak naturally — it records precisely. No correction needed.</div></div>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div style="background:#fff;border:1.5px solid var(--ran-border);border-radius:14px;padding:1.5rem;height:100%;">
+              <div style="font-size:1.5rem;margin-bottom:.75rem;">📦</div>
+              <div style="font-weight:700;font-size:.9rem;margin-bottom:.4rem;">Stock always accurate</div>
+              <div style="font-size:.82rem;color:#64748b;line-height:1.65;">Every sale reduces stock automatically. Every delivery is confirmed by your store keeper. Every unit is always accounted for — no physical count needed.</div>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div style="background:#fff;border:1.5px solid var(--ran-border);border-radius:14px;padding:1.5rem;height:100%;">
+              <div style="font-size:1.5rem;margin-bottom:.75rem;">🧾</div>
+              <div style="font-weight:700;font-size:.9rem;margin-bottom:.4rem;">Tax done automatically</div>
+              <div style="font-size:.82rem;color:#64748b;line-height:1.65;">Nigerian PITA and CITA brackets calculated in the background every day. Tax report ready anytime — no accountant, no spreadsheets, no last-minute panic.</div>
+            </div>
+          </div>
+          <div class="col-12">
+            <div style="background:var(--ran-bg);border:1.5px solid var(--ran-border);border-radius:14px;padding:1.25rem;display:flex;align-items:center;gap:1rem;">
+              <div style="width:44px;height:44px;background:#25d366;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;">💬</div>
+              <div><div style="font-weight:700;font-size:.85rem;margin-bottom:.2rem;">WhatsApp message at 7:30am every morning:</div><div style="font-size:.8rem;color:#475569;font-style:italic;">"Good morning Ade! Yesterday: ₦640,000 sales. Alert: Samsung TV — 2 units left. Top cashier: Chidi — ₦380K."</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════ PLATFORM PREVIEW (Device Mockups) ════ -->
+<section class="dev-sec py-5" id="preview">
+  <div class="container py-4">
+    <div class="text-center mb-5" data-animate>
+      <div class="sec-eye dev-eye">See the Platform</div>
+      <h2 class="sec-h dev-h">This is exactly what your team will see</h2>
+      <p class="sec-p dev-p mx-auto" style="max-width:560px;">The manager gets the full picture on desktop. Cashiers, store keepers, and sales reps each see a clean, role-specific screen built for their phone.</p>
+    </div>
+
+    <!-- Laptop: Manager Dashboard -->
+    <div data-animate style="margin-bottom:3rem;">
+      <div class="text-center mb-3">
+        <span style="background:rgba(255,255,255,.1);color:rgba(255,255,255,.82);font-size:.76rem;font-weight:600;padding:.35rem 1rem;border-radius:20px;display:inline-block;">
+          <i class="bi bi-display"></i> &nbsp; Manager Dashboard — Desktop View
+        </span>
+      </div>
+      <div class="device-laptop">
+        <div class="d-lid">
+          <div class="d-screen">
+            <div class="m-dash">
+              <div class="m-sb">
+                <div class="m-sb-brand"><div style="width:12px;height:12px;background:rgba(255,255,255,.75);border-radius:2px;"></div></div>
+                <div class="m-sb-ic on"><i class="bi bi-speedometer2"></i></div>
+                <div class="m-sb-ic"><i class="bi bi-box-seam"></i></div>
+                <div class="m-sb-ic"><i class="bi bi-arrow-left-right"></i></div>
+                <div class="m-sb-ic"><i class="bi bi-receipt"></i></div>
+                <div class="m-sb-ic"><i class="bi bi-people"></i></div>
+                <div class="m-sb-ic"><i class="bi bi-wallet2"></i></div>
+                <div class="m-sb-ic"><i class="bi bi-graph-up-arrow"></i></div>
+              </div>
+              <div class="m-main">
+                <div class="m-top">
+                  <div class="m-top-t">Store Overview — Ikeja Electronics Hub</div>
+                  <div class="m-top-s"></div>
+                  <div style="display:flex;gap:.3rem;align-items:center;flex-shrink:0;">
+                    <div style="width:14px;height:14px;background:var(--ran-bg);border-radius:50%;border:1px solid var(--ran-border);"></div>
+                    <div class="m-top-av"></div>
+                  </div>
+                </div>
+                <div class="m-body">
+                  <div class="m-sg">
+                    <div class="m-sc"><div class="m-sv">₦1.24M</div><div class="m-sl">Today Revenue</div></div>
+                    <div class="m-sc b"><div class="m-sv">18</div><div class="m-sl">Transactions</div></div>
+                    <div class="m-sc o"><div class="m-sv">₦8.2M</div><div class="m-sl">Warehouse</div></div>
+                    <div class="m-sc p"><div class="m-sv">74/100</div><div class="m-sl">Health Score</div></div>
+                  </div>
+                  <div class="m-tw">
+                    <div class="m-th-row"><div class="m-th">Staff Member</div><div class="m-th">Role</div><div class="m-th">Sales Today</div><div class="m-th">Status</div></div>
+                    <div class="m-tr"><div class="m-td">Chidi Okafor</div><div class="m-td">Cashier</div><div class="m-td">₦520,000</div><div class="m-td"><span class="m-badge">Active</span></div></div>
+                    <div class="m-tr"><div class="m-td">Emeka Johnson</div><div class="m-td">Store Keeper</div><div class="m-td">—</div><div class="m-td"><span class="m-badge">Active</span></div></div>
+                    <div class="m-tr"><div class="m-td">Tunde Fashola</div><div class="m-td">Sales Rep</div><div class="m-td">₦195,000</div><div class="m-td"><span class="m-badge">Active</span></div></div>
+                    <div class="m-tr"><div class="m-td">Ngozi Eze</div><div class="m-td">Cashier</div><div class="m-td">₦310,000</div><div class="m-td"><span class="m-badge">Active</span></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="d-base"></div>
+        <div class="d-foot"></div>
+        <div class="d-table"></div>
+      </div>
+    </div>
+
+    <!-- Three phone mockups — scroll-snap on mobile, side-by-side on desktop -->
+
+    <!-- Mobile swipe hint (hidden on desktop) -->
+    <div class="phones-hint d-md-none" data-animate>
+      <i class="bi bi-arrow-left-right"></i> Swipe to see each screen
+    </div>
+
+    <div class="phones-wrap" data-animate>
+
+      <!-- ── Phone 1: Cashier Cart ── -->
+      <div class="phone-slide">
+        <div class="phone-label"><i class="bi bi-phone"></i> Cashier Screen</div>
+        <div class="d-phone">
+          <div class="dp-notch"></div>
+          <div class="dp-screen" style="display:flex;flex-direction:column;">
+            <!-- header -->
+            <div style="background:var(--ran-primary);padding:.55rem .75rem;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;">
+              <div>
+                <div style="font-size:.6rem;font-weight:700;color:#fff;">New Sale</div>
+                <div style="font-size:.48rem;color:rgba(255,255,255,.65);">Cashier: Chidi Okafor</div>
+              </div>
+              <span style="background:rgba(255,255,255,.2);color:#fff;font-size:.5rem;padding:.15rem .5rem;border-radius:8px;font-weight:700;">2 in cart</span>
+            </div>
+            <!-- search -->
+            <div style="padding:.5rem .65rem .3rem;flex-shrink:0;">
+              <div style="background:#f1f5f9;border-radius:8px;padding:.3rem .5rem;font-size:.52rem;color:#94a3b8;display:flex;gap:.3rem;align-items:center;border:1px solid #e2e8f0;"><i class="bi bi-search" style="font-size:.5rem;"></i> Search products by name...</div>
+            </div>
+            <!-- products — scrollable middle area -->
+            <div style="padding:0 .65rem .4rem;flex:1;overflow:hidden;">
+              <div style="background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:.45rem .55rem;margin-bottom:.28rem;display:flex;justify-content:space-between;align-items:center;">
+                <div><div style="font-size:.55rem;font-weight:700;color:#1e293b;">Samsung 43" Smart TV</div><div style="font-size:.47rem;color:#94a3b8;">4 in stock · ₦195,000 each</div></div>
+                <div style="background:var(--ran-primary);color:#fff;font-size:.48rem;font-weight:700;padding:.18rem .42rem;border-radius:5px;white-space:nowrap;">+ Add</div>
+              </div>
+              <div style="background:#fff;border:1.5px solid var(--ran-primary);border-radius:8px;padding:.45rem .55rem;margin-bottom:.28rem;display:flex;justify-content:space-between;align-items:center;">
+                <div><div style="font-size:.55rem;font-weight:700;color:#1e293b;">LG Fridge 200L</div><div style="font-size:.47rem;color:#94a3b8;">2 in stock · ₦320,000 each</div></div>
+                <div style="display:flex;align-items:center;gap:.25rem;">
+                  <div style="font-size:.5rem;background:#f1f5f9;border-radius:4px;padding:.1rem .3rem;font-weight:700;">×1</div>
+                  <div style="font-size:.5rem;font-weight:800;color:var(--ran-primary);">₦320K</div>
+                </div>
+              </div>
+              <div style="background:#fff;border:1.5px solid var(--ran-primary);border-radius:8px;padding:.45rem .55rem;margin-bottom:.28rem;display:flex;justify-content:space-between;align-items:center;">
+                <div><div style="font-size:.55rem;font-weight:700;color:#1e293b;">Samsung 43" Smart TV</div><div style="font-size:.47rem;color:#94a3b8;">₦195,000 each</div></div>
+                <div style="display:flex;align-items:center;gap:.25rem;">
+                  <div style="font-size:.5rem;background:#f1f5f9;border-radius:4px;padding:.1rem .3rem;font-weight:700;">×1</div>
+                  <div style="font-size:.5rem;font-weight:800;color:var(--ran-primary);">₦195K</div>
+                </div>
+              </div>
+              <div style="background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:.45rem .55rem;display:flex;justify-content:space-between;align-items:center;">
+                <div><div style="font-size:.55rem;font-weight:700;color:#1e293b;">Sony 32" TV</div><div style="font-size:.47rem;color:#94a3b8;">6 in stock · ₦95,000 each</div></div>
+                <div style="background:var(--ran-primary);color:#fff;font-size:.48rem;font-weight:700;padding:.18rem .42rem;border-radius:5px;white-space:nowrap;">+ Add</div>
+              </div>
+            </div>
+            <!-- cart footer — pinned to bottom -->
+            <div style="background:var(--ran-primary);padding:.65rem .75rem;border-radius:0 0 22px 22px;margin-top:auto;flex-shrink:0;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.3rem;">
+                <div>
+                  <div style="font-size:.48rem;color:rgba(255,255,255,.7);">Cart Total — 2 items</div>
+                  <div style="font-size:.88rem;font-weight:800;color:#fff;">₦515,000</div>
+                </div>
+                <div style="font-size:.45rem;color:rgba(255,255,255,.6);text-align:right;">Samsung ₦195K<br>LG Fridge ₦320K</div>
+              </div>
+              <div style="background:rgba(255,255,255,.2);color:#fff;font-size:.52rem;font-weight:700;padding:.3rem;border-radius:7px;text-align:center;">✓ Customer Has Paid — Record Sale</div>
+            </div>
+          </div>
+          <div class="dp-hbar"></div>
+        </div>
+        <div class="phone-caption">Cashier adds items, confirms payment, receipt sent instantly</div>
+      </div>
+
+      <!-- ── Phone 2: Voice Product Entry ── -->
+      <div class="phone-slide">
+        <div class="phone-label"><i class="bi bi-mic-fill"></i> Voice Product Entry</div>
+        <div class="d-phone">
+          <div class="dp-notch"></div>
+          <div class="dp-screen ve-screen">
+            <div class="ve-head" style="flex-shrink:0;">
+              <div class="ve-head-t">Add New Product</div>
+              <div class="ve-head-b">Step 3 of 6 — Quantity</div>
+            </div>
+            <div class="ve-body" style="flex:1;overflow:hidden;">
+              <!-- voice guide -->
+              <div class="ve-guide">
+                <div class="ve-mic"><i class="bi bi-mic-fill" style="font-size:.9rem;color:#fff;"></i></div>
+                <div class="ve-listen">🔴 LISTENING...</div>
+                <div class="ve-q">"How many units do you currently have in stock?"</div>
+                <div class="ve-heard">"twelve pieces..."</div>
+              </div>
+              <!-- filled fields -->
+              <div class="ve-field">
+                <div class="ve-field-l">✓ Product Name</div>
+                <div class="ve-field-v">Samsung 43" Smart TV</div>
+              </div>
+              <div class="ve-field">
+                <div class="ve-field-l">✓ Selling Price</div>
+                <div class="ve-field-v">₦195,000</div>
+              </div>
+              <div class="ve-field">
+                <div class="ve-field-l">✓ Cost Price</div>
+                <div class="ve-field-v">₦158,000 <span style="font-size:.45rem;color:#059669;">(₦37K margin)</span></div>
+              </div>
+              <!-- active field -->
+              <div class="ve-field listen">
+                <div class="ve-field-l">🎤 Quantity — Listening now</div>
+                <div class="ve-field-v">Say how many units you have...</div>
+              </div>
+              <!-- waiting fields -->
+              <div class="ve-field" style="opacity:.35;">
+                <div class="ve-field-l">Category</div>
+                <div class="ve-field-v" style="color:#94a3b8;font-weight:400;">Waiting...</div>
+              </div>
+              <div class="ve-field" style="opacity:.35;">
+                <div class="ve-field-l">Supplier</div>
+                <div class="ve-field-v" style="color:#94a3b8;font-weight:400;">Waiting...</div>
+              </div>
+            </div>
+          </div>
+          <div class="dp-hbar"></div>
+        </div>
+        <div class="phone-caption">Speak each field — AI fills the form automatically</div>
+      </div>
+
+      <!-- ── Phone 3: WhatsApp Intelligence ── -->
+      <div class="phone-slide">
+        <div class="phone-label"><i class="bi bi-whatsapp"></i> WhatsApp Intelligence</div>
+        <div class="d-phone">
+          <div class="dp-notch"></div>
+          <div class="dp-screen wp-screen">
+            <div class="wp-head" style="flex-shrink:0;">
+              <div style="display:flex;align-items:center;gap:.4rem;">
+                <div class="wp-av"></div>
+                <div>
+                  <div class="wp-name">RAN Business Assistant</div>
+                  <div style="font-size:.45rem;color:rgba(255,255,255,.6);">Online · responds instantly</div>
+                </div>
+              </div>
+            </div>
+            <div class="wp-body" style="flex:1;overflow:hidden;">
+              <!-- morning report -->
+              <div class="wp-msg">
+                <div class="wp-msg-t">
+                  Good morning Ade! ☀️<br><br>
+                  <strong>Store Summary — Today</strong><br>
+                  💰 Sales: ₦640,000 (9 orders)<br>
+                  👤 Top cashier: Chidi — ₦380,000<br>
+                  📦 Alert: Samsung TV — 2 units left on display<br>
+                  📉 Slow mover: LG AC — 18 days, no sale
+                </div>
+                <div class="wp-msg-time">7:30 AM ✓✓</div>
+              </div>
+              <!-- user query -->
+              <div class="wp-reply">
+                <div style="font-size:.52rem;color:#333;">What is my profit this month?</div>
+                <div class="wp-msg-time">Now ✓✓</div>
+              </div>
+              <!-- bot reply -->
+              <div class="wp-msg" style="margin-top:.28rem;">
+                <div class="wp-msg-t">
+                  <strong>June 2026 so far:</strong><br>
+                  Revenue: ₦12,400,000<br>
+                  Less expenses &amp; COGS: ₦10,040,000<br>
+                  <span style="color:var(--ran-primary);font-weight:700;">Net Profit: ₦2,360,000 ✓</span><br><br>
+                  📈 You are 23% ahead of June 2025
+                </div>
+                <div class="wp-msg-time">Just now ✓✓</div>
+              </div>
+            </div>
+          </div>
+          <div class="dp-hbar"></div>
+        </div>
+        <div class="phone-caption">Daily brief on WhatsApp — ask anything, get instant answers</div>
+      </div>
+
+    </div>
+
+    <!-- Scroll indicator dots (mobile only) -->
+    <div class="phones-dots d-md-none">
+      <span class="pdot active" data-idx="0"></span>
+      <span class="pdot" data-idx="1"></span>
+      <span class="pdot" data-idx="2"></span>
+    </div>
+
+    <div class="text-center mt-5" data-animate>
+      <a href="auth/register.html" class="btn-hm" style="font-size:.95rem;padding:.875rem 2rem;">
+        <i class="bi bi-rocket-takeoff-fill"></i> Start Using RAN Free
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════ WHO BENEFITS ════ -->
+<section class="py-5 bg-white" id="roles">
+  <div class="container py-4">
+    <div class="text-center mb-5" data-animate>
+      <div class="sec-eye">Built For Your Whole Team</div>
+      <h2 class="sec-h">Every role gets exactly what they need — nothing more</h2>
+      <p class="sec-p mx-auto" style="max-width:560px;">The owner sees the full picture. Each staff member sees only what's relevant to their job. Simple, fast, and impossible to get confused.</p>
+    </div>
+    <div class="row gy-4">
+      <div class="col-lg-4">
+        <div class="d-flex flex-column gap-2">
+          <button class="role-tab on"  onclick="switchRole('owner',this)"><i class="bi bi-person-badge-fill"></i> Business Owner / Manager</button>
+          <button class="role-tab"     onclick="switchRole('cashier',this)"><i class="bi bi-cash-register"></i> Cashier</button>
+          <button class="role-tab"     onclick="switchRole('store',this)"><i class="bi bi-boxes"></i> Store Keeper</button>
+          <button class="role-tab"     onclick="switchRole('rep',this)"><i class="bi bi-bag-check"></i> Sales Rep</button>
+        </div>
+      </div>
+      <div class="col-lg-8">
+        <div id="rp-owner" class="role-pane on">
+          <div style="background:var(--ran-primary);color:#fff;border-radius:12px;padding:1.25rem;margin-bottom:1.25rem;display:flex;align-items:center;gap:1rem;"><i class="bi bi-person-badge-fill" style="font-size:2rem;flex-shrink:0;"></i><div><div style="font-weight:700;font-size:1rem;">Business Owner / Manager</div><div style="font-size:.82rem;opacity:.8;">Full visibility. Complete control over every part of the business.</div></div></div>
+          <div class="rb-item"><i class="bi bi-check-circle-fill"></i><div><h6>Live business overview — one glance, full picture</h6><p>Today's revenue, stock levels, staff performance, estimated tax, and health score — all on one screen without opening a single spreadsheet.</p></div></div>
+          <div class="rb-item"><i class="bi bi-check-circle-fill"></i><div><h6>WhatsApp morning brief and query bot</h6><p>Get your summary at 7:30am. Ask anything — "who sold the most?" or "what's my tax this month?" — and get an instant answer from your actual data.</p></div></div>
+          <div class="rb-item"><i class="bi bi-check-circle-fill"></i><div><h6>Market share and competitor intelligence</h6><p>Know your exact percentage of the local market. AI identifies underperforming products, compares your prices to competitors, and recommends specific actions.</p></div></div>
+          <div class="rb-item"><i class="bi bi-check-circle-fill"></i><div><h6>One-tap tax reports ready for FIRS</h6><p>PITA and CITA calculated automatically every day. Export an audit-ready PDF for any period — no accountant needed for the calculation.</p></div></div>
+        </div>
+        <div id="rp-cashier" class="role-pane">
+          <div style="background:#2563eb;color:#fff;border-radius:12px;padding:1.25rem;margin-bottom:1.25rem;display:flex;align-items:center;gap:1rem;"><i class="bi bi-cash-register" style="font-size:2rem;flex-shrink:0;"></i><div><div style="font-weight:700;font-size:1rem;">Cashier</div><div style="font-size:.82rem;opacity:.8;">One screen. One job. Impossible to mess up.</div></div></div>
+          <div class="rb-item"><i class="bi bi-check-circle-fill"></i><div><h6>Single-screen cart interface — no menus to navigate</h6><p>The cashier sees one screen: a product list and a cart. Add items, show the total, confirm payment. Nothing else is visible. Zero confusion, zero mistakes.</p></div></div>
+          <div class="rb-item"><i class="bi bi-check-circle-fill"></i><div><h6>Voice cart — speak items instead of tapping</h6><p>"Two Samsung TVs and one LG fridge" — cart fills automatically. For busy periods, this is faster than any other method on the market.</p></div></div>
+          <div class="rb-item"><i class="bi bi-check-circle-fill"></i><div><h6>Instant receipt to customer's WhatsApp or email</h6><p>After approving payment, send the receipt to the customer's phone in one tap. Or skip it. The sale is recorded either way, stock reduces automatically.</p></div></div>
+        </div>
+        <div id="rp-store" class="role-pane">
+          <div style="background:#0f766e;color:#fff;border-radius:12px;padding:1.25rem;margin-bottom:1.25rem;display:flex;align-items:center;gap:1rem;"><i class="bi bi-boxes" style="font-size:2rem;flex-shrink:0;"></i><div><div style="font-weight:700;font-size:1rem;">Store Keeper</div><div style="font-size:.82rem;opacity:.8;">Every unit accounted for, from delivery to display.</div></div></div>
+          <div class="rb-item"><i class="bi bi-check-circle-fill"></i><div><h6>Receive goods against purchase orders</h6><p>When a supplier delivers, open the pending order, enter the actual quantities received, and RAN immediately flags any discrepancies to the manager — before the supplier leaves.</p></div></div>
+          <div class="rb-item"><i class="bi bi-check-circle-fill"></i><div><h6>Move stock from warehouse to showroom display</h6><p>When display runs low, move units with a simple form. Both warehouse and showroom counts update automatically. No double-counting, no errors.</p></div></div>
+          <div class="rb-item"><i class="bi bi-check-circle-fill"></i><div><h6>Automatic alerts before stock runs out</h6><p>When showroom display falls to the last unit, an alert is sent. No product ever runs out without warning — the store keeper is always one step ahead.</p></div></div>
+        </div>
+        <div id="rp-rep" class="role-pane">
+          <div style="background:#7c3aed;color:#fff;border-radius:12px;padding:1.25rem;margin-bottom:1.25rem;display:flex;align-items:center;gap:1rem;"><i class="bi bi-bag-check" style="font-size:2rem;flex-shrink:0;"></i><div><div style="font-weight:700;font-size:1rem;">Sales Rep</div><div style="font-size:.82rem;opacity:.8;">Know your stock. Answer every customer question. Close more sales.</div></div></div>
+          <div class="rb-item"><i class="bi bi-check-circle-fill"></i><div><h6>Real-time stock availability on their phone</h6><p>Sales reps see exactly which products are available and in what quantity — so they never tell a customer something is available when it isn't.</p></div></div>
+          <div class="rb-item"><i class="bi bi-check-circle-fill"></i><div><h6>Snap-to-price — instant price check on any product</h6><p>Point the phone at any product to see the current selling price. No more asking the manager or guessing in front of a customer who expects an answer now.</p></div></div>
+          <div class="rb-item"><i class="bi bi-check-circle-fill"></i><div><h6>Personal performance tracker and ranking</h6><p>Sales reps see their own totals and ranking among the team. Clear visibility into their contribution — motivating without being intrusive.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════ STATS BAND ════ -->
+<section class="stats-band py-5">
+  <div class="container">
+    <div class="row g-4 text-center">
+      <div class="col-6 col-md-3" data-animate><div class="bsv">500+</div><div class="bsl">Businesses actively using RAN</div></div>
+      <div class="col-6 col-md-3" data-animate><div class="bsv">₦2.5B+</div><div class="bsl">Total transactions recorded</div></div>
+      <div class="col-6 col-md-3" data-animate><div class="bsv">24,680</div><div class="bsl">Sales recorded this month</div></div>
+      <div class="col-6 col-md-3" data-animate><div class="bsv">98%</div><div class="bsl">Would recommend to other businesses</div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════ TESTIMONIALS ════ -->
+<section class="py-5 bg-white" id="testimonials">
+  <div class="container py-4">
+    <div class="text-center mb-5" data-animate>
+      <div class="sec-eye">What Business Owners Say</div>
+      <h2 class="sec-h">Real businesses. Real results.</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4" data-animate>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"Before RAN, I had no idea how much stock I had or what my actual profit was. Now I get a WhatsApp message every morning that tells me everything. I use it more than I use my accountant."</p>
+          <div class="d-flex align-items-center gap-3">
+            <div class="testi-av" style="background:#0A6640;">AO</div>
+            <div><div style="font-weight:700;font-size:.875rem;">Adaeze Okonkwo</div><div style="font-size:.75rem;color:var(--ran-text-muted);">Electronics Dealer, Onitsha Main Market</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4" data-animate>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"My cashiers are not tech people at all. But RAN's cart screen is so simple — even my oldest staff was using it on day one. The voice feature means nobody types anything. That made all the difference."</p>
+          <div class="d-flex align-items-center gap-3">
+            <div class="testi-av" style="background:#1d4ed8;">KA</div>
+            <div><div style="font-weight:700;font-size:.875rem;">Kunle Adeyemi</div><div style="font-size:.75rem;color:var(--ran-text-muted);">Supermarket Owner, Yaba Lagos</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4" data-animate>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"The market intelligence showed me I had only 6% share for fridges when competitors had 14%. I moved the display and ran a promotion — now I'm at 11%. I'd never have known this without RAN."</p>
+          <div class="d-flex align-items-center gap-3">
+            <div class="testi-av" style="background:#7c3aed;">FI</div>
+            <div><div style="font-weight:700;font-size:.875rem;">Fatima Ibrahim</div><div style="font-size:.75rem;color:var(--ran-text-muted);">Appliance Dealer, Wuse Market Abuja</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════ PRICING ════ -->
+<section class="pri-sec py-5" id="pricing">
+  <div class="container py-4">
+    <div class="text-center mb-5" data-animate>
+      <div class="sec-eye">Simple Pricing</div>
+      <h2 class="sec-h">Start free. Upgrade when you're ready.</h2>
+      <p class="sec-p mx-auto" style="max-width:520px;">All plans include inventory, sales recording, and receipts. Upgrade for AI intelligence, WhatsApp, and market insights.</p>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-sm-6 col-lg-3" data-animate>
+        <div class="pri-card">
+          <div class="pri-name">Solo Free</div>
+          <div class="pri-amt"><sup>₦</sup>0<span>/mo</span></div>
+          <p class="pri-desc">For solo traders starting with digital records. Up to 50 products and 100 sales/month.</p>
+          <div class="pri-f"><i class="bi bi-check-lg"></i> Voice &amp; camera entry</div>
+          <div class="pri-f"><i class="bi bi-check-lg"></i> Up to 50 products</div>
+          <div class="pri-f"><i class="bi bi-check-lg"></i> 100 sales/month</div>
+          <div class="pri-f"><i class="bi bi-check-lg"></i> Basic tax report</div>
+          <div class="pri-f off"><i class="bi bi-x-lg"></i> WhatsApp reports</div>
+          <div class="pri-f off"><i class="bi bi-x-lg"></i> AI insights</div>
+          <a href="auth/register.html" class="btn-ran btn-ran-outline btn-ran-full mt-4" style="justify-content:center;border-radius:20px;">Start Free</a>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3" data-animate>
+        <div class="pri-card">
+          <div class="pri-name">Solo Pro</div>
+          <div class="pri-amt"><sup>₦</sup>2,500<span>/mo</span></div>
+          <p class="pri-desc">For serious solo operators who want full AI intelligence and unlimited records.</p>
+          <div class="pri-f"><i class="bi bi-check-lg"></i> Unlimited products &amp; sales</div>
+          <div class="pri-f"><i class="bi bi-check-lg"></i> WhatsApp daily reports</div>
+          <div class="pri-f"><i class="bi bi-check-lg"></i> AI tax optimization</div>
+          <div class="pri-f"><i class="bi bi-check-lg"></i> Market intelligence</div>
+          <div class="pri-f"><i class="bi bi-check-lg"></i> AI business assistant</div>
+          <a href="auth/register.html" class="btn-ran btn-ran-ghost btn-ran-full mt-4" style="justify-content:center;border-radius:20px;border-color:var(--ran-border);">Get Solo Pro</a>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3" data-animate>
+        <div class="pri-card">
+          <div class="pri-name">Business Free</div>
+          <div class="pri-amt"><sup>₦</sup>0<span>/mo</span></div>
+          <p class="pri-desc">For small teams with up to 5 staff. Role-based access and full inventory journey.</p>
+          <div class="pri-f"><i class="bi bi-check-lg"></i> Up to 5 staff accounts</div>
+          <div class="pri-f"><i class="bi bi-check-lg"></i> Cashier, manager, storekeeper</div>
+          <div class="pri-f"><i class="bi bi-check-lg"></i> Inventory journey tracking</div>
+          <div class="pri-f"><i class="bi bi-check-lg"></i> Purchase orders</div>
+          <div class="pri-f off"><i class="bi bi-x-lg"></i> WhatsApp reports</div>
+          <div class="pri-f off"><i class="bi bi-x-lg"></i> Market intelligence</div>
+          <a href="auth/register.html" class="btn-ran btn-ran-outline btn-ran-full mt-4" style="justify-content:center;border-radius:20px;">Start Free</a>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3" data-animate>
+        <div class="pri-card hot">
+          <div class="pri-pop">Most Popular</div>
+          <div class="pri-name">Business Pro</div>
+          <div class="pri-amt"><sup>₦</sup>6,000<span>/mo</span></div>
+          <p class="pri-desc">Everything a growing business needs — unlimited staff, full AI, market intelligence.</p>
+          <div class="pri-f"><i class="bi bi-check-lg"></i> Unlimited staff accounts</div>
+          <div class="pri-f"><i class="bi bi-check-lg"></i> WhatsApp daily brief + bot</div>
+          <div class="pri-f"><i class="bi bi-check-lg"></i> Market share intelligence</div>
+          <div class="pri-f"><i class="bi bi-check-lg"></i> AI competitor recommendations</div>
+          <div class="pri-f"><i class="bi bi-check-lg"></i> Full tax AI optimization</div>
+          <a href="auth/register.html" class="btn-ran btn-ran-primary btn-ran-full mt-4" style="justify-content:center;border-radius:20px;">Get Business Pro</a>
+        </div>
+      </div>
+    </div>
+    <p class="text-center mt-4" style="font-size:.8rem;color:var(--ran-text-muted);">
+      <i class="bi bi-shield-check" style="color:var(--ran-primary);"></i>
+      &nbsp;No credit card required · Cancel anytime · Paystack-secured · NGN payments only
+    </p>
+  </div>
+</section>
+
+
+<!-- ════ FAQ ════ -->
+<section class="py-5 bg-white" id="faq">
+  <div class="container py-4">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="text-center mb-5" data-animate>
+          <div class="sec-eye">Common Questions</div>
+          <h2 class="sec-h">Frequently asked questions</h2>
+        </div>
+        <div class="accordion" id="faqAcc">
+          <div class="accordion-item">
+            <h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#f1">Does my staff need to be tech-savvy to use RAN?</button></h2>
+            <div id="f1" class="accordion-collapse collapse show" data-bs-parent="#faqAcc"><div class="accordion-body" style="font-size:.875rem;color:var(--ran-text-muted);line-height:1.78;">No. The cashier screen is one screen — a product list and a cart. If your staff can use WhatsApp, they can use RAN from day one. Most businesses have their full team recording within an hour of signing up.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f2">Does the voice input understand Nigerian English and Pidgin?</button></h2>
+            <div id="f2" class="accordion-collapse collapse" data-bs-parent="#faqAcc"><div class="accordion-body" style="font-size:.875rem;color:var(--ran-text-muted);line-height:1.78;">Yes. RAN uses OpenAI Whisper, trained on diverse accents including Nigerian English, Pidgin, and mixed-language speech. You can say "ninety-five thousand naira" or "95k" and RAN writes ₦95,000 correctly. It also handles Yoruba, Igbo, and Hausa-inflected English.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f3">How does market intelligence know what other dealers are selling?</button></h2>
+            <div id="f3" class="accordion-collapse collapse" data-bs-parent="#faqAcc"><div class="accordion-body" style="font-size:.875rem;color:var(--ran-text-muted);line-height:1.78;">Market intelligence is built from anonymised, aggregated sales data across all RAN businesses in the same market and category. No individual business's data is visible to others — only combined totals. As more businesses in your market join, the intelligence becomes more precise and accurate.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f4">Is my business data safe and private?</button></h2>
+            <div id="f4" class="accordion-collapse collapse" data-bs-parent="#faqAcc"><div class="accordion-body" style="font-size:.875rem;color:var(--ran-text-muted);line-height:1.78;">Yes. Every business's data is fully isolated — no other RAN user can see your products, sales, prices, or staff. We comply with Nigeria's NDPR data protection regulations. All data is encrypted in transit and at rest. You can export or delete your data at any time.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f5">Can I start free and upgrade later without losing my data?</button></h2>
+            <div id="f5" class="accordion-collapse collapse" data-bs-parent="#faqAcc"><div class="accordion-body" style="font-size:.875rem;color:var(--ran-text-muted);line-height:1.78;">Absolutely. Your products, sales history, and all records carry over when you upgrade. Upgrading just unlocks new features — it never changes existing data. You can also switch from Solo to Business mode the day you hire your first staff member with zero re-setup and zero data loss.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════ FINAL CTA ════ -->
+<section class="fcta py-5">
+  <div class="container py-4 text-center" data-animate>
+    <div style="width:64px;height:64px;background:rgba(255,255,255,.15);border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin:0 auto 1.5rem;">🚀</div>
+    <h2 style="font-size:clamp(1.5rem,3vw,2.2rem);font-weight:900;color:#fff;margin-bottom:1rem;">Start recording your business today — it's free</h2>
+    <p style="font-size:1rem;color:rgba(255,255,255,.8);max-width:480px;margin:0 auto 2rem;line-height:1.75;">Join 500+ Nigerian businesses already using RAN to manage inventory, record sales, and grow with intelligence.</p>
+    <div class="d-flex flex-wrap gap-3 justify-content-center">
+      <a href="auth/register.html" class="btn-hm" style="font-size:1rem;padding:1rem 2rem;"><i class="bi bi-rocket-takeoff-fill"></i> Create Free Account</a>
+      <a href="auth/login.html"    class="btn-hg" style="font-size:1rem;padding:1rem 2rem;">Already have an account? Sign In</a>
+    </div>
+    <p style="margin-top:1.25rem;font-size:.75rem;color:rgba(255,255,255,.45);">No credit card · No setup fee · Cancel anytime</p>
+  </div>
+</section>
+
+
+<!-- ════ FOOTER ════ -->
+<footer class="footer py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="f-brand mb-2">RAN</div>
+        <p class="f-desc">Record Am Now — the simplest way for Nigerian businesses to manage inventory, track sales, and grow with AI-powered insights.</p>
+        <div class="f-soc d-flex gap-2 mt-3">
+          <a href="#"><i class="bi bi-twitter-x"></i></a>
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-whatsapp"></i></a>
+          <a href="#"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="f-head">Product</div>
+        <a href="#features"      class="f-link">Features</a>
+        <a href="#pricing"       class="f-link">Pricing</a>
+        <a href="#how-it-works"  class="f-link">How It Works</a>
+        <a href="#preview"       class="f-link">Platform Preview</a>
+        <a href="auth/register.html" class="f-link">Get Started</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="f-head">Company</div>
+        <a href="about.html" class="f-link">About RAN</a>
+        <a href="#"          class="f-link">Blog</a>
+        <a href="#"          class="f-link">Careers</a>
+        <a href="#"          class="f-link">Contact Us</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="f-head">For Your Team</div>
+        <a href="dashboard/business/manager.html"     class="f-link">Manager Guide</a>
+        <a href="dashboard/business/cashier.html"     class="f-link">Cashier Guide</a>
+        <a href="dashboard/business/storekeeper.html" class="f-link">Store Keeper Guide</a>
+        <a href="dashboard/solo/index.html"           class="f-link">Solo Business Guide</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="f-head">Legal</div>
+        <a href="policy.html" class="f-link">Privacy Policy</a>
+        <a href="#"           class="f-link">Terms of Service</a>
+        <a href="#"           class="f-link">Data &amp; NDPR</a>
+      </div>
+    </div>
+    <hr style="border-color:rgba(255,255,255,.1);margin:2rem 0;"/>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2" style="font-size:.77rem;color:rgba(255,255,255,.38);">
+      <div>© 2026 Record Am Now Ltd. All rights reserved. Built in Nigeria 🇳🇬</div>
+      <div>Payments by Paystack · AI by Google Gemini + OpenAI Whisper</div>
+    </div>
+  </div>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/ran.js"></script>
+<script>
+  /* Sticky nav */
+  const nav = document.getElementById('siteNav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 50), { passive: true });
+
+  /* Role tabs */
+  function switchRole(id, btn) {
+    document.querySelectorAll('.role-pane').forEach(p => p.classList.remove('on'));
+    document.querySelectorAll('.role-tab').forEach(b => b.classList.remove('on'));
+    document.getElementById('rp-' + id).classList.add('on');
+    btn.classList.add('on');
+  }
+
+  /* Smooth scroll for off-canvas anchor links */
+  document.querySelectorAll('.oc-link[href^="#"]').forEach(link => {
+    link.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      const oc = bootstrap.Offcanvas.getInstance(document.getElementById('mobileMenu'));
+      if (oc) { oc.hide(); }
+      if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 350);
+    });
+  });
+
+  /* Phone scroll dots — update active dot as user scrolls */
+  (function () {
+    const wrap  = document.querySelector('.phones-wrap');
+    const dots  = document.querySelectorAll('.pdot');
+    const slides = document.querySelectorAll('.phone-slide');
+    if (!wrap || !dots.length) return;
+
+    function updateDots() {
+      const scrollLeft = wrap.scrollLeft;
+      const slideWidth = slides[0] ? slides[0].offsetWidth + parseFloat(getComputedStyle(wrap).gap || 20) : 1;
+      const idx = Math.round(scrollLeft / slideWidth);
+      dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+    }
+
+    wrap.addEventListener('scroll', updateDots, { passive: true });
+
+    /* Tap dot to scroll to that phone */
+    dots.forEach((dot, i) => {
+      dot.addEventListener('click', () => {
+        const slideWidth = slides[0] ? slides[0].offsetWidth + parseFloat(getComputedStyle(wrap).gap || 20) : 0;
+        wrap.scrollTo({ left: i * slideWidth, behavior: 'smooth' });
+      });
+    });
+
+    updateDots();
+  })();
+</script>
+</body>
+</html>

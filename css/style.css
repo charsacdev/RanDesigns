@@ -1,0 +1,138 @@
+/* Custom Green Palette */
+:root {
+    --bs-success: #198754; 
+    --dark-green: #0A6640; 
+    --light-green: #E6F3E6; 
+    --mid-green: #4CAF50; 
+}
+
+.text-dark-green {
+    color: var(--dark-green) !important;
+}
+
+/* Sidebar Wrapper Styling */
+.sidebar-container{
+    border:0px solid red;
+    height: 100vh;
+    background-color: var(--dark-green) !important;
+    overflow: auto;
+}
+.sidebar-wrapper {
+    min-height: 100vh;
+    background-color: var(--mid-green) !important;
+}
+
+.sidebar-heading {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: var(--dark-green) !important;
+}
+
+.list-group-item-action:hover {
+    background-color: var(--dark-green) !important;
+}
+
+.list-group-item-action.active {
+    background-color: var(--dark-green) !important;
+    border-left: 5px solid white !important;
+}
+
+#sidebar-container {
+    background-color: var(--dark-green);
+    min-height: 100vh;
+    transition: transform 0.3s ease-in-out; /* Smooth slide animation */
+    z-index: 1050;
+}
+
+/* Sidebar Link Styling */
+.list-group-item-action {
+    background-color: transparent !important;
+    color: rgba(255,255,255,0.8) !important;
+    border: none;
+    transition: 0.2s;
+}
+
+.list-group-item-action:hover, .list-group-item-action.active {
+    background-color: rgba(255,255,255,0.1) !important;
+    color: white !important;
+}
+
+/* Mobile Specific (Slide-in) */
+@media (max-width: 991.98px) {
+    #sidebar-container {
+        position: fixed;
+        width: 280px;
+        left: 0;
+        top: 0;
+        transform: translateX(-100%); /* Start off-screen */
+        box-shadow: 10px 0 30px rgba(0,0,0,0.2);
+    }
+
+    #sidebar-container.toggled {
+        transform: translateX(0); /* Slide in when toggled */
+    }
+}
+
+
+
+/* Logo Placeholder */
+.logo-space {
+    height: 40px; 
+}
+
+/* Summary Card Styling */
+.summary-card {
+    border-radius: 10px;
+    transition: transform 0.2s;
+    background-color: var(--light-green) !important;
+}
+
+.summary-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+}
+
+/* --- Responsive Logic --- */
+
+/* Desktop/Large Screens (>= 992px) */
+/* The layout uses Bootstrap's col-lg-2 and col-lg-10 classes for 20%/80% split */
+@media (min-width: 992px) {
+    .sidebar-container {
+        /* This ensures the sidebar container is sticky/fixed on large screens */
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        height: 100vh;
+    }
+    .sidebar-wrapper {
+        position: fixed;
+        width: 100%; /* Fills the col-lg-2 space */
+        min-height: 100vh;
+    }
+}
+
+/* Mobile/Tablet Screens (< 992px) */
+@media (max-width: 991.98px) {
+    /* Initially hide the sidebar container on small screens */
+    .sidebar-container {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 250px; /* Fixed width for the sliding menu */
+        z-index: 1050; /* Above everything else */
+        transform: translateX(-250px); /* Move off-screen to the left */
+        transition: transform 0.3s ease-in-out;
+        height: 100vh;
+    }
+
+    /* Toggled state: Slide the menu in */
+    .sidebar-container.toggled {
+        transform: translateX(0);
+        display: block;
+    }
+
+    /* Content Area on mobile is 100% wide (col-12 by default) */
+    #page-content-wrapper {
+        width: 100%;
+    }
+}

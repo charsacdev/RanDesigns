@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Partner Profile — RAN</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <link href="../assets/css/ran.css" rel="stylesheet"/>
+  <link href="../assets/css/partners.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="ran-layout partner-layout">
+  <aside class="ran-sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="bi bi-people-fill text-success"></i></div>
+      <div class="brand-text">RAN Partners <small>Advisor Hub</small></div>
+    </div>
+    <div class="sidebar-role" style="background:rgba(16, 185, 129, 0.15);color:#10b981;">Growth Advisor</div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Overview</div>
+      <a href="index.html" class="sidebar-link"><i class="bi bi-speedometer2"></i> Dashboard</a>
+      <div class="sidebar-section-label">Action</div>
+      <a href="onboard-business.html" class="sidebar-link"><i class="bi bi-person-plus-fill"></i> Onboard Merchant</a>
+      <div class="sidebar-section-label">Finance</div>
+      <a href="earnings.html" class="sidebar-link"><i class="bi bi-wallet2"></i> Earnings Ledger</a>
+      <a href="payout-history.html" class="sidebar-link"><i class="bi bi-clock-history"></i> Payout History</a>
+      <div class="sidebar-section-label">Learning</div>
+      <a href="resources.html" class="sidebar-link"><i class="bi bi-mortarboard"></i> Training Kit</a>
+      <div class="sidebar-section-label">Account</div>
+      <a href="profile.html" class="sidebar-link active"><i class="bi bi-person-circle"></i> Profile &amp; Bank</a>
+      <a href="../auth/login.html" class="sidebar-link"><i class="bi bi-box-arrow-right"></i> Sign Out</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="avatar" id="sidebarAvatar" style="background:#10b981;color:#fff;">JO</div>
+        <div class="user-info">
+          <div class="user-name" id="sidebarName">John Obinna</div>
+          <div class="user-role">Lagos Advisor</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="ran-overlay"></div>
+
+  <div class="ran-main">
+    <header class="ran-header">
+      <button class="header-toggle"><i class="bi bi-list"></i></button>
+      <h1 class="header-title">Profile &amp; Settings</h1>
+      <div class="header-actions ms-auto">
+        <div class="location-badge me-2" id="headerLocation">
+          <i class="bi bi-geo-alt-fill"></i> Surulere LGA, Lagos State
+        </div>
+        <div class="header-avatar" id="headerAvatar" style="background:#10b981;color:#fff;font-weight:700;">JO</div>
+      </div>
+    </header>
+
+    <main class="ran-content">
+
+      <div class="row g-4">
+        <!-- LEFT COLUMN: Profile summary -->
+        <div class="col-12 col-lg-4">
+          <div class="profile-summary-card mb-4">
+            <div class="large-avatar" id="summaryAvatar">JO</div>
+            <h5 id="summaryName">John Obinna</h5>
+            <span class="role-badge">Growth Advisor</span>
+            <div class="location-info">
+              <i class="bi bi-geo-alt-fill text-success"></i> <span id="summaryLocation">Surulere, Lagos State</span>
+            </div>
+            
+            <div class="row g-2 pt-2 border-top">
+              <div class="col-6">
+                <div style="font-size:.7rem;color:var(--ran-text-muted);">Shops Onboarded</div>
+                <strong style="font-size:1.15rem;color:var(--ran-dark);">28 Shops</strong>
+              </div>
+              <div class="col-6">
+                <div style="font-size:.7rem;color:var(--ran-text-muted);">Retention Rate</div>
+                <strong style="font-size:1.15rem;color:#10b981;">85.7%</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: Settings Form panels -->
+        <div class="col-12 col-lg-8">
+          <div class="ran-card mb-4">
+            <div class="ran-card-header">
+              <h6><i class="bi bi-person-lines-fill me-2 text-success"></i>Profile &amp; Location Details</h6>
+            </div>
+            <div class="ran-card-body p-4">
+              <form id="partnerDetailsForm" class="row g-3">
+                <div class="col-12">
+                  <div class="profile-section-title">Personal Contact Info</div>
+                </div>
+                <div class="col-md-12">
+                  <label class="form-label fw-600 mb-1" style="font-size:.8rem;">Full Name</label>
+                  <input type="text" id="partnerNameInput" class="form-control" style="font-size:.85rem;border-radius:8px;" value="John Obinna" required/>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-600 mb-1" style="font-size:.8rem;">Email Address</label>
+                  <input type="email" id="partnerEmailInput" class="form-control" style="font-size:.85rem;border-radius:8px;" value="john.obinna@ran.ng" required/>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-600 mb-1" style="font-size:.8rem;">Mobile Phone Number</label>
+                  <input type="tel" id="partnerPhoneInput" class="form-control" style="font-size:.85rem;border-radius:8px;" value="+234 816 234 5678" required/>
+                </div>
+
+                <div class="col-12 mt-4">
+                  <div class="profile-section-title">Assigned Territory</div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-600 mb-1" style="font-size:.8rem;">Assigned State</label>
+                  <select id="partnerStateInput" class="form-select" style="font-size:.85rem;border-radius:8px;" required onchange="populateProfileLgas(this.value)">
+                    <option value="Lagos">Lagos</option>
+                    <option value="Abuja">Abuja FCT</option>
+                    <option value="Kano">Kano</option>
+                    <option value="Rivers">Rivers</option>
+                    <option value="Oyo">Oyo</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-600 mb-1" style="font-size:.8rem;">Assigned LGA</label>
+                  <select id="partnerLgaInput" class="form-select" style="font-size:.85rem;border-radius:8px;" required>
+                    <!-- populated in JS -->
+                  </select>
+                </div>
+                
+                <div class="col-12 mt-4">
+                  <button type="submit" class="btn-ran btn-ran-primary px-4"><i class="bi bi-save me-1"></i>Save Profile Details</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="ran-card mb-4">
+            <div class="ran-card-header">
+              <h6><i class="bi bi-bank me-2 text-success"></i>Bank Payout details (NUBAN)</h6>
+            </div>
+            <div class="ran-card-body p-4">
+              <form id="partnerBankForm" class="row g-3">
+                <div class="col-12">
+                  <div class="profile-section-title">Payout Channel Config</div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-600 mb-1" style="font-size:.8rem;">Select Bank</label>
+                  <select id="partnerBankSelect" class="form-select" style="font-size:.85rem;border-radius:8px;" required>
+                    <option value="GTBank">GTBank</option>
+                    <option value="Zenith Bank">Zenith Bank</option>
+                    <option value="Access Bank">Access Bank</option>
+                    <option value="UBA">UBA</option>
+                    <option value="Kuda Bank">Kuda Bank</option>
+                    <option value="OPay">OPay</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-600 mb-1" style="font-size:.8rem;">Account Number (NUBAN)</label>
+                  <input type="text" id="partnerAccountInput" class="form-control" placeholder="10 digits" maxlength="10" required style="font-size:.85rem;border-radius:8px;" value="0123456789"/>
+                </div>
+                <div class="col-12">
+                  <label class="form-label fw-600 mb-1" style="font-size:.8rem;">Account Holder Name</label>
+                  <input type="text" id="partnerAccountNameInput" class="form-control" style="font-size:.85rem;border-radius:8px;" value="John Obinna" required/>
+                </div>
+                
+                <div class="col-12 mt-4">
+                  <button type="submit" class="btn-ran btn-ran-primary px-4"><i class="bi bi-check-circle me-1"></i>Update Payout Method</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Password Settings -->
+          <div class="ran-card mb-4">
+            <div class="ran-card-header">
+              <h6><i class="bi bi-lock me-2 text-success"></i>Security &amp; Password Update</h6>
+            </div>
+            <div class="ran-card-body p-4">
+              <form id="partnerPasswordForm" class="row g-3">
+                <div class="col-12">
+                  <div class="profile-section-title">Change Password</div>
+                </div>
+                <div class="col-md-12">
+                  <label class="form-label fw-600 mb-1" style="font-size:.8rem;">Current Password</label>
+                  <div class="password-input-wrapper">
+                    <input type="password" id="currentPassword" class="form-control" placeholder="••••••••" required style="font-size:.85rem;border-radius:8px;padding-right:2.5rem;"/>
+                    <i class="bi bi-eye password-toggle-eye" data-target="currentPassword"></i>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-600 mb-1" style="font-size:.8rem;">New Password</label>
+                  <div class="password-input-wrapper">
+                    <input type="password" id="newPassword" class="form-control" placeholder="Min. 8 characters" required style="font-size:.85rem;border-radius:8px;padding-right:2.5rem;"/>
+                    <i class="bi bi-eye password-toggle-eye" data-target="newPassword"></i>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-600 mb-1" style="font-size:.8rem;">Confirm New Password</label>
+                  <div class="password-input-wrapper">
+                    <input type="password" id="confirmPassword" class="form-control" placeholder="Min. 8 characters" required style="font-size:.85rem;border-radius:8px;padding-right:2.5rem;"/>
+                    <i class="bi bi-eye password-toggle-eye" data-target="confirmPassword"></i>
+                  </div>
+                </div>
+                
+                <div class="col-12 mt-4">
+                  <button type="submit" class="btn-ran btn-ran-primary px-4"><i class="bi bi-shield-lock me-1"></i>Update Password</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/ran.js"></script>
+<script>
+(function() {
+  const lgasByState = {
+    'Lagos': ['Ikeja', 'Alimosho', 'Surulere', 'Eti-Osa', 'Kosofe', 'Mushin', 'Ojo', 'Apapa'],
+    'Abuja': ['AMAC', 'Bwari', 'Gwagwalada', 'Kuje'],
+    'Kano': ['Nassarawa', 'Fagge', 'Gwale', 'Kano Municipal'],
+    'Rivers': ['Port Harcourt', 'Obio-Akpor', 'Eleme'],
+    'Oyo': ['Ibadan North', 'Ibadan South', 'Akinyele']
+  };
+
+  // Populate dynamic LGAs in profile
+  window.populateProfileLgas = function(state, selectedLga = '') {
+    const lgaSelect = document.getElementById('partnerLgaInput');
+    lgaSelect.innerHTML = '';
+    if (state && lgasByState[state]) {
+      lgasByState[state].forEach(lga => {
+        const opt = document.createElement('option');
+        opt.value = lga;
+        opt.textContent = lga;
+        if (lga === selectedLga) opt.selected = true;
+        lgaSelect.appendChild(opt);
+      });
+    }
+  };
+
+  // Load from localStorage or defaults
+  let currentName = 'John Obinna';
+  let currentEmail = 'john.obinna@ran.ng';
+  let currentPhone = '+234 816 234 5678';
+  let currentState = 'Lagos';
+  let currentLga = 'Surulere';
+  
+  let currentBank = 'GTBank';
+  let currentAccount = '0123456789';
+  let currentAccountName = 'John Obinna';
+
+  if (localStorage.getItem('partnerName')) currentName = localStorage.getItem('partnerName');
+  if (localStorage.getItem('partnerEmail')) currentEmail = localStorage.getItem('partnerEmail');
+  if (localStorage.getItem('partnerPhone')) currentPhone = localStorage.getItem('partnerPhone');
+  if (localStorage.getItem('partnerState')) currentState = localStorage.getItem('partnerState');
+  if (localStorage.getItem('partnerLga')) currentLga = localStorage.getItem('partnerLga');
+  
+  if (localStorage.getItem('partnerBank')) currentBank = localStorage.getItem('partnerBank');
+  if (localStorage.getItem('partnerAccount')) currentAccount = localStorage.getItem('partnerAccount');
+  if (localStorage.getItem('partnerAccountName')) currentAccountName = localStorage.getItem('partnerAccountName');
+
+  // Fill forms
+  document.getElementById('partnerNameInput').value = currentName;
+  document.getElementById('partnerEmailInput').value = currentEmail;
+  document.getElementById('partnerPhoneInput').value = currentPhone;
+  document.getElementById('partnerStateInput').value = currentState;
+  populateProfileLgas(currentState, currentLga);
+
+  document.getElementById('partnerBankSelect').value = currentBank;
+  document.getElementById('partnerAccountInput').value = currentAccount;
+  document.getElementById('partnerAccountNameInput').value = currentAccountName;
+
+  // Header/Sidebar details
+  function updateDOMIdentity(name, state, lga) {
+    const initials = name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+    document.getElementById('sidebarName').textContent = name;
+    document.getElementById('summaryName').textContent = name;
+    document.getElementById('headerAvatar').textContent = initials;
+    document.getElementById('sidebarAvatar').textContent = initials;
+    document.getElementById('summaryAvatar').textContent = initials;
+    document.getElementById('headerLocation').innerHTML = `<i class="bi bi-geo-alt-fill"></i> ${lga} LGA, ${state} State`;
+    document.getElementById('summaryLocation').textContent = `${lga}, ${state} State`;
+  }
+  
+  updateDOMIdentity(currentName, currentState, currentLga);
+
+  // Details Form Submit
+  document.getElementById('partnerDetailsForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('partnerNameInput').value;
+    const email = document.getElementById('partnerEmailInput').value;
+    const phone = document.getElementById('partnerPhoneInput').value;
+    const state = document.getElementById('partnerStateInput').value;
+    const lga = document.getElementById('partnerLgaInput').value;
+
+    localStorage.setItem('partnerName', name);
+    localStorage.setItem('partnerEmail', email);
+    localStorage.setItem('partnerPhone', phone);
+    localStorage.setItem('partnerState', state);
+    localStorage.setItem('partnerLga', lga);
+
+    updateDOMIdentity(name, state, lga);
+    RANToast('Profile details updated successfully.', 'success');
+  });
+
+  // Bank Form Submit
+  document.getElementById('partnerBankForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const bank = document.getElementById('partnerBankSelect').value;
+    const account = document.getElementById('partnerAccountInput').value;
+    const accName = document.getElementById('partnerAccountNameInput').value;
+
+    localStorage.setItem('partnerBank', bank);
+    localStorage.setItem('partnerAccount', account);
+    localStorage.setItem('partnerAccountName', accName);
+
+    RANToast('Bank payout method updated successfully.', 'success');
+  });
+
+  // Security Form Submit
+  document.getElementById('partnerPasswordForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const cur = document.getElementById('currentPassword').value;
+    const nPass = document.getElementById('newPassword').value;
+    const cPass = document.getElementById('confirmPassword').value;
+
+    if (nPass.length < 8) {
+      RANToast('New password must be at least 8 characters.', 'warning');
+      return;
+    }
+
+    if (nPass !== cPass) {
+      RANToast('Confirm password does not match new password.', 'error');
+      return;
+    }
+
+    RANToast('Password updated successfully.', 'success');
+    document.getElementById('partnerPasswordForm').reset();
+  });
+
+  // Password Visibility Toggle Logic
+  document.querySelectorAll('.password-toggle-eye').forEach(eye => {
+    eye.addEventListener('click', function() {
+      const targetId = this.getAttribute('data-target');
+      const input = document.getElementById(targetId);
+      if (input.type === 'password') {
+        input.type = 'text';
+        this.classList.remove('bi-eye');
+        this.classList.add('bi-eye-slash');
+      } else {
+        input.type = 'password';
+        this.classList.remove('bi-eye-slash');
+        this.classList.add('bi-eye');
+      }
+    });
+  });
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — RAN Solo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="../../assets/css/ran.css" rel="stylesheet" />
+  <link href="../../assets/css/solo.css" rel="stylesheet"/>
+</head>
+
+
+<body>
+  <div class="ran-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="ran-sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon"><i class="bi bi-grid-fill"></i></div>
+        <div class="brand-text">Record Am Now <small>Solo Business</small></div>
+      </div>
+      <div class="sidebar-role">Solo Business</div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="sidebar-link active"><i class="bi bi-speedometer2"></i> Dashboard</a>
+        <a href="add-product.html" class="sidebar-link"><i class="bi bi-plus-circle"></i> Add Product</a>
+        <a href="products.html" class="sidebar-link"><i class="bi bi-box-seam"></i> My Products</a>
+        <a href="sales.html" class="sidebar-link"><i class="bi bi-receipt"></i> Sales</a>
+        <a href="expenses.html" class="sidebar-link"><i class="bi bi-wallet2"></i> Expenses</a>
+        <a href="losses.html" class="sidebar-link"><i class="bi bi-exclamation-triangle"></i> Losses</a>
+        <a href="tax-report.html" class="sidebar-link"><i class="bi bi-file-earmark-text"></i> Tax Report</a>
+        <div class="sidebar-section-label">Account</div>
+        <a href="profile.html" class="sidebar-link"><i class="bi bi-person-circle"></i> Profile</a>
+        <a href="billing.html" class="sidebar-link"><i class="bi bi-credit-card"></i> Billing</a>
+        <a href="../../auth/login.html" class="sidebar-link"><i class="bi bi-box-arrow-right"></i> Sign Out</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="avatar">AM</div>
+          <div class="user-info">
+            <div class="user-name">Ade Michael</div>
+            <div class="user-role">Solo Business</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="ran-overlay"></div>
+
+    <div class="ran-main">
+      <header class="ran-header">
+        <button class="header-toggle"><i class="bi bi-list"></i></button>
+        <h1 class="header-title">Dashboard</h1>
+        <div class="ms-auto">
+          <div class="header-avatar">AM</div>
+        </div>
+      </header>
+
+      <main class="ran-content">
+
+        <!-- Page Header -->
+        <div class="mb-4">
+          <div class="d-flex align-items-start justify-content-between gap-2 flex-wrap mb-1">
+            <h2 class="fw-700 mb-0" style="font-size:1.25rem;">Good morning, Ade! 👋</h2>
+            <a href="billing.html" class="btn-ran btn-ran-primary btn-ran-sm flex-shrink-0"><i
+                class="bi bi-lightning-fill"></i> Upgrade</a>
+          </div>
+          <p class="text-muted mb-0" style="font-size:.82rem;">Wednesday, 3 June 2026 &nbsp;·&nbsp; Solo Business
+            &nbsp;·&nbsp; <span style="color:#856404;font-weight:600;">Free Plan</span></p>
+        </div>
+
+        <!-- Upgrade Alert -->
+        <div class="alert alert-dismissible mb-4" role="alert"
+          style="border-radius:var(--ran-radius);border-color:#bfdbfe;background:#eff6ff;font-size:.85rem;overflow:hidden;">
+          <button type="button" class="btn-close float-end" data-bs-dismiss="alert" aria-label="Close"></button>
+          <i class="bi bi-info-circle-fill me-2" style="color:#2563eb;"></i>
+          <strong>Free Plan.</strong> Upgrade to <strong>Solo Pro</strong> (₦2,500/mo) for WhatsApp reports &amp; AI
+          insights.
+          <a href="billing.html" class="fw-700 ms-1" style="color:var(--ran-primary);">Upgrade →</a>
+        </div>
+
+        <!-- Stat Cards — 2 mobile / 3 desktop (col-12 col-sm-6 col-lg-4) -->
+        <div class="row g-3 mb-4">
+          <div class="col-12 col-sm-6 col-lg-4">
+            <div class="stat-card h-100">
+              <div class="stat-icon green"><i class="bi bi-cash-stack"></i></div>
+              <div class="stat-label">Today's Revenue</div>
+              <div class="stat-value">₦185K</div>
+              <div class="stat-change up"><i class="bi bi-arrow-up-short"></i>+12% vs yesterday</div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4">
+            <div class="stat-card h-100">
+              <div class="stat-icon blue"><i class="bi bi-bag-check-fill"></i></div>
+              <div class="stat-label">Items Sold Today</div>
+              <div class="stat-value">7</div>
+              <div class="stat-change up"><i class="bi bi-arrow-up-short"></i>+3 vs yesterday</div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4">
+            <div class="stat-card h-100">
+              <div class="stat-icon purple"><i class="bi bi-boxes"></i></div>
+              <div class="stat-label">Stock Value</div>
+              <div class="stat-value">₦4.2M</div>
+              <div class="stat-change" style="color:var(--ran-text-muted);">Across 68 products</div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4">
+            <div class="stat-card h-100">
+              <div class="stat-icon teal"><i class="bi bi-graph-up-arrow"></i></div>
+              <div class="stat-label">Month Profit</div>
+              <div class="stat-value">₦620K</div>
+              <div class="stat-change up"><i class="bi bi-arrow-up-short"></i>+8% vs last month</div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4">
+            <div class="stat-card h-100">
+              <div class="stat-icon yellow"><i class="bi bi-receipt-cutoff"></i></div>
+              <div class="stat-label">Est. Tax (VAT 7.5%)</div>
+              <div class="stat-value">₦93K</div>
+              <div class="stat-change" style="color:var(--ran-warning);"><a href="tax-report.html"
+                  style="color:inherit;text-decoration:none;">View report →</a></div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4">
+            <div class="stat-card h-100">
+              <div class="stat-icon red"><i class="bi bi-exclamation-triangle-fill"></i></div>
+              <div class="stat-label">Low Stock Alerts</div>
+              <div class="stat-value">3</div>
+              <div class="stat-change down"><a href="products.html"
+                  style="color:var(--ran-danger);text-decoration:none;">See products →</a></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Actions + Business Health -->
+        <div class="row g-3 mb-4">
+
+          <!-- Quick Actions -->
+          <div class="col-12 col-lg-7">
+            <div class="ran-card h-100">
+              <div class="ran-card-header">
+                <h6><i class="bi bi-lightning-fill text-warning me-2"></i>Quick Actions</h6>
+              </div>
+              <div class="ran-card-body">
+                <div class="row g-3 mb-3">
+                  <div class="col-12 col-sm-6 col-lg-4">
+                    <a href="add-product.html" class="quick-action-card">
+                      <div class="quick-action-icon"
+                        style="background:linear-gradient(135deg,#0a6640,#198754);color:#fff;">
+                        <i class="bi bi-mic-fill"></i>
+                      </div>
+                      <div class="quick-action-title">Add Product</div>
+                      <div class="quick-action-desc">Voice or manual entry — add a new item to inventory instantly.
+                      </div>
+                      <span class="quick-action-link">Add now →</span>
+                    </a>
+                  </div>
+                  <div class="col-12 col-sm-6 col-lg-4">
+                    <a href="sales.html" class="quick-action-card">
+                      <div class="quick-action-icon"
+                        style="background:linear-gradient(135deg,#1d4ed8,#3b82f6);color:#fff;">
+                        <i class="bi bi-cash-register"></i>
+                      </div>
+                      <div class="quick-action-title">Record Sale</div>
+                      <div class="quick-action-desc">Log a sale, print receipt, and update stock automatically.</div>
+                      <span class="quick-action-link">Sell now →</span>
+                    </a>
+                  </div>
+                  <div class="col-12 col-sm-6 col-lg-4">
+                    <a href="expenses.html" class="quick-action-card">
+                      <div class="quick-action-icon"
+                        style="background:linear-gradient(135deg,#d97706,#f59e0b);color:#fff;">
+                        <i class="bi bi-wallet2"></i>
+                      </div>
+                      <div class="quick-action-title">Log Expense</div>
+                      <div class="quick-action-desc">Snap a receipt or type it in — keep accurate profit records.</div>
+                      <span class="quick-action-link">Log now →</span>
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Low Stock Warning -->
+                <div class="d-flex align-items-start gap-2 p-3"
+                  style="background:var(--ran-danger-bg);border-radius:var(--ran-radius-sm);border:1px solid #fecaca;">
+                  <i class="bi bi-exclamation-circle-fill text-danger flex-shrink-0 mt-1"></i>
+                  <div style="font-size:.82rem;">
+                    <strong class="text-danger">Low Stock:</strong> Tecno Spark 20, Ariel Powder, and Peak Milk are
+                    running low.
+                  </div>
+                  <a href="products.html" class="btn btn-sm btn-danger ms-auto flex-shrink-0"
+                    style="border-radius:6px;font-size:.76rem;white-space:nowrap;">Restock</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Business Health Score -->
+          <div class="col-12 col-lg-5">
+            <div class="ran-card h-100">
+              <div class="ran-card-header">
+                <h6><i class="bi bi-heart-pulse-fill text-danger me-2"></i>Business Health</h6>
+                <span class="badge-ran badge-success">Good Standing</span>
+              </div>
+              <div class="ran-card-body">
+                <div class="text-center mb-4">
+                  <div style="font-size:3.25rem;font-weight:800;color:var(--ran-primary);line-height:1;">74</div>
+                  <div style="font-size:.8rem;color:var(--ran-text-muted);font-weight:600;">out of 100</div>
+                </div>
+
+                <div class="health-bar-row">
+                  <div class="health-bar-label"><span>Stock Coverage</span><span
+                      style="color:var(--ran-primary);">82%</span></div>
+                  <div class="health-bar-track">
+                    <div class="health-bar-fill" style="width:82%;background:var(--ran-primary);"></div>
+                  </div>
+                </div>
+                <div class="health-bar-row">
+                  <div class="health-bar-label"><span>Sales vs Target</span><span style="color:#3b82f6;">68%</span>
+                  </div>
+                  <div class="health-bar-track">
+                    <div class="health-bar-fill" style="width:68%;background:#3b82f6;"></div>
+                  </div>
+                </div>
+                <div class="health-bar-row">
+                  <div class="health-bar-label"><span>Expense Control</span><span
+                      style="color:var(--ran-warning);">71%</span></div>
+                  <div class="health-bar-track">
+                    <div class="health-bar-fill" style="width:71%;background:var(--ran-warning);"></div>
+                  </div>
+                </div>
+                <div class="health-bar-row">
+                  <div class="health-bar-label"><span>Record Keeping</span><span style="color:#198754;">90%</span></div>
+                  <div class="health-bar-track">
+                    <div class="health-bar-fill" style="width:90%;background:#198754;"></div>
+                  </div>
+                </div>
+                <div class="health-bar-row mb-0">
+                  <div class="health-bar-label"><span>Profit Margin</span><span
+                      style="color:var(--ran-danger);">55%</span></div>
+                  <div class="health-bar-track">
+                    <div class="health-bar-fill" style="width:55%;background:var(--ran-danger);"></div>
+                  </div>
+                </div>
+
+                <div class="ai-tip">
+                  <div class="ai-tip-label"><i class="bi bi-stars me-1"></i>AI Tip</div>
+                  <div class="ai-tip-text">Your best selling day this week was Friday. Consider restocking Indomie and
+                    Beverages before the weekend rush.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Sales -->
+        <div class="ran-card" style="overflow:hidden; min-width:0;">
+
+          <!-- Card header — fixed, never scrolls -->
+          <div class="ran-card-header">
+            <h6><i class="bi bi-receipt me-2 text-success"></i>Recent Sales</h6>
+            <a href="sales.html" class="btn-ran btn-ran-ghost btn-ran-sm">View All →</a>
+          </div>
+
+          <!-- table-responsive: Bootstrap's proven scroll container -->
+          <div class="table-responsive">
+            <div style="min-width:580px;">
+
+              <!-- Search toolbar -->
+              <div class="rs-toolbar">
+                <div class="rs-search">
+                  <i class="bi bi-search"></i>
+                  <input type="text" id="rs-search-input" placeholder="Search sales…" autocomplete="off" />
+                </div>
+                <div id="rs-count" class="rs-count">Showing <span id="rs-showing">5</span> of <span
+                    id="rs-total">5</span> entries</div>
+              </div>
+
+              <!-- Table -->
+              <table class="rs-table" id="rs-table">
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Qty</th>
+                    <th>Amount</th>
+                    <th>Profit</th>
+                    <th>Payment</th>
+                    <th>Time</th>
+                  </tr>
+                </thead>
+                <tbody id="rs-tbody">
+                  <tr>
+                    <td>
+                      <div class="fw-600">Indomie Super Pack</div>
+                      <div class="rs-sub">FMCG</div>
+                    </td>
+                    <td>3 cartons</td>
+                    <td class="rs-amount">₦13,500</td>
+                    <td><span class="badge-ran badge-success">₦3,000</span></td>
+                    <td><span class="badge-ran badge-success">Cash</span></td>
+                    <td class="rs-time">Today 11:22 AM</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="fw-600">Tecno Spark 20</div>
+                      <div class="rs-sub">Electronics</div>
+                    </td>
+                    <td>1 piece</td>
+                    <td class="rs-amount">₦85,000</td>
+                    <td><span class="badge-ran badge-success">₦12,000</span></td>
+                    <td><span class="badge-ran badge-info">Transfer</span></td>
+                    <td class="rs-time">Today 10:05 AM</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="fw-600">Malta Guinness 24-pack</div>
+                      <div class="rs-sub">Beverages</div>
+                    </td>
+                    <td>5 cartons</td>
+                    <td class="rs-amount">₦16,000</td>
+                    <td><span class="badge-ran badge-success">₦2,500</span></td>
+                    <td><span class="badge-ran badge-success">Cash</span></td>
+                    <td class="rs-time">Today 9:40 AM</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="fw-600">Peak Milk 400g</div>
+                      <div class="rs-sub">FMCG</div>
+                    </td>
+                    <td>12 pieces</td>
+                    <td class="rs-amount">₦21,600</td>
+                    <td><span class="badge-ran badge-success">₦4,800</span></td>
+                    <td><span class="badge-ran badge-purple">POS</span></td>
+                    <td class="rs-time">Yesterday 4:10 PM</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="fw-600">Ankara Print Fabric</div>
+                      <div class="rs-sub">Fashion</div>
+                    </td>
+                    <td>2 pieces</td>
+                    <td class="rs-amount">₦25,000</td>
+                    <td><span class="badge-ran badge-success">₦5,000</span></td>
+                    <td><span class="badge-ran badge-info">Transfer</span></td>
+                    <td class="rs-time">Yesterday 1:30 PM</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <!-- Pagination footer -->
+              <div class="rs-footer">
+                <div class="rs-info" id="rs-info">Showing 1–5 of 5</div>
+                <div class="rs-pages" id="rs-pages"></div>
+              </div>
+
+            </div>
+          </div><!-- /table-responsive -->
+
+        </div><!-- /ran-card -->
+
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../assets/js/ran.js"></script>
+  <script>
+    /* ── Recent Sales: search + pagination — no library needed ── */
+    (function () {
+      const PER_PAGE = 5;
+      const tbody = document.getElementById('rs-tbody');
+      const input = document.getElementById('rs-search-input');
+      const info = document.getElementById('rs-info');
+      const pages = document.getElementById('rs-pages');
+
+      let allRows = [], filtered = [], page = 1;
+
+      function init() {
+        allRows = Array.from(tbody.querySelectorAll('tr'));
+        filtered = [...allRows];
+        render();
+      }
+
+      function render() {
+        const total = filtered.length;
+        const totalPages = Math.max(1, Math.ceil(total / PER_PAGE));
+        page = Math.min(page, totalPages);
+        const lo = (page - 1) * PER_PAGE, hi = Math.min(lo + PER_PAGE, total);
+
+        allRows.forEach(r => r.style.display = 'none');
+
+        if (total === 0) {
+          if (!tbody.querySelector('.rs-empty-row')) {
+            const e = document.createElement('tr');
+            e.className = 'rs-empty-row';
+            e.innerHTML = '<td colspan="6" class="rs-empty">No matching records found.</td>';
+            tbody.appendChild(e);
+          }
+        } else {
+          tbody.querySelector('.rs-empty-row')?.remove();
+          filtered.slice(lo, hi).forEach(r => r.style.display = '');
+        }
+
+        info.textContent = total ? `Showing ${lo + 1}–${hi} of ${total}` : 'No results';
+
+        /* Pagination buttons */
+        pages.innerHTML = '';
+        const btn = (lbl, p, dis, active) => {
+          const b = document.createElement('button');
+          b.innerHTML = lbl; b.disabled = dis;
+          if (active) b.classList.add('on');
+          b.addEventListener('click', () => { page = p; render(); });
+          pages.appendChild(b);
+        };
+
+        btn('‹', page - 1, page === 1, false);
+
+        let lo2 = Math.max(1, page - 2), hi2 = Math.min(totalPages, lo2 + 4);
+        if (hi2 - lo2 < 4) lo2 = Math.max(1, hi2 - 4);
+        for (let i = lo2; i <= hi2; i++) btn(i, i, false, i === page);
+
+        btn('›', page + 1, page === totalPages, false);
+      }
+
+      input.addEventListener('input', function () {
+        const q = this.value.toLowerCase().trim();
+        filtered = q ? allRows.filter(r => r.textContent.toLowerCase().includes(q)) : [...allRows];
+        page = 1;
+        render();
+      });
+
+      init();
+    })();
+  </script>
+</body>
+
+</html>

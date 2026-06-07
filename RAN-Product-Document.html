@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RAN — Record Am Now: Full Product Document v2.0</title>
+  
+  <link href="assets/css/docs.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="page">
+
+  <!-- ═══════════════════════════════ COVER ═══════════════════════════════ -->
+  <div class="cover">
+    <div class="badge">Internal Product Document</div>
+    <h1>RAN — Record Am Now</h1>
+    <h2>Full Product Vision &amp; Build Specification</h2>
+    <p class="tagline">"The simplest way for Nigerian businesses to manage inventory, track sales, and understand their market — using just their voice and camera."</p>
+    <p class="meta">Version 2.0 &nbsp;|&nbsp; May 2026 &nbsp;|&nbsp; Confidential</p>
+    <div class="version-note">v4.0 — Stack: Laravel + Livewire + MySQL · AI: Gemini Flash + Whisper · Price Management added</div>
+  </div>
+
+  <!-- ═══════════════════════════════ TOC ═══════════════════════════════ -->
+  <div class="toc">
+    <h4>Table of Contents</h4>
+    <ol>
+      <li><span>1.</span> What RAN Is</li>
+      <li><span>2.</span> The Problem RAN Solves</li>
+      <li><span>3.</span> Core Principles</li>
+      <li><span>4.</span> Business Modes — Solo vs. Business</li>
+      <li><span>5.</span> Solo Mode — Full Breakdown</li>
+      <li><span>6.</span> Business Mode — Full Breakdown</li>
+      <li><span>7.</span> Shared Core Features</li>
+      <li><span>  └</span> 7.2 Product Price Lookup &amp; Price Management (Snap-to-Price, Price Board, Bulk Update, History)</li>
+      <li><span>8.</span> AI Features</li>
+      <li><span>9.</span> Pro Plan Features — WhatsApp &amp; Market Intelligence</li>
+      <li><span>10.</span> Pricing Plan Structure</li>
+      <li><span>11.</span> Data Models</li>
+      <li><span>12.</span> Technology Stack (Laravel 11 · Livewire 3 · MySQL 8 · Alpine.js)</li>
+      <li><span>13.</span> Recommended Build Order (10 Phases)</li>
+      <li><span>14.</span> What Makes RAN Different</li>
+    </ol>
+  </div>
+
+  <!-- ═══════════════════════════════ 1. WHAT RAN IS ═══════════════════════════════ -->
+  <h2 class="section">1. What RAN Is</h2>
+  <p><strong>Record Am Now (RAN)</strong> is a business management SaaS built specifically for Nigerian small and medium businesses — market traders, electronics dealers, retailers, FMCG distributors, and service providers. It solves the single biggest problem that kills every inventory tool in this market: <strong>recording business data is too hard for non-tech staff.</strong></p>
+  <p>RAN brings together inventory management, sales tracking, expense recording, employee management, and automated Nigerian tax reporting — all designed so that a cashier, store keeper, or sales rep with zero tech background can operate it confidently, using voice and camera instead of typing.</p>
+  <p>There are two business modes — <strong>Solo</strong> for single-person businesses and <strong>Business</strong> for teams with multiple staff — each with its own tailored interface so neither type feels like they're using something built for the other.</p>
+
+  <!-- ═══════════════════════════════ 2. THE PROBLEM ═══════════════════════════════ -->
+  <h2 class="section">2. The Problem RAN Solves</h2>
+  <p>Most inventory tools fail in the Nigerian SME market for the same reasons:</p>
+  <ul class="plain">
+    <li>Staff have to type product names, prices, and quantities manually — they won't</li>
+    <li>The interface is designed for accountants, not traders or cashiers</li>
+    <li>Business owners have to open the app to know what's happening — they don't</li>
+    <li>Tax reporting requires an accountant to interpret the data — an expense most SMEs avoid</li>
+    <li>There is zero visibility into what the broader market is doing</li>
+  </ul>
+  <p>Nigerian business owners communicate on WhatsApp, document with voice notes, and verify with camera photos. <strong>RAN meets them exactly there</strong> — snap a product to add it, speak a sale to record it, and receive your business intelligence on WhatsApp without ever opening the app.</p>
+
+  <!-- ═══════════════════════════════ 3. CORE PRINCIPLES ═══════════════════════════════ -->
+  <h2 class="section">3. Core Principles</h2>
+  <table>
+    <tr><th>Principle</th><th>What It Means in Practice</th></tr>
+    <tr><td><strong>Voice and camera first</strong></td><td>Every data entry task can be completed by speaking and snapping — typing is always optional, never required</td></tr>
+    <tr><td><strong>Dead simple to use</strong></td><td>If a staff member can use WhatsApp, they can use RAN. No training manual needed</td></tr>
+    <tr><td><strong>Each role sees only what they need</strong></td><td>A cashier's screen is a cart. A store keeper's screen is stock movement. Complexity lives only in the manager view</td></tr>
+    <tr><td><strong>Intelligence grows with usage</strong></td><td>The more data recorded, the smarter the AI recommendations and market insights become</td></tr>
+    <tr><td><strong>WhatsApp-native for owners</strong></td><td>Summaries, alerts, and business queries reach the owner on WhatsApp — where they already are</td></tr>
+    <tr><td><strong>Tax is automatic, not manual</strong></td><td>Nigerian tax obligations are calculated in the background from daily activity — no separate process needed</td></tr>
+    <tr><td><strong>Build once, serve both modes</strong></td><td>Solo and Business modes share one codebase — the interface adapts based on how the business is registered</td></tr>
+  </table>
+
+  <!-- ═══════════════════════════════ 4. BUSINESS MODES ═══════════════════════════════ -->
+  <h2 class="section">4. Business Modes — Solo vs. Business</h2>
+  <p>During registration, one question determines the entire experience:</p>
+
+  <div class="flow">How do you run your business?
+
+  ○  Just me — I handle everything myself
+  ○  I have a team — I have staff, cashiers, or store keepers</div>
+
+  <p>That single answer sets the mode. It controls what screens are shown, what features are accessible, and how the dashboard is laid out. Nothing else changes — the underlying data, the AI, the tax engine, and the receipt system are all identical under the hood.</p>
+
+  <div class="mode-grid">
+    <div class="mode-card">
+      <div class="mode-icon">👤</div>
+      <div class="mode-title">Solo Mode</div>
+      <div class="mode-subtitle">One person runs everything</div>
+      <div class="mode-desc">Designed for the trader, market vendor, or one-person shop. A single unified view where inventory, sales, expenses, and tax are all reachable in two taps. No staff management, no role setup — just record and go.</div>
+      <ul>
+        <li>Market traders and street vendors</li>
+        <li>One-person retail shops</li>
+        <li>Freelancers who sell physical goods</li>
+        <li>Home-based businesses</li>
+      </ul>
+    </div>
+    <div class="mode-card secondary">
+      <div class="mode-icon">🏢</div>
+      <div class="mode-title">Business Mode</div>
+      <div class="mode-subtitle">Owner + staff team, single location</div>
+      <div class="mode-desc">Designed for shops, showrooms, and stores with a manager, cashiers, store keepers, and sales reps. Every staff member has their own login and sees only what their role requires. The owner sees everything.</div>
+      <ul>
+        <li>Electronics showrooms and stores</li>
+        <li>Supermarkets and provision stores</li>
+        <li>Warehouses with sales counters</li>
+        <li>Any business with 2+ staff handling inventory or sales</li>
+      </ul>
+    </div>
+  </div>
+
+  <h4 class="minor">Upgrading from Solo to Business</h4>
+  <p>If a solo user grows and hires their first cashier, they don't start over. One tap in Settings — <em>"Add a team member"</em> — switches them to Business mode. All their existing products, sales history, and tax records carry over. No data is lost.</p>
+
+  <!-- ═══════════════════════════════ 5. SOLO MODE ═══════════════════════════════ -->
+  <h2 class="section">5. Solo Mode — Full Breakdown</h2>
+
+  <h4 class="minor">Who This Is For</h4>
+  <p>A single person who is simultaneously the owner, cashier, store keeper, and accountant of their business. They are almost always on mobile. They don't have time to navigate complex menus. Every action needs to be achievable in under 30 seconds.</p>
+
+  <h4 class="minor">The Solo Dashboard</h4>
+  <p>One screen. Everything visible at a glance without scrolling. No sidebar full of modules they don't need — just the numbers that matter and the three actions they take every day.</p>
+
+  <div class="screen-mock">
+    <div class="screen-title">Solo Dashboard — Today's View</div>
+    <div class="screen-body">
+      <div class="row"><span class="label">Today's Revenue</span><span class="value">₦185,000</span></div>
+      <div class="row"><span class="label">Items Sold Today</span><span class="value">7 transactions</span></div>
+      <div class="row"><span class="label">Current Stock Value</span><span class="value">₦4,200,000</span></div>
+      <div class="row"><span class="label">This Month's Profit</span><span class="value">₦620,000</span></div>
+      <div class="row"><span class="label">Estimated Tax (Month)</span><span class="value">₦93,000</span></div>
+      <div class="row"><span class="label">Low Stock Alerts</span><span class="value">3 products</span></div>
+    </div>
+  </div>
+
+  <p>Below the summary cards, three large quick-action buttons dominate the screen:</p>
+  <table>
+    <tr><th>Button</th><th>What It Does</th></tr>
+    <tr><td>➕ Add Product</td><td>Opens the snap + voice product entry flow</td></tr>
+    <tr><td>💰 Record Sale</td><td>Opens the quick sale screen — tap product, confirm, done</td></tr>
+    <tr><td>📋 Log Expense</td><td>Opens expense entry — snap receipt or speak the amount</td></tr>
+  </table>
+
+  <h4 class="minor">Solo — Full Feature Access</h4>
+  <table>
+    <tr><th>Feature</th><th>How a Solo User Accesses It</th></tr>
+    <tr><td>Add/manage products</td><td>Snap + voice flow, or quick manual entry. Full product list in one scroll</td></tr>
+    <tr><td>Record a sale</td><td>Tap product → enter quantity → approve → optional receipt. Done in 3 taps</td></tr>
+    <tr><td>Log an expense</td><td>Snap receipt → AI fills amount, date, vendor → tap category → save</td></tr>
+    <tr><td>Record a loss</td><td>Tap "Log Loss" → speak what happened → AI categorizes it</td></tr>
+    <tr><td>View stock levels</td><td>Full product list with current quantity, reorder alerts highlighted in red</td></tr>
+    <tr><td>Monthly tax report</td><td>One tap → PDF generated → auto-calculated from all recorded activity</td></tr>
+    <tr><td>Business Health Score</td><td>Displayed on dashboard — one number with a one-line AI explanation</td></tr>
+    <tr><td>Sales history</td><td>Scrollable list by date. Filter by product or date range. Export to PDF</td></tr>
+    <tr><td>Expense history</td><td>Categorized list. Filter by month. Totals by category shown automatically</td></tr>
+  </table>
+
+  <h4 class="minor">Solo — A Typical Day</h4>
+  <div class="flow">7:30am — Owner opens RAN, sees yesterday's summary on the dashboard
+        ↓
+8:00am — New stock arrives. Snaps each product, speaks price and quantity. Done in 5 minutes
+        ↓
+10:15am — Customer buys 2 items. Owner taps "Record Sale", selects products, taps Approve
+Receipt sent to customer's WhatsApp. Stock updated automatically
+        ↓
+2:00pm — Owner pays for delivery. Opens RAN, taps "Log Expense", snaps the waybill
+AI reads the amount and fills the form. Owner selects "Logistics", saves
+        ↓
+5:45pm — Checks dashboard. Sees today's profit and a low-stock alert on one product
+        ↓
+End of month — Taps "Generate Tax Report". PDF ready in 8 seconds. Sends to accountant</div>
+
+  <h4 class="minor">Solo — What Is Not Shown</h4>
+  <p>Solo mode hides everything that requires multiple people to be meaningful:</p>
+  <ul class="plain">
+    <li>Staff management screens — not relevant with no staff</li>
+    <li>Role-based access controls — only one account exists</li>
+    <li>Per-cashier performance tracking — the owner is the only cashier</li>
+    <li>Goods receiving workflows — the owner receives and records everything directly</li>
+  </ul>
+  <p>These screens become available automatically the moment the user switches to Business mode.</p>
+
+  <!-- ═══════════════════════════════ 6. BUSINESS MODE ═══════════════════════════════ -->
+  <h2 class="section">6. Business Mode — Full Breakdown</h2>
+
+  <h4 class="minor">Who This Is For</h4>
+  <p>A business with a physical location, a manager (or owner who manages remotely), and at least one other member of staff handling either sales, receiving goods, or managing the store floor. Business mode separates concerns — every person does their job in RAN without seeing or touching what doesn't belong to them.</p>
+
+  <h4 class="minor">Staff Setup &amp; Onboarding</h4>
+  <p>After the owner registers in Business mode, they set up their team. This happens once and takes under 10 minutes.</p>
+  <div class="flow">Owner opens Settings → "Manage Team" → "Add Staff Member"
+        ↓
+Enters staff member's name, phone number, and selects their role:
+[ Manager ]  [ Store Keeper ]  [ Cashier ]  [ Sales Rep ]
+        ↓
+System generates a login PIN for that staff member (or sends an SMS invite)
+        ↓
+Staff member opens RAN on their phone → enters PIN → sees their role-specific screen
+        ↓
+They are ready to work. No training needed — their screen shows only their tasks</div>
+
+  <h4 class="minor">The Four Roles — Detailed Breakdown</h4>
+
+  <p><strong>Role 1: Owner / Manager</strong></p>
+  <p>Has full, unrestricted access to every part of the system. This is the only role that sees reports, tax data, supplier information, staff performance, and business intelligence. Typically this is the business owner or a trusted senior manager.</p>
+  <table>
+    <tr><th>Screen</th><th>What They See</th></tr>
+    <tr><td>Dashboard</td><td>Today's revenue, total stock value, profit month-to-date, estimated tax, staff activity summary, low stock alerts, Business Health Score</td></tr>
+    <tr><td>Inventory</td><td>Full product list with all stages — ordered, in warehouse, on display, sold. Edit prices, add new products, manage suppliers</td></tr>
+    <tr><td>Orders</td><td>All purchase orders from suppliers — pending, in transit, received, discrepancies flagged</td></tr>
+    <tr><td>Sales</td><td>All transactions across all staff. Filter by cashier, date, product. See who is performing and who isn't</td></tr>
+    <tr><td>Expenses</td><td>All logged expenses categorized and totalled. Review, approve, or flag unusual entries</td></tr>
+    <tr><td>Staff</td><td>Full team list, each person's role, their login status, their sales totals for the period</td></tr>
+    <tr><td>Tax Reports</td><td>Auto-generated tax reports with full breakdown of revenue, expenses, losses, and tax liability</td></tr>
+    <tr><td>WhatsApp Bot (Pro)</td><td>Configured here — set report frequency, which alerts to receive, what queries are enabled</td></tr>
+    <tr><td>Market Intelligence (Pro)</td><td>Weekly market reports with market share data and AI recommendations</td></tr>
+  </table>
+
+  <p><strong>Role 2: Store Keeper</strong></p>
+  <p>Responsible for the physical inventory — receiving goods from suppliers, counting stock, and moving products from the warehouse to the showroom floor. They do not handle sales or money.</p>
+  <table>
+    <tr><th>Screen</th><th>What They See</th></tr>
+    <tr><td>Receive Goods</td><td>Open purchase orders awaiting delivery. Tap to confirm receipt. Enter actual quantity received. Flag discrepancies if delivery is short</td></tr>
+    <tr><td>Stock Movement</td><td>Move stock from warehouse to showroom display. Enter quantity moved. System updates both counts automatically</td></tr>
+    <tr><td>Current Stock</td><td>Read-only view of warehouse stock and showroom stock levels by product</td></tr>
+    <tr><td>Alerts</td><td>Notifications when a product needs to be moved from warehouse to replenish the showroom display</td></tr>
+  </table>
+
+  <div class="screen-mock">
+    <div class="screen-title">Store Keeper Screen — Receive Goods</div>
+    <div class="screen-body">
+      <div class="row"><span class="label">Order #PO-0042 from Mikano Electronics</span><span class="value">Tap to Open</span></div>
+      <div class="row"><span class="label">Samsung 43" TV</span><span class="value">Expected: 14</span></div>
+      <div class="row"><span class="label">LG Fridge 200L</span><span class="value">Expected: 6</span></div>
+      <div class="row"><span class="label">Haier AC 1.5HP</span><span class="value">Expected: 10</span></div>
+      <div class="row"><span class="label" style="color:#e53935;">⚠ Enter actual quantities received below, then confirm</span><span class="value"></span></div>
+    </div>
+  </div>
+
+  <p><strong>Role 3: Cashier</strong></p>
+  <p>Handles sales transactions at the counter. Their entire world in RAN is the cart screen. They never see prices in the inventory, reports, staff data, or supplier information — just the products they can sell and the transactions they have completed during their shift.</p>
+  <table>
+    <tr><th>Screen</th><th>What They See</th></tr>
+    <tr><td>New Sale (Cart)</td><td>Searchable product list. Add items to cart by tapping. Adjust quantities. Cart shows running total</td></tr>
+    <tr><td>Payment Approval</td><td>Tap "Customer Has Paid" → sale recorded → receipt options appear</td></tr>
+    <tr><td>Receipt</td><td>Send to customer email, share via WhatsApp, print, or skip</td></tr>
+    <tr><td>My Sales Today</td><td>List of their own transactions for the current shift — nothing from other cashiers</td></tr>
+  </table>
+
+  <div class="flow">Cashier opens RAN → Cart screen loads immediately
+        ↓
+Customer selects items → Cashier taps each product → adds to cart
+(Optional: Cashier speaks "Two Samsung TVs and one LG fridge" → AI builds the cart)
+        ↓
+Cart shows:  Samsung 43" TV × 2 = ₦390,000
+             LG Fridge 200L × 1 = ₦320,000
+             ─────────────────────────────
+             TOTAL:               ₦710,000
+        ↓
+Cashier shows total to customer → customer pays
+        ↓
+Cashier taps "Approve Payment"
+        ↓
+Sale recorded · Stock levels auto-updated · Receipt generated
+        ↓
+"Send receipt to customer?"
+→ Enter phone/email → Send via WhatsApp or Email
+→ Or tap "Skip"</div>
+
+  <p><strong>Role 4: Sales Rep</strong></p>
+  <p>Moves around the showroom floor, helps customers, and can record a sale from their phone without needing to go to the cashier counter. They see available stock so they can answer customer questions about what's in stock, but they do not see pricing strategy, reports, or supplier data.</p>
+  <table>
+    <tr><th>Screen</th><th>What They See</th></tr>
+    <tr><td>Stock Availability</td><td>Which products are available and in what quantity — so they can answer customers accurately</td></tr>
+    <tr><td>Record a Sale</td><td>Same cart flow as cashier — used when they close a sale on the floor</td></tr>
+    <tr><td>My Sales</td><td>Personal sales history and monthly total — motivates performance</td></tr>
+  </table>
+
+  <h4 class="minor">Business Mode — Manager Dashboard</h4>
+  <div class="screen-mock">
+    <div class="screen-title">Manager Dashboard — Business Mode</div>
+    <div class="screen-body">
+      <div class="row"><span class="label">Today's Revenue (All Staff)</span><span class="value">₦1,240,000</span></div>
+      <div class="row"><span class="label">Transactions Today</span><span class="value">18 sales</span></div>
+      <div class="row"><span class="label">Top Cashier Today</span><span class="value">Chidi — ₦520,000</span></div>
+      <div class="row"><span class="label">Stock Value (Warehouse)</span><span class="value">₦8,200,000</span></div>
+      <div class="row"><span class="label">Stock Value (Showroom)</span><span class="value">₦3,100,000</span></div>
+      <div class="row"><span class="label">Estimated Tax (Month)</span><span class="value">₦186,000</span></div>
+      <div class="row"><span class="label">Business Health Score</span><span class="value">74/100 ↑</span></div>
+      <div class="row"><span class="label" style="color:#e53935;">⚠ Low Stock: Samsung 43" TV — 2 units on display</span><span class="value"></span></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════ 7. SHARED CORE FEATURES ═══════════════════════════════ -->
+  <h2 class="section">7. Shared Core Features</h2>
+  <p>These features work in both Solo and Business modes. The interface adapts slightly — Solo users see a simpler flow, Business users see additional context like which staff member performed the action.</p>
+
+  <h3 class="sub"><span class="num">1</span> Snap + Voice Product Entry</h3>
+  <p>The single biggest friction point in any inventory tool is product entry. RAN removes it entirely. No typing required — staff snap the product and speak the details. The AI does the rest.</p>
+
+  <div class="flow">User taps "Add Product"
+        ↓
+Camera opens → User snaps the product photo
+        ↓
+Gemini Vision analyses the image
+→ Identifies product category (Electronics / Appliances / FMCG / etc.)
+→ Suggests brand and model if recognizable
+→ Pre-fills Product Category field
+        ↓
+Voice prompt plays through speaker:
+"What do you want to call this product?"
+        ↓
+User speaks → Speech-to-Text transcribes → Product Name filled
+        ↓
+"What is the selling price?"
+User speaks "ninety-five thousand naira" → ₦95,000 filled
+        ↓
+"How many units do you currently have?"
+User speaks "one carton, twelve pieces" → Quantity: 12 filled
+        ↓
+"Who is the supplier for this product?" (Business mode only)
+User speaks → Supplier Name filled
+        ↓
+"What is the cost price?" (optional — used for profit calculation)
+User speaks or taps Skip
+        ↓
+Confirm screen shows all filled fields → User reviews
+→ Tap "Save Product" → Saved instantly
+→ Or tap any field to correct it manually</div>
+
+  <table>
+    <tr><th>AI Component</th><th>Technology</th><th>What It Does</th></tr>
+    <tr><td>Image Recognition</td><td>Gemini Vision API</td><td>Identifies product type, brand, and model from photo. Pre-fills category. Works even with imperfect lighting or angle</td></tr>
+    <tr><td>Speech-to-Text</td><td>Web Speech API (free) / OpenAI Whisper (Pro)</td><td>Transcribes spoken product details. Whisper handles Nigerian accents, Yoruba/Igbo/Hausa-inflected English, and Pidgin accurately</td></tr>
+    <tr><td>Smart Number Parsing</td><td>Gemini text processing</td><td>Converts spoken numbers to digits: "fifty-five thousand" → 55000, "one carton twelve pieces" → 12, "two hundred and forty-six" → 246</td></tr>
+    <tr><td>Category Suggestion</td><td>Gemini classification</td><td>Suggests the most appropriate product category from the image + name. User can override</td></tr>
+  </table>
+
+  <h3 class="sub"><span class="num">2</span> Product Price Lookup &amp; Price Management</h3>
+  <p>New staff can look up any product's price instantly by snapping it or searching by name. The manager can update prices at any time with a confirmation step and a full audit trail of every change.</p>
+
+  <h4 class="minor">Price Lookup — For Staff (Cashiers, Sales Reps, New Employees)</h4>
+  <p>A cashier or sales rep who doesn't know a product's price — or wants to confirm before quoting a customer — can look it up in under 5 seconds without asking anyone.</p>
+
+  <div class="flow">Option A — Snap It:
+Staff taps "Price Check" → Camera opens → Points at product
+AI identifies the product → Price + category shown instantly
+
+Option B — Search by Name or Voice:
+Staff types "Samsung 43" or speaks "Samsung TV"
+System searches inventory → Shows matching products + prices</div>
+
+  <table>
+    <tr><th>What Staff Sees After Lookup</th><th>Detail</th></tr>
+    <tr><td>Product Name</td><td>Samsung 43" Smart TV</td></tr>
+    <tr><td>Category</td><td>Electronics — Television</td></tr>
+    <tr><td>Selling Price</td><td>₦195,000</td></tr>
+    <tr><td>Units Available (Display)</td><td>4 units in showroom</td></tr>
+    <tr><td>Last Price Update</td><td>Updated 3 days ago by Ade (Manager)</td></tr>
+  </table>
+
+  <div class="note-box">
+    <strong>Access Control on Price Lookup:</strong> Cashiers and Sales Reps see <strong>selling price only</strong> — they never see cost price or profit margin. Cost price is visible only to the Manager/Owner. This protects business confidentiality while still giving staff the information they need to serve customers.
+  </div>
+
+  <h4 class="minor">Unknown Product Snap</h4>
+  <p>If a staff member snaps a product that is not yet in the inventory, the AI recognizes it and prompts the appropriate action:</p>
+  <div class="flow">Staff snaps a product not in the system
+        ↓
+AI: "This looks like a Hisense 55" QLED TV.
+    This product is not in your inventory yet.
+
+    [Add to Inventory]   [Cancel]"
+        ↓
+If staff taps Add → Snap + Voice product entry flow opens
+with product name and category already pre-filled by AI</div>
+
+  <h4 class="minor">Price Management — For Manager / Owner</h4>
+  <p>The manager gets a dedicated <strong>Price Board</strong> — a full list of every product with its current selling price and last update date. Updating a price takes three taps and always requires confirmation before going live.</p>
+
+  <div class="screen-mock">
+    <div class="screen-title">Price Board — All Products</div>
+    <div class="screen-body">
+      <div class="row"><span class="label">Samsung 43" TV</span><span class="value">₦195,000 · Updated 3 days ago</span></div>
+      <div class="row"><span class="label">LG Fridge 200L</span><span class="value">₦320,000 · Updated 1 week ago</span></div>
+      <div class="row"><span class="label">Haier AC 1.5HP</span><span class="value">₦280,000 · Updated 2 weeks ago</span></div>
+      <div class="row"><span class="label" style="color:#e53935;">⚠ Samsung QLED 55" — Price not set yet</span><span class="value">Tap to set</span></div>
+    </div>
+  </div>
+
+  <h4 class="minor">Single Price Update Flow</h4>
+  <div class="flow">Manager taps a product on the Price Board
+        ↓
+Taps the price field → Types or speaks new price
+        ↓
+Confirmation dialog appears:
+
+  "Update selling price for Samsung 43" TV?
+   Current price:  ₦195,000
+   New price:      ₦210,000
+
+   [Cancel]     [Confirm Update]"
+        ↓
+Manager taps Confirm
+→ Price updated immediately across the entire system
+→ All future sales and receipts use the new price
+→ Change logged in Price History</div>
+
+  <h4 class="minor">Bulk Price Update</h4>
+  <p>When a supplier increases costs and multiple products need updating at once, the manager can update all of them in a single confirm action.</p>
+  <div class="flow">Manager taps "Bulk Update" on Price Board
+Ticks checkboxes next to products to update
+Types new price for each product inline
+Taps "Review All Changes"
+        ↓
+System shows full summary before anything is saved:
+
+  Samsung 43" TV:    ₦195,000  →  ₦210,000
+  LG Fridge 200L:    ₦320,000  →  ₦345,000
+  Haier AC 1.5HP:    ₦280,000  →  ₦295,000
+
+  3 products will be updated.
+
+  [Cancel]     [Confirm All Updates]"
+        ↓
+One tap confirms everything.
+All prices update simultaneously. All changes logged.</div>
+
+  <h4 class="minor">Price History (Audit Trail)</h4>
+  <p>Every price change is recorded automatically. The manager can tap any product and see its full price history — who changed it, from what, to what, and when. This protects against unauthorized changes and gives a clear record if questions arise.</p>
+  <table>
+    <tr><th>Date</th><th>Changed By</th><th>Old Price</th><th>New Price</th></tr>
+    <tr><td>May 27, 2026</td><td>Ade (Owner)</td><td>₦185,000</td><td>₦195,000</td></tr>
+    <tr><td>Apr 10, 2026</td><td>Ade (Owner)</td><td>₦175,000</td><td>₦185,000</td></tr>
+    <tr><td>Jan 3, 2026</td><td>Ade (Owner)</td><td>₦168,000</td><td>₦175,000</td></tr>
+  </table>
+
+  <div class="info-box">
+    <strong>AI Price Alerts (Pro Plan):</strong><br>
+    <strong>Stale price alert:</strong> "Samsung 43" TV price hasn't been reviewed in 60 days. The market average has moved up by 8% — you may be underpricing."<br>
+    <strong>New product suggestion:</strong> When adding a brand new product, AI suggests a competitive price range: "Similar products in your market are priced between ₦185,000 and ₦210,000."<br>
+    <strong>Margin alert:</strong> If a product's cost price increases (after a purchase order) but the selling price hasn't been updated, AI alerts: "Your cost on LG Fridge has increased by ₦18,000 since your last purchase. Consider reviewing the selling price."
+  </div>
+
+  <h3 class="sub"><span class="num">3</span> Inventory Journey Tracking <span class="role-badge business-only">Business Mode</span></h3>
+  <p>In Business mode, every product has a journey from the moment it is ordered from a supplier to the moment it is sold to a customer. RAN tracks every stage so the owner always knows exactly where every unit is.</p>
+
+  <div class="flow">STAGE 1: ORDER PLACED
+Owner creates a Purchase Order → specifies product, quantity, supplier, expected delivery date
+
+STAGE 2: GOODS RECEIVED
+Store Keeper confirms delivery → enters actual quantity received
+If quantity received ≠ quantity ordered → AI flags discrepancy immediately
+
+STAGE 3: IN WAREHOUSE
+Units are in back stock. Not yet on display. Owner and Store Keeper can see this count
+
+STAGE 4: ON DISPLAY (Showroom)
+Store Keeper moves units from warehouse to showroom floor
+System records exact quantity moved and timestamp
+
+STAGE 5: SOLD
+Cashier or Sales Rep records a sale
+Unit count on display decreases automatically</div>
+
+  <table>
+    <tr><th>Product</th><th>Ordered</th><th>Received</th><th>Warehouse</th><th>Display</th><th>Sold (Month)</th></tr>
+    <tr><td>Samsung 43" TV</td><td>14</td><td>14</td><td>8</td><td>4</td><td>2</td></tr>
+    <tr><td>LG Fridge 200L</td><td>6</td><td>6</td><td>2</td><td>4</td><td>0</td></tr>
+    <tr><td>Haier AC 1.5HP</td><td>10</td><td>8</td><td>5</td><td>3</td><td>0</td></tr>
+  </table>
+
+  <table>
+    <tr><th>Automatic Alert</th><th>Trigger Condition</th><th>Who Sees It</th></tr>
+    <tr><td>Delivery discrepancy</td><td>Received quantity ≠ ordered quantity</td><td>Manager — confirm with supplier</td></tr>
+    <tr><td>Low display stock</td><td>Showroom display hits 1 unit</td><td>Store Keeper — move units from warehouse</td></tr>
+    <tr><td>Low warehouse stock</td><td>Total stock (warehouse + display) falls below reorder threshold</td><td>Manager — place new purchase order</td></tr>
+    <tr><td>Dead stock alert</td><td>Product on display for 21+ days with zero sales</td><td>Manager — consider repricing or repositioning</td></tr>
+    <tr><td>High velocity alert</td><td>Product selling significantly faster than average</td><td>Manager — consider restocking before stockout</td></tr>
+  </table>
+
+  <div class="note-box">
+    <strong>Solo Mode — Simplified Inventory:</strong> Solo users don't have a separate warehouse and showroom workflow. They simply have a stock count per product that decreases when a sale is recorded and increases when they add new stock. All the same alerts (low stock, dead stock, high velocity) still fire.
+  </div>
+
+  <h3 class="sub"><span class="num">3</span> Cashier Cart + Payment Approval + Receipt</h3>
+  <p>A full point-of-sale flow that any cashier can operate without training. In Solo mode, the owner uses the same flow themselves. In Business mode, each cashier has their own account and their sales are tracked individually.</p>
+
+  <div class="flow">Step 1 — Open New Sale
+Cashier taps "New Sale" → Product search screen opens
+Products can be added by:
+   • Tapping from a searchable list
+   • Scanning a barcode (future feature)
+   • Voice: "Two Samsung 43 TVs and one LG fridge" → AI builds cart
+
+Step 2 — Review Cart
+Cart shows itemized list with quantities and prices
+Running total updates in real time
+Cashier can remove items or change quantities before approval
+
+Step 3 — Payment
+Cashier shows total to customer → Customer pays
+(No payment processing integrated — cashier confirms cash/transfer was received)
+Cashier taps "Confirm Payment Received"
+
+Step 4 — Sale Recorded
+Transaction saved with: cashier ID, timestamp, items, quantities, total, payment method
+Stock levels updated automatically for every item in the cart
+
+Step 5 — Receipt
+System generates receipt instantly with:
+→ Business name + logo
+→ Transaction ID and date/time
+→ Itemized list with unit prices and quantities
+→ Subtotal, any discount, grand total
+→ Cashier name
+→ "Thank you" message (customizable)
+
+Receipt delivery options:
+→ Email to customer (enter email address)
+→ Share via WhatsApp (enter phone number — opens WhatsApp with receipt attached)
+→ Print (connects to Bluetooth thermal printer)
+→ Skip (no receipt sent)</div>
+
+  <h3 class="sub"><span class="num">4</span> Expense Logging with AI Receipt OCR</h3>
+  <p>Any business expense — logistics, utilities, supplies, rent — can be logged in under 30 seconds by snapping the receipt.</p>
+  <div class="flow">User taps "Log Expense" → Camera opens
+User snaps the paper receipt or waybill
+        ↓
+AI (Gemini Vision) reads the receipt:
+→ Extracts: Amount, Vendor Name, Date, Line Items
+→ Suggests expense category based on vendor type
+        ↓
+Pre-filled form appears:
+   Amount: ₦45,000  ✓
+   Vendor: Dangote Cement  ✓
+   Date: 14 May 2026  ✓
+   Category: [Building & Supplies] ← AI suggestion, user can change
+        ↓
+User taps Save. Expense logged.
+Receipt image stored and linked to the record.</div>
+
+  <h3 class="sub"><span class="num">5</span> Loss &amp; Catastrophe Recording</h3>
+  <p>Damaged goods, theft, fire damage, and spoilage are all recordable losses that legally reduce taxable income under Nigerian tax law. RAN makes recording these events fast so they're not forgotten.</p>
+  <table>
+    <tr><th>Loss Type</th><th>Examples</th><th>Tax Impact</th></tr>
+    <tr><td>Damaged goods</td><td>Broken appliances, water damage, cracked screens</td><td>Deductible — reduces taxable profit</td></tr>
+    <tr><td>Theft / Pilferage</td><td>Staff theft, shoplifting, burglary</td><td>Deductible — reduces taxable profit</td></tr>
+    <tr><td>Spoilage</td><td>Expired food, perishable goods</td><td>Deductible — reduces taxable profit</td></tr>
+    <tr><td>Catastrophic loss</td><td>Fire, flood, natural disaster</td><td>Deductible — reduces taxable profit</td></tr>
+  </table>
+
+  <h3 class="sub"><span class="num">6</span> Automated Nigerian Tax Reporting</h3>
+  <p>RAN calculates tax liability automatically from all recorded activity — sales, expenses, losses, and employee costs. No accountant needed for the calculation. The output is an audit-ready PDF report.</p>
+  <table>
+    <tr><th>Tax Type</th><th>Applies To</th><th>Brackets</th></tr>
+    <tr><td>PITA (Personal Income Tax)</td><td>Individual traders, sole proprietors</td><td>Progressive: 0% → 7% → 11% → 15% → 19% → 21% → 24% based on annual income</td></tr>
+    <tr><td>CITA (Company Income Tax)</td><td>Registered limited companies</td><td>&lt;₦25M turnover: 0% | ₦25M–₦100M: 20% | &gt;₦100M: 30%</td></tr>
+  </table>
+  <p>The tax report includes: total revenue, total allowable deductions (expenses + losses), taxable income, applicable tax bracket, tax amount due, and a breakdown of what contributed to or reduced the liability.</p>
+  <p><strong>Tax Optimization AI:</strong> Before generating a report, the AI scans the data and surfaces actionable insights — uncategorized expenses that could be deductible, losses not yet recorded, and a warning if the business is approaching the next tax bracket.</p>
+
+  <!-- ═══════════════════════════════ 8. AI FEATURES ═══════════════════════════════ -->
+  <h2 class="section">8. AI Features</h2>
+
+  <h3 class="sub"><span class="num">1</span> AI Tax &amp; Business Assistant</h3>
+  <p>A chat widget embedded in the dashboard. The owner can ask any question about their business in plain English — or Pidgin — and get an instant answer powered by their own live data.</p>
+  <table>
+    <tr><th>Question</th><th>What the AI Does</th></tr>
+    <tr><td>"Why is my tax higher this month?"</td><td>Compares this month's taxable income to last month, identifies the driving factor</td></tr>
+    <tr><td>"What expenses can I deduct to reduce my tax?"</td><td>Reviews uncategorized or unlogged items and surfaces deductible candidates</td></tr>
+    <tr><td>"Am I close to the next tax bracket?"</td><td>Calculates current trajectory and warns if the next bracket will be hit</td></tr>
+    <tr><td>"Which product is giving me the most profit?"</td><td>Calculates gross margin per product using cost price and selling price data</td></tr>
+    <tr><td>"Wetin my profit be for this month?"</td><td>Understands Pidgin — responds in plain English with the month's net profit</td></tr>
+  </table>
+
+  <h3 class="sub"><span class="num">2</span> Anomaly Detection</h3>
+  <p>The AI monitors all incoming data and flags anything that looks unusual — without the owner having to go looking for it.</p>
+  <table>
+    <tr><th>Anomaly Type</th><th>Example Alert</th></tr>
+    <tr><td>Expense spike</td><td>"Logistics expenses are 3× higher than last month — ₦450,000 vs. ₦148,000 average. Review before closing the month."</td></tr>
+    <tr><td>Sales gap</td><td>"No sales recorded on Tuesday and Wednesday this week. Was the shop closed? If not, check that sales were being recorded."</td></tr>
+    <tr><td>Unusually large single transaction</td><td>"A ₦2.1M sale was recorded by Cashier Emeka at 11:43pm. Verify this transaction is correct."</td></tr>
+    <tr><td>Stock mismatch</td><td>"System shows 4 Samsung TVs on display but 6 were sold this month with only 2 received. Stock count may be off."</td></tr>
+    <tr><td>Supplier discrepancy</td><td>"Mikano Electronics has now delivered short on 3 consecutive orders. Consider reviewing the supplier relationship."</td></tr>
+  </table>
+
+  <h3 class="sub"><span class="num">3</span> Business Health Score</h3>
+  <p>A single weekly number on the dashboard — 0 to 100 — that summarizes overall business performance so the owner doesn't need to read five different reports to know how things are going.</p>
+  <div class="flow">Business Health Score — Week ending May 30, 2026
+
+Overall Score:  74 / 100   ↑ +6 from last week
+
+Revenue Trend:       ████████░░  82   Up 14% week-on-week
+Expense Ratio:       ██████░░░░  61   Expenses at 47% of revenue (target: below 40%)
+Inventory Turnover:  ███████░░░  74   Good movement — most products selling within 30 days
+Tax Liability:       ████████░░  80   Well managed — no bracket risk this month
+Profit Margin:       ██████░░░░  63   Net margin at 18% (industry average: 22%)
+
+AI Recommendation:
+Your biggest drag this week is expense ratio. Logistics costs have
+grown 31% over 3 weeks. Review delivery arrangements — negotiating
+a fixed weekly delivery fee could save approximately ₦65,000/month.</div>
+
+  <!-- ═══════════════════════════════ 9. PRO PLAN FEATURES ═══════════════════════════════ -->
+  <h2 class="section">9. Pro Plan Features — WhatsApp &amp; Market Intelligence</h2>
+
+  <h3 class="sub"><span class="num">1</span> WhatsApp Business Bot</h3>
+  <p>Nigerian business owners do not open business apps regularly — but they open WhatsApp dozens of times a day. RAN Pro delivers business intelligence directly to the owner's WhatsApp so they always know what's happening without ever needing to log into the app.</p>
+
+  <h4 class="minor">Automated Daily Morning Update</h4>
+  <div class="whatsapp-box">
+    <div class="sender">RAN Business Assistant · 7:30am</div>
+    Good morning Ade! Here's your store summary for yesterday:<br><br>
+    💰 Total Sales: ₦640,000 (9 transactions)<br>
+    📦 Top Seller: Samsung 43" TV — 3 units sold<br>
+    👤 Best Cashier: Chidi — ₦380,000<br>
+    📉 No Sales: LG AC 1.5HP — 18 days without a sale<br>
+    ⚠️ Stock Alert: Samsung 43" TV — 2 units left on display<br><br>
+    Reply with any question about your business.
+  </div>
+
+  <h4 class="minor">Automated Weekly Summary (Every Monday)</h4>
+  <div class="whatsapp-box">
+    <div class="sender">RAN Weekly Report · Monday 7:00am</div>
+    Weekly Summary — May 19–25, 2026<br><br>
+    📈 Revenue: ₦3,200,000 (↑18% vs. last week)<br>
+    💸 Expenses: ₦840,000<br>
+    📊 Net Profit: ₦2,360,000<br>
+    🏆 Top Product: LG Fridge 200L — 8 units<br>
+    👥 Staff Performance: Chidi leads with ₦1.1M in sales<br>
+    🧾 Estimated Tax This Month: ₦214,000<br><br>
+    Your business score this week: 74/100 ↑
+  </div>
+
+  <h4 class="minor">Natural Language Queries — Owner Asks, RAN Answers</h4>
+  <table>
+    <tr><th>Owner's Message</th><th>RAN's Response</th></tr>
+    <tr><td>"How many TVs did we sell this month?"</td><td>"You've sold 44 Samsung 43" TVs this month — ₦8.58M in revenue from that product alone."</td></tr>
+    <tr><td>"What's my profit for last week?"</td><td>"Last week's net profit was ₦2,360,000. Revenue was ₦3.2M and total expenses were ₦840,000."</td></tr>
+    <tr><td>"Who is my best cashier?"</td><td>"Chidi is your top cashier this month with ₦4.2M in total sales across 61 transactions."</td></tr>
+    <tr><td>"Show me everything below 5 units"</td><td>Sends a formatted list of all products with fewer than 5 units in stock</td></tr>
+    <tr><td>"Wetin happen with my expenses this month?"</td><td>RAN understands Pidgin — responds with a categorized expense breakdown</td></tr>
+    <tr><td>"Generate my tax report"</td><td>RAN generates the PDF and sends it directly in WhatsApp</td></tr>
+  </table>
+
+  <h3 class="sub"><span class="num">2</span> Market Business Intelligence</h3>
+  <p>The most powerful differentiator in RAN's Pro plan. A weekly market intelligence report tells the owner not just how their business is performing, but how it is performing <strong>relative to the entire market</strong> — competitors, pricing, and demand trends included.</p>
+
+  <h4 class="minor">Weekly Market Report</h4>
+  <div class="whatsapp-box">
+    <div class="sender">RAN Market Intelligence — Week of May 26, 2026</div>
+    Electronics Market, Computer Village, Ikeja<br><br>
+    <strong>Samsung 43" TVs</strong><br>
+    Total sold across all dealers this week: 246 units<br>
+    Your sales: 44 units → <strong>17.9% market share ✅</strong><br>
+    Market price range: ₦185,000 – ₦210,000<br>
+    Your price: ₦195,000 → Competitive ✅<br><br>
+    <strong>LG Fridge 200L</strong><br>
+    Total sold across all dealers: 89 units<br>
+    Your sales: 6 units → <strong>6.7% market share ⚠️</strong><br>
+    Market price range: ₦310,000 – ₦345,000<br>
+    Your price: ₦320,000 → Within range<br><br>
+    <strong>AI Recommendation:</strong><br>
+    Your LG Fridge market share is below average. Sales data from similar dealers suggests the issue is display placement, not price. Dealers with fridges positioned near the entrance saw 31% higher conversion. Consider moving them to a more visible position.
+  </div>
+
+  <h4 class="minor">How Market Data Scales With User Growth</h4>
+  <table>
+    <tr><th>Stage</th><th>Users in Same Market</th><th>Intelligence Source</th><th>Quality</th></tr>
+    <tr><td>Launch</td><td>0–50</td><td>Published trade data + industry benchmarks</td><td>General guidance — "Electronics dealers in Lagos typically sell X/month"</td></tr>
+    <tr><td>Growth</td><td>50–200</td><td>Anonymized RAN user base aggregate</td><td>Peer comparison — "Other RAN users in your category averaged 34 units this week"</td></tr>
+    <tr><td>Scale</td><td>200+ in same market</td><td>Real-time RAN network data</td><td>Precise market share — "You hold 17.9% of Samsung TV sales in Computer Village"</td></tr>
+  </table>
+
+  <div class="info-box">
+    <strong>Built-in Network Effect:</strong> Every new business that joins RAN in a market makes the intelligence more accurate for every existing user in that market. This creates a natural incentive for business owners to refer their neighbouring dealers to RAN — not out of altruism, but because better data benefits them directly. The Pro plan becomes more valuable the more people use it.
+  </div>
+
+  <!-- ═══════════════════════════════ 10. PRICING ═══════════════════════════════ -->
+  <h2 class="section">10. Pricing Plan Structure</h2>
+
+  <table>
+    <tr>
+      <th>Feature</th>
+      <th style="text-align:center;">Solo Free</th>
+      <th style="text-align:center;">Solo Pro<br><small>₦2,500/mo</small></th>
+      <th style="text-align:center;">Business Free</th>
+      <th style="text-align:center;">Business Pro<br><small>₦6,000/mo</small></th>
+    </tr>
+    <tr><td colspan="5" style="background:#f0f0f0; font-weight:700; font-size:11px; letter-spacing:1px; text-transform:uppercase; color:#555;">Core Features</td></tr>
+    <tr><td>Snap + Voice product entry</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+    <tr><td>Snap-to-Price lookup (staff)</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+    <tr><td>Price Board + single price update with confirmation</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+    <tr><td>Bulk price update</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+    <tr><td>Price change history &amp; audit trail</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+    <tr><td>Inventory management</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+    <tr><td>Cashier cart + payment approval</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+    <tr><td>Auto receipt (email + WhatsApp)</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+    <tr><td>Expense logging with OCR</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+    <tr><td>Loss &amp; catastrophe recording</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+    <tr><td>Automated Nigerian tax calculation</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+    <tr><td>PDF tax + financial reports</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+    <tr><td>Business Health Score</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+    <tr><td colspan="5" style="background:#f0f0f0; font-weight:700; font-size:11px; letter-spacing:1px; text-transform:uppercase; color:#555;">Business Mode Only</td></tr>
+    <tr><td>Multi-staff accounts + role-based access</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+    <tr><td>Inventory journey tracking (Order→Warehouse→Display→Sold)</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+    <tr><td>Per-cashier sales performance</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+    <tr><td>Purchase order management</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+    <tr><td colspan="5" style="background:#f0f0f0; font-weight:700; font-size:11px; letter-spacing:1px; text-transform:uppercase; color:#555;">Pro Plan Only (AI + Intelligence)</td></tr>
+    <tr><td>AI price alerts (stale price, margin squeeze, market movement)</td><td class="no">—</td><td class="yes">✓</td><td class="no">—</td><td class="yes">✓</td></tr>
+    <tr><td>AI price suggestion on new products</td><td class="no">—</td><td class="yes">✓</td><td class="no">—</td><td class="yes">✓</td></tr>
+    <tr><td>Tax optimization AI suggestions</td><td class="no">—</td><td class="yes">✓</td><td class="no">—</td><td class="yes">✓</td></tr>
+    <tr><td>Anomaly detection alerts</td><td class="no">—</td><td class="yes">✓</td><td class="no">—</td><td class="yes">✓</td></tr>
+    <tr><td>AI Tax &amp; Business Assistant (chat)</td><td class="no">—</td><td class="yes">✓</td><td class="no">—</td><td class="yes">✓</td></tr>
+    <tr><td>WhatsApp daily/weekly reports</td><td class="no">—</td><td class="yes">✓</td><td class="no">—</td><td class="yes">✓</td></tr>
+    <tr><td>WhatsApp natural language query bot</td><td class="no">—</td><td class="yes">✓</td><td class="no">—</td><td class="yes">✓</td></tr>
+    <tr><td>Market share intelligence reports</td><td class="no">—</td><td class="yes">✓</td><td class="no">—</td><td class="yes">✓</td></tr>
+    <tr><td>AI competitor &amp; pricing recommendations</td><td class="no">—</td><td class="yes">✓</td><td class="no">—</td><td class="yes">✓</td></tr>
+    <tr><td colspan="5" style="background:#f0f0f0; font-weight:700; font-size:11px; letter-spacing:1px; text-transform:uppercase; color:#555;">Limits</td></tr>
+    <tr><td>Products</td><td style="text-align:center;">Up to 50</td><td style="text-align:center;">Unlimited</td><td style="text-align:center;">Up to 200</td><td style="text-align:center;">Unlimited</td></tr>
+    <tr><td>Monthly transactions</td><td style="text-align:center;">Up to 100</td><td style="text-align:center;">Unlimited</td><td style="text-align:center;">Up to 500</td><td style="text-align:center;">Unlimited</td></tr>
+    <tr><td>Staff accounts</td><td style="text-align:center;">1</td><td style="text-align:center;">1</td><td style="text-align:center;">Up to 5</td><td style="text-align:center;">Unlimited</td></tr>
+  </table>
+
+  <!-- ═══════════════════════════════ 11. DATA MODELS ═══════════════════════════════ -->
+  <h2 class="section">11. Data Models</h2>
+  <p>The core database entities that power RAN. Every record is scoped to a <strong>business_id</strong> so data is fully isolated between businesses. Every action-related record includes a <strong>user_id</strong> so it is traceable to the specific staff member who performed it.</p>
+
+  <div class="data-model">
+    <div class="entity">Business</div>
+    <div class="field">business_id, owner_id, business_name, business_type (individual/company)</div>
+    <div class="field">mode (solo/business), plan (free/pro), registration_number</div>
+    <div class="field">industry_category, location, phone, email, logo_url</div>
+    <div class="field">tax_type (PITA/CITA), created_at, subscription_expires_at</div>
+    <br>
+    <div class="entity">User (Staff Member)</div>
+    <div class="field">user_id, business_id, full_name, phone, email</div>
+    <div class="field">role (owner / manager / store_keeper / cashier / sales_rep)</div>
+    <div class="field">pin_hash, is_active, created_at, last_login_at</div>
+    <br>
+    <div class="entity">Product</div>
+    <div class="field">product_id, business_id, name, category, brand, model</div>
+    <div class="field">selling_price, cost_price, sku, image_url, supplier_id</div>
+    <div class="field">reorder_threshold, created_by (user_id), created_at</div>
+    <br>
+    <div class="entity">Stock (Business Mode — tracks per-stage quantities)</div>
+    <div class="field">stock_id, product_id, business_id</div>
+    <div class="field">qty_warehouse, qty_display, qty_sold_lifetime</div>
+    <div class="field">last_updated_at, last_updated_by (user_id)</div>
+    <br>
+    <div class="entity">Price History</div>
+    <div class="field">price_history_id, product_id, business_id, changed_by (user_id)</div>
+    <div class="field">old_price, new_price, changed_at</div>
+    <br>
+    <div class="entity">Purchase Order</div>
+    <div class="field">po_id, business_id, supplier_id, created_by (user_id)</div>
+    <div class="field">status (pending / in_transit / received / partial / cancelled)</div>
+    <div class="field">expected_delivery_date, received_date, notes, created_at</div>
+    <br>
+    <div class="entity">Purchase Order Line Item</div>
+    <div class="field">line_id, po_id, product_id, qty_ordered, qty_received</div>
+    <div class="field">discrepancy_flagged (boolean), discrepancy_note</div>
+    <br>
+    <div class="entity">Sale (Transaction)</div>
+    <div class="field">sale_id, business_id, cashier_id (user_id)</div>
+    <div class="field">total_amount, payment_method, status (pending / approved / voided)</div>
+    <div class="field">customer_name, customer_email, customer_phone</div>
+    <div class="field">receipt_sent (boolean), receipt_method (email/whatsapp/print)</div>
+    <div class="field">created_at</div>
+    <br>
+    <div class="entity">Sale Line Item</div>
+    <div class="field">item_id, sale_id, product_id, qty_sold, unit_price, line_total</div>
+    <br>
+    <div class="entity">Expense</div>
+    <div class="field">expense_id, business_id, logged_by (user_id)</div>
+    <div class="field">amount, vendor_name, category, date, description</div>
+    <div class="field">receipt_image_url, ai_categorized (boolean), created_at</div>
+    <br>
+    <div class="entity">Loss Record</div>
+    <div class="field">loss_id, business_id, logged_by (user_id)</div>
+    <div class="field">loss_type (damaged/theft/spoilage/catastrophe)</div>
+    <div class="field">amount, product_id (nullable), description, date, document_url</div>
+    <br>
+    <div class="entity">Tax Report</div>
+    <div class="field">report_id, business_id, generated_by (user_id)</div>
+    <div class="field">period_start, period_end, total_revenue, total_expenses</div>
+    <div class="field">total_losses, taxable_income, tax_rate, tax_amount_due</div>
+    <div class="field">pdf_url, generated_at</div>
+  </div>
+
+  <!-- ═══════════════════════════════ 12. TECH STACK ═══════════════════════════════ -->
+  <h2 class="section">12. Technology Stack</h2>
+  <p>The confirmed stack is <strong>Laravel + Livewire + MySQL</strong>. Every tooling decision below is chosen to work naturally within this ecosystem — no context switching, no separate API server, everything in one Laravel application.</p>
+
+  <h4 class="minor">Core Stack</h4>
+  <table>
+    <tr><th>Layer</th><th>Technology</th><th>Why This Choice</th></tr>
+    <tr><td>Framework</td><td><strong>Laravel 11</strong></td><td>Full-stack PHP framework. Handles routing, ORM, auth, queues, mail, storage, scheduling — everything RAN needs is built in or one package away</td></tr>
+    <tr><td>Reactive UI</td><td><strong>Livewire 3</strong></td><td>Builds reactive components (cart, price lookup, dashboards, modals) without writing a separate JavaScript framework. Components are PHP classes — the whole team stays in one language</td></tr>
+    <tr><td>Blade Templates</td><td><strong>Laravel Blade</strong></td><td>The existing HTML/CSS/Bootstrap UI converts directly into Blade templates. Layouts, components, and partials keep the UI organized</td></tr>
+    <tr><td>Database</td><td><strong>MySQL 8</strong></td><td>Reliable relational database. Laravel's Eloquent ORM maps directly to MySQL tables. Migrations version-control the schema cleanly</td></tr>
+    <tr><td>Frontend JS (minimal)</td><td><strong>Alpine.js</strong></td><td>Ships with Livewire. Handles the browser-specific features Livewire can't touch — camera access, Web Speech API, microphone recording. Keeps JS minimal and readable</td></tr>
+    <tr><td>Asset Bundling</td><td><strong>Vite + Laravel Mix</strong></td><td>Compiles Bootstrap CSS, custom styles, and any Alpine.js modules. Hot reload during development</td></tr>
+  </table>
+
+  <h4 class="minor">Authentication &amp; Permissions</h4>
+  <table>
+    <tr><th>Package</th><th>Purpose</th></tr>
+    <tr><td><strong>Laravel Breeze</strong></td><td>Authentication scaffolding — login, registration, password reset, email verification. Generates clean Blade + Livewire views out of the box. Owner and staff login both handled here</td></tr>
+    <tr><td><strong>Spatie Laravel Permission</strong></td><td>Role-based access control. Assigns roles (owner, manager, store_keeper, cashier, sales_rep) to users. Middleware gates every route and Livewire component to the correct role. Most mature RBAC package in the Laravel ecosystem</td></tr>
+    <tr><td>Staff PIN Login</td><td>Custom implementation — staff can log in with a 4-digit PIN on a shared device (e.g., cashier counter tablet). PIN stored as bcrypt hash in the users table. Laravel Auth handles the rest</td></tr>
+  </table>
+
+  <h4 class="minor">AI Provider Strategy — Two APIs, Best of Each</h4>
+  <p>RAN uses <strong>Google Gemini 2.0 Flash</strong> for all vision and text AI tasks, and <strong>OpenAI Whisper</strong> for voice transcription only. This combination gives the best accuracy at the lowest cost. Both are called from Laravel Service classes — the rest of the application never knows which provider is behind each feature.</p>
+
+  <table>
+    <tr><th>Provider</th><th>Used For</th><th>Why</th></tr>
+    <tr><td><strong>Google Gemini 2.0 Flash</strong></td><td>Product image analysis, receipt OCR, business chat, tax optimization, anomaly detection, price suggestions, market reports</td><td>Cheapest capable multimodal model available. $0.075 per 1M tokens. Generous free tier for development. Handles image + text in one API call</td></tr>
+    <tr><td><strong>OpenAI Whisper</strong></td><td>Voice transcription — snap+voice product entry, cashier voice cart, WhatsApp voice queries</td><td>Best accuracy for Nigerian English, Pidgin, and mixed-language speech. $0.006 per minute of audio. No other model matches it for accent handling</td></tr>
+    <tr><td><strong>Web Speech API</strong></td><td>Voice transcription fallback on Free plan</td><td>100% free, runs in the browser via Alpine.js, no server round-trip. Less accurate but zero cost for free tier users</td></tr>
+  </table>
+
+  <h4 class="minor">Estimated AI Cost Per Business Per Month</h4>
+  <table>
+    <tr><th>Operation</th><th>Est. Volume/Month</th><th>Provider</th><th>Approx. Cost</th></tr>
+    <tr><td>Product image analysis</td><td>50 new products</td><td>Gemini Flash</td><td>~$0.04</td></tr>
+    <tr><td>Receipt OCR</td><td>100 expense receipts</td><td>Gemini Flash</td><td>~$0.06</td></tr>
+    <tr><td>Business chat queries</td><td>300 queries</td><td>Gemini Flash</td><td>~$0.18</td></tr>
+    <tr><td>Tax report generation</td><td>1 monthly</td><td>Gemini Flash</td><td>~$0.01</td></tr>
+    <tr><td>Anomaly detection scans</td><td>30 nightly jobs</td><td>Gemini Flash</td><td>~$0.09</td></tr>
+    <tr><td>WhatsApp daily summaries</td><td>30 messages</td><td>Gemini Flash</td><td>~$0.09</td></tr>
+    <tr><td>Voice transcription</td><td>200 entries × 10 sec avg</td><td>Whisper</td><td>~$0.02</td></tr>
+    <tr><td colspan="3"><strong>Total AI cost per business per month</strong></td><td><strong>~$0.49 (≈ ₦750)</strong></td></tr>
+  </table>
+  <p style="font-size:12px; color:#666;">At a ₦2,500–₦6,000/month subscription price, AI costs stay under 30% of revenue per user — a healthy margin even at early scale.</p>
+
+  <h4 class="minor">AI Integration — Laravel Implementation</h4>
+  <table>
+    <tr><th>Feature</th><th>Laravel Implementation</th></tr>
+    <tr><td>Product image analysis</td><td><code>GeminiService::analyzeProductImage($imageBase64)</code> — posts image + prompt to Gemini Vision API via <code>Http::post()</code>, returns category + name as JSON to Livewire <code>ProductEntry</code> component</td></tr>
+    <tr><td>Receipt OCR</td><td><code>GeminiService::extractReceiptData($imageBase64)</code> — same pattern, extracts amount/vendor/date, pre-fills Livewire <code>ExpenseLogger</code> form fields</td></tr>
+    <tr><td>AI Business Assistant (chat)</td><td><code>GeminiService::chat($message, $businessContext)</code> — context is Eloquent-fetched business data (recent sales, stock, expenses) injected into the prompt. Response streams back to <code>AiAssistant</code> Livewire component</td></tr>
+    <tr><td>Tax optimization</td><td><code>TaxOptimizationService::analyze($businessId)</code> — builds structured financial summary from Eloquent, sends to Gemini, returns JSON array of suggestions displayed in the tax report screen</td></tr>
+    <tr><td>Anomaly detection</td><td>Nightly <code>AnomalyDetectionJob</code> queued via Laravel Scheduler — queries last 7 days, calls <code>GeminiService::detectAnomalies($data)</code>, stores results, fires <code>AnomalyDetectedNotification</code></td></tr>
+    <tr><td>AI price suggestion</td><td><code>GeminiService::suggestPrice($productName, $category, $marketData)</code> — called when adding a new product, returns a recommended price range displayed in the <code>ProductEntry</code> form</td></tr>
+    <tr><td>Voice transcription (Pro)</td><td>Alpine.js records audio via MediaRecorder API → posts blob to <code>POST /api/transcribe</code> → <code>WhisperService::transcribe($audioFile)</code> calls OpenAI Whisper → text returned → <code>$wire.set('fieldName', $text)</code> fills the form</td></tr>
+    <tr><td>Voice transcription (Free)</td><td>Alpine.js calls <code>window.SpeechRecognition</code> directly in the browser — no server round-trip, zero cost. Result dispatched to Livewire via <code>$wire.set()</code></td></tr>
+    <tr><td>WhatsApp query bot</td><td>Inbound webhook → <code>HandleWhatsAppQueryJob</code> dispatched → <code>GeminiService::chat($userMessage, $businessContext)</code> → reply sent via Twilio SDK</td></tr>
+  </table>
+
+  <h4 class="minor">Laravel Service Classes</h4>
+  <div class="data-model">
+    <div class="entity">app/Services/GeminiService.php</div>
+    <div class="field">analyzeProductImage(string $base64Image): array</div>
+    <div class="field">extractReceiptData(string $base64Image): array</div>
+    <div class="field">suggestPrice(string $name, string $category, array $market): array</div>
+    <div class="field">chat(string $message, array $businessContext): string</div>
+    <div class="field">detectAnomalies(array $activityData): array</div>
+    <div class="field">generateMarketReport(array $marketData): string</div>
+    <br>
+    <div class="entity">app/Services/WhisperService.php</div>
+    <div class="field">transcribe(UploadedFile $audio, string $language = 'en'): string</div>
+    <br>
+    <div class="entity">app/Services/TaxCalculationService.php</div>
+    <div class="field">calculate(Business $business, Carbon $from, Carbon $to): TaxResult</div>
+    <div class="field">applyPITA(float $taxableIncome): float</div>
+    <div class="field">applyCITA(float $turnover): float</div>
+    <br>
+    <div class="entity">app/Services/TaxOptimizationService.php</div>
+    <div class="field">analyze(int $businessId): array  <span>// calls GeminiService internally</span></div>
+    <br>
+    <div class="entity">app/Services/MarketAggregationService.php</div>
+    <div class="field">getMarketData(string $category, string $location): array</div>
+    <div class="field">calculateMarketShare(Business $business, string $productCategory): float</div>
+  </div>
+
+  <h4 class="minor">Key Laravel Packages</h4>
+  <table>
+    <tr><th>Package</th><th>Used For</th></tr>
+    <tr><td><strong>barryvdh/laravel-dompdf</strong></td><td>PDF generation for tax reports, financial reports, and customer receipts. Renders a Blade view to PDF. Fast and no external dependencies</td></tr>
+    <tr><td><strong>spatie/laravel-medialibrary</strong></td><td>Manages all file uploads — product images, receipt photos, document attachments. Handles storage, resizing, and retrieval cleanly with Eloquent relationships</td></tr>
+    <tr><td><strong>twilio/sdk</strong> or <strong>laravel-notification-channels/whatsapp</strong></td><td>WhatsApp integration — outbound daily/weekly reports sent via Laravel Notifications. Inbound webhook handled by a dedicated Laravel route that passes messages to Gemini and sends replies</td></tr>
+    <tr><td><strong>Laravel Queues</strong> (built-in)</td><td>All slow operations run in the background — AI API calls, PDF generation, WhatsApp message sending, email delivery. Prevents the UI from freezing while waiting for external APIs</td></tr>
+    <tr><td><strong>Laravel Scheduler</strong> (built-in)</td><td>Cron jobs — daily WhatsApp morning update (7:30am), weekly market report (Monday), nightly anomaly detection scan, monthly tax reminder</td></tr>
+    <tr><td><strong>Laravel Notifications</strong> (built-in)</td><td>Multi-channel notifications — email via SendGrid, WhatsApp via Twilio, and in-app notifications all driven from one Notification class</td></tr>
+    <tr><td><strong>Laravel Sanctum</strong> (built-in)</td><td>API token authentication for any future mobile app or third-party integrations</td></tr>
+  </table>
+
+  <h4 class="minor">Livewire Components — Key Screens</h4>
+  <table>
+    <tr><th>Livewire Component</th><th>What It Does</th></tr>
+    <tr><td><code>CashierCart</code></td><td>Real-time cart — add/remove products, running total updates live, payment approval, receipt delivery options. No page reload at any step</td></tr>
+    <tr><td><code>PriceLookup</code></td><td>Search field with live results as user types. Displays price, category, stock count. Connected to Alpine.js for camera/snap trigger</td></tr>
+    <tr><td><code>PriceBoard</code></td><td>Full product list with inline price editing. Confirmation modal before saving. Bulk update mode</td></tr>
+    <tr><td><code>ProductEntry</code></td><td>The snap + voice add product flow. Alpine.js triggers camera and microphone. Results dispatched into Livewire fields</td></tr>
+    <tr><td><code>InventoryDashboard</code></td><td>Live inventory table showing all stages (ordered/warehouse/display/sold). Polling for real-time updates</td></tr>
+    <tr><td><code>ManagerDashboard</code></td><td>Real-time summary cards — revenue, transactions, health score, alerts. Auto-refreshes on a set interval</td></tr>
+    <tr><td><code>AiAssistant</code></td><td>Chat interface — sends messages to Gemini API via queued job, streams response back to UI</td></tr>
+    <tr><td><code>ExpenseLogger</code></td><td>Receipt upload triggers OCR via Alpine.js file picker → pre-fills form fields via Livewire</td></tr>
+    <tr><td><code>TaxReport</code></td><td>Date range picker → triggers report generation job → PDF download link appears when ready</td></tr>
+  </table>
+
+  <h4 class="minor">Infrastructure</h4>
+  <table>
+    <tr><th>Layer</th><th>Technology</th><th>Detail</th></tr>
+    <tr><td>Email</td><td>Laravel Mail + SendGrid</td><td>Customer receipts, staff invites, owner alerts, tax report delivery</td></tr>
+    <tr><td>File Storage</td><td>Laravel Storage + S3 or local disk</td><td>Product images, receipt scans, generated PDFs. Start with local storage, switch to S3 when ready to scale</td></tr>
+    <tr><td>Queue Worker</td><td>Laravel Queue (database driver → Redis in production)</td><td>Processes all background jobs — AI calls, WhatsApp sends, PDF generation</td></tr>
+    <tr><td>Hosting</td><td>DigitalOcean, Hetzner, or cPanel (shared)</td><td>Laravel runs on any PHP 8.2+ host. Start shared hosting, move to VPS when traffic grows</td></tr>
+    <tr><td>Dev Environment</td><td>Laravel Herd or Laragon (Windows)</td><td>Laragon is the easiest local Laravel + MySQL setup on Windows — one installer, everything works</td></tr>
+  </table>
+
+  <!-- ═══════════════════════════════ 13. BUILD ORDER ═══════════════════════════════ -->
+  <h2 class="section">13. Recommended Build Order</h2>
+  <p>Building in this order ensures every phase produces something usable before the next phase starts. Each phase maps to concrete Laravel artisan commands, migrations, Livewire components, and routes.</p>
+
+  <div class="phase-grid">
+    <div class="phase-card">
+      <div class="phase-label">Phase 1 · Foundation</div>
+      <div class="phase-title">Laravel Setup + MySQL Schema + Auth + Roles + Modes</div>
+      <div class="phase-desc">
+        Install Laravel 11, Livewire 3, Laravel Breeze (auth scaffolding), Spatie Permission (RBAC).<br><br>
+        Write migrations for all core tables: businesses, users, products, stock, sales, sale_items, expenses, losses, price_history, purchase_orders.<br><br>
+        Add <code>business_mode</code> (solo/business) and <code>plan</code> (free/pro) columns to the businesses table.<br><br>
+        Register the five roles with Spatie: owner, manager, store_keeper, cashier, sales_rep.<br><br>
+        Implement the mode selection question at registration. Middleware gates routes by role. This is the foundation — get migrations right here.
+      </div>
+    </div>
+    <div class="phase-card">
+      <div class="phase-label">Phase 2 · Core Sales</div>
+      <div class="phase-title">CashierCart Livewire Component + Receipt + Email</div>
+      <div class="phase-desc">
+        Build the <code>CashierCart</code> Livewire component — add products to cart, real-time total, payment confirmation.<br><br>
+        On approval: create Sale + SaleItem records via Eloquent, decrement stock, trigger receipt generation.<br><br>
+        Receipt PDF using <code>barryvdh/laravel-dompdf</code> rendering a Blade view.<br><br>
+        Email receipt via Laravel Mail + SendGrid. WhatsApp share via a pre-filled wa.me link (no API needed yet).<br><br>
+        Works in both Solo and Business mode from day one.
+      </div>
+    </div>
+    <div class="phase-card">
+      <div class="phase-label">Phase 3 · Price Management</div>
+      <div class="phase-title">PriceBoard + PriceLookup Livewire Components</div>
+      <div class="phase-desc">
+        Build <code>PriceBoard</code> Livewire component for manager — live inline price editing, confirmation modal, bulk update, price history log.<br><br>
+        Build <code>PriceLookup</code> component for all staff — real-time search as user types, shows price + category + stock. Role-aware: cashiers see selling price only, manager sees cost price too.<br><br>
+        Snap-to-price: Alpine.js accesses camera, captures frame, posts image to Laravel controller → Gemini Vision identifies product → returns match from database.
+      </div>
+    </div>
+    <div class="phase-card">
+      <div class="phase-label">Phase 4 · Product Entry</div>
+      <div class="phase-title">Snap + Voice ProductEntry Livewire Component</div>
+      <div class="phase-desc">
+        Build <code>ProductEntry</code> Livewire component.<br><br>
+        Alpine.js handles camera capture (getUserMedia API) and microphone recording (MediaRecorder API). Captured image posted to <code>ProductController@analyzeImage</code> → Laravel calls Gemini Vision API via <code>Http::post()</code> → category + name suggestion returned.<br><br>
+        Voice: Alpine.js uses Web Speech API (free tier) or sends audio blob to <code>ProductController@transcribeVoice</code> → Laravel calls Whisper API → text returned → <code>$wire.set()</code> fills the Livewire field.
+      </div>
+    </div>
+    <div class="phase-card">
+      <div class="phase-label">Phase 5 · Inventory</div>
+      <div class="phase-title">Inventory Journey Tracking + Purchase Orders</div>
+      <div class="phase-desc">
+        Build <code>InventoryDashboard</code> Livewire component showing all stages per product.<br><br>
+        Purchase order creation and management for Business mode.<br><br>
+        Store keeper goods-receiving workflow: <code>GoodsReceiving</code> Livewire component confirms delivery quantities, flags discrepancies, updates <code>stock.qty_warehouse</code>.<br><br>
+        Stock movement (warehouse → display) component updates <code>qty_warehouse</code> and <code>qty_display</code>.<br><br>
+        Eloquent model observers fire low-stock and discrepancy alerts as database notifications.
+      </div>
+    </div>
+    <div class="phase-card">
+      <div class="phase-label">Phase 6 · Finance</div>
+      <div class="phase-title">Expenses + Losses + Tax Calculation + PDF Reports</div>
+      <div class="phase-desc">
+        <code>ExpenseLogger</code> Livewire component — file upload triggers Alpine.js preview → image posted to <code>ExpenseController@ocr</code> → Gemini Vision extracts fields → form pre-filled.<br><br>
+        Loss recording form.<br><br>
+        <code>TaxCalculationService</code> PHP class implements PITA and CITA brackets — pure calculation logic, fully unit-testable.<br><br>
+        <code>TaxReport</code> Livewire component — date picker → dispatches <code>GenerateTaxReportJob</code> to queue → job generates PDF via DomPDF → stores file → notifies user → download link appears.
+      </div>
+    </div>
+  </div>
+  <div class="phase-grid" style="margin-top: 12px;">
+    <div class="phase-card">
+      <div class="phase-label">Phase 7 · AI Intelligence</div>
+      <div class="phase-title">Health Score + AI Assistant + Anomaly Detection</div>
+      <div class="phase-desc">
+        <code>HealthScoreService</code> calculates the 5-factor score from Eloquent queries. Score stored daily via scheduled job.<br><br>
+        <code>AiAssistant</code> Livewire component sends user message + Eloquent-fetched business context to Gemini API via a queued job. Response streamed back.<br><br>
+        Nightly <code>AnomalyDetectionJob</code> — queries last 7 days of activity, calls Gemini with structured data, stores flagged anomalies, fires Laravel Notification to owner.
+      </div>
+    </div>
+    <div class="phase-card">
+      <div class="phase-label">Phase 8 · Pro — WhatsApp</div>
+      <div class="phase-title">WhatsApp Bot — Scheduler + Inbound Query Handler</div>
+      <div class="phase-desc">
+        Outbound: Laravel Scheduler fires <code>SendDailyWhatsAppUpdate</code> job at 7:30am daily. Job queries business data, calls Gemini for summary, sends via Twilio SDK.<br><br>
+        Inbound: <code>POST /webhook/whatsapp</code> route receives message from Twilio, dispatches <code>HandleWhatsAppQueryJob</code> → Gemini reads business data + question → sends reply via Twilio.<br><br>
+        Weekly market report dispatched every Monday morning.
+      </div>
+    </div>
+    <div class="phase-card">
+      <div class="phase-label">Phase 9 · Pro — Market</div>
+      <div class="phase-title">Market Intelligence + AI Pricing Recommendations</div>
+      <div class="phase-desc">
+        <code>MarketAggregationService</code> queries anonymized, aggregated sales data across all businesses in the same <code>industry_category</code> + <code>location</code>.<br><br>
+        Weekly <code>GenerateMarketReportJob</code> — builds market data, calls Gemini for recommendations, stores report, delivers via WhatsApp and in-app notification.<br><br>
+        Market data quality improves automatically as user base in each market grows.
+      </div>
+    </div>
+    <div class="phase-card">
+      <div class="phase-label">Phase 10 · Polish</div>
+      <div class="phase-title">Billing + Subscription Gating + Mobile Optimisation</div>
+      <div class="phase-desc">
+        Integrate Paystack (Nigeria's standard payment gateway) for subscription billing — handles NGN payments natively, widely trusted by Nigerian users.<br><br>
+        Laravel middleware checks <code>business.plan</code> before every Pro feature. Free users see an upgrade prompt instead of the feature.<br><br>
+        Mobile-specific UI tweaks — larger tap targets, bottom navigation for cashier screen, camera/mic permissions UX on Android and iOS Chrome.
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════ 14. WHAT MAKES RAN DIFFERENT ═══════════════════════════════ -->
+  <h2 class="section">14. What Makes RAN Different</h2>
+  <ul class="diff-list">
+    <li><strong>Voice and camera entry</strong> — built for people who don't type, not people who do. The only inventory tool in Nigeria where staff can record everything without touching a keyboard</li>
+    <li><strong>Two modes, one product</strong> — Solo mode for the one-person business, Business mode for teams. Neither mode feels bloated or stripped-down — each is exactly right for its user</li>
+    <li><strong>WhatsApp-first intelligence</strong> — the owner never has to open the app to know what's happening. Everything they need comes to them on WhatsApp, in plain English</li>
+    <li><strong>Market share visibility</strong> — no other SME tool in Nigeria tells a business owner their exact slice of the local market. This is business intelligence that used to require a research team</li>
+    <li><strong>Tax is automatic, not a chore</strong> — Nigerian PITA and CITA calculated in the background from daily activity. Audit-ready PDF in one tap. No accountant required for the calculation</li>
+    <li><strong>Network effect is the growth engine</strong> — every new business that joins RAN in a market makes the market intelligence more accurate for everyone else. Existing Pro users have a direct incentive to refer competitors to join RAN</li>
+    <li><strong>Grows with the business</strong> — a solo trader can start free and switch to Business mode the day they hire their first cashier, with zero data loss and zero re-setup</li>
+  </ul>
+
+  <!-- ══ Footer ══ -->
+  <div style="margin-top: 60px; padding-top: 20px; border-top: 2px solid #E6F3E6; display:flex; justify-content:space-between; align-items:center;">
+    <div>
+      <div style="font-size:16px; font-weight:800; color:#0A6640;">RAN — Record Am Now</div>
+      <div style="font-size:11px; color:#999; margin-top:3px;">Confidential Product Document · Version 4.0 · May 2026 · Laravel + Livewire + MySQL · Gemini Flash + Whisper</div>
+    </div>
+    <div style="text-align:right; font-size:11px; color:#aaa;">
+      Built for Nigerian businesses.<br>Powered by AI.
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

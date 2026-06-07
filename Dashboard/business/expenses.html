@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Expenses — RAN Business</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <link href="../../assets/css/ran.css" rel="stylesheet"/>
+  <link href="../../assets/css/business.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="ran-layout">
+
+  <aside class="ran-sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="bi bi-grid-fill"></i></div>
+      <div class="brand-text">Record Am Now <small>Business Suite</small></div>
+    </div>
+    <div class="sidebar-role">Manager</div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Overview</div>
+      <a href="manager.html" class="sidebar-link"><i class="bi bi-speedometer2"></i> Dashboard</a>
+      <div class="sidebar-section-label">Inventory</div>
+      <a href="add-product.html" class="sidebar-link"><i class="bi bi-plus-circle"></i> Add Product</a>
+      <a href="products.html" class="sidebar-link"><i class="bi bi-box-seam"></i> Products &amp; Prices</a>
+      <a href="inventory.html" class="sidebar-link"><i class="bi bi-arrow-left-right"></i> Inventory Journey</a>
+      <a href="orders.html" class="sidebar-link"><i class="bi bi-truck"></i> Purchase Orders</a>
+      <div class="sidebar-section-label">Sales</div>
+      <a href="sales.html" class="sidebar-link"><i class="bi bi-receipt"></i> Sales History</a>
+      <div class="sidebar-section-label">Team</div>
+      <a href="employees.html" class="sidebar-link"><i class="bi bi-people"></i> Team</a>
+      <div class="sidebar-section-label">Finance</div>
+      <a href="expenses.html" class="sidebar-link active"><i class="bi bi-wallet2"></i> Expenses</a>
+      <a href="losses.html" class="sidebar-link"><i class="bi bi-exclamation-triangle"></i> Losses</a>
+      <a href="tax-report.html" class="sidebar-link"><i class="bi bi-file-earmark-text"></i> Tax Report</a>
+      <div class="sidebar-section-label">Intelligence</div>
+      <a href="market-intelligence.html" class="sidebar-link"><i class="bi bi-graph-up-arrow"></i> Market Intel <span class="badge-nav">Pro</span></a>
+      <div class="sidebar-section-label">Account</div>
+      <a href="profile.html" class="sidebar-link"><i class="bi bi-person-circle"></i> Profile</a>
+      <a href="billing.html" class="sidebar-link"><i class="bi bi-credit-card"></i> Billing</a>
+      <a href="../../auth/login.html" class="sidebar-link"><i class="bi bi-box-arrow-right"></i> Sign Out</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="avatar">AM</div>
+        <div class="user-info"><div class="user-name">Ade Michael</div><div class="user-role">Manager</div></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="ran-overlay"></div>
+
+  <div class="ran-main">
+    <header class="ran-header">
+      <button class="header-toggle"><i class="bi bi-list"></i></button>
+      <h1 class="header-title">Expenses</h1>
+      
+      <div class="header-actions ms-auto">
+        
+        <div class="header-avatar">AM</div>
+      </div>
+    </header>
+
+    <main class="ran-content">
+
+      <!-- Page Header -->
+      <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-4">
+        <div>
+          <h2 class="mb-1 fw-700" style="font-size:1.35rem;">Expenses</h2>
+          <p class="text-muted-ran mb-0" style="font-size:.84rem;"><i class="bi bi-calendar3 me-1"></i>June 2026 &mdash; Tracking all business outflows</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <div class="dropdown">
+            <button class="btn-ran btn-ran-ghost btn-ran-sm dropdown-toggle" type="button" id="dateFilterDropdownBtn" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside">
+              <i class="bi bi-calendar-range me-1"></i> Date Filter
+            </button>
+            <div class="dropdown-menu p-3 shadow" aria-labelledby="dateFilterDropdownBtn" style="min-width: 280px; border-radius: var(--ran-radius-sm); border: 1.5px solid var(--ran-border);">
+              <div class="mb-2">
+                <label class="form-label-ran mb-1" for="filter-date-from">From Date</label>
+                <input type="date" id="filter-date-from" class="form-control-ran" style="padding: 0.35rem 0.6rem; font-size: 0.82rem;" />
+              </div>
+              <div class="mb-3">
+                <label class="form-label-ran mb-1" for="filter-date-to">To Date</label>
+                <input type="date" id="filter-date-to" class="form-control-ran" style="padding: 0.35rem 0.6rem; font-size: 0.82rem;" />
+              </div>
+              <div class="d-flex gap-2 justify-content-end">
+                <button type="button" class="btn-ran btn-ran-ghost btn-ran-sm" style="font-size:0.75rem;padding:0.25rem 0.5rem;" id="clear-date-filter">Clear</button>
+                <button type="button" class="btn-ran btn-ran-primary btn-ran-sm" style="font-size:0.75rem;padding:0.25rem 0.5rem;" id="apply-date-filter">Apply</button>
+              </div>
+            </div>
+          </div>
+          <button class="btn-ran btn-ran-outline btn-ran-sm" onclick="RANToast('Exporting CSV...','info')"><i class="bi bi-download me-1"></i>Export</button>
+          <button class="btn-ran btn-ran-primary btn-ran-sm" data-bs-toggle="modal" data-bs-target="#logExpenseModal"><i class="bi bi-plus-circle me-1"></i>Log Expense</button>
+        </div>
+      </div>
+
+      <!-- Stat Cards -->
+      <div class="row g-3 mb-4">
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="stat-card">
+            <div class="stat-icon red"><i class="bi bi-wallet2"></i></div>
+            <div class="stat-label">Total This Month</div>
+            <div class="stat-value">₦840K</div>
+            <div class="stat-change down"><i class="bi bi-arrow-up-short"></i>+12% vs last month</div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="stat-card">
+            <div class="stat-icon orange"><i class="bi bi-truck"></i></div>
+            <div class="stat-label">Largest Category</div>
+            <div class="stat-value" style="font-size:1rem;">Logistics</div>
+            <div class="stat-change" style="color:var(--ran-text-muted);">₦380K this month</div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="stat-card">
+            <div class="stat-icon green"><i class="bi bi-file-earmark-image"></i></div>
+            <div class="stat-label">Receipts Uploaded</div>
+            <div class="stat-value">23</div>
+            <div class="stat-change up"><i class="bi bi-check-circle me-1"></i>All verified</div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="stat-card">
+            <div class="stat-icon yellow"><i class="bi bi-bar-chart"></i></div>
+            <div class="stat-label">Avg Per Day</div>
+            <div class="stat-value">₦28K</div>
+            <div class="stat-change" style="color:var(--ran-text-muted);">3 days tracked</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Breakdown + Quick Log -->
+      <div class="row g-4 mb-4">
+        <div class="col-12 col-lg-8">
+          <div class="ran-card h-100">
+            <div class="ran-card-header">
+              <h6><i class="bi bi-pie-chart me-2 text-primary-ran"></i>Expenses by Category</h6>
+              <span class="text-muted-ran" style="font-size:.8rem;">June 2026</span>
+            </div>
+            <div class="ran-card-body">
+              <div class="d-flex flex-column gap-3">
+                <div>
+                  <div class="d-flex justify-content-between mb-1" style="font-size:.83rem;">
+                    <span class="fw-600"><i class="bi bi-truck me-1" style="color:#c2410c;"></i>Logistics &amp; Delivery</span>
+                    <span class="fw-700">₦380,000 <span style="color:var(--ran-text-muted);font-weight:400;">(45%)</span></span>
+                  </div>
+                  <div class="progress-ran"><div class="progress-ran-bar warning" style="width:45%;"></div></div>
+                </div>
+                <div>
+                  <div class="d-flex justify-content-between mb-1" style="font-size:.83rem;">
+                    <span class="fw-600"><i class="bi bi-lightning-charge me-1" style="color:#1d4ed8;"></i>Utilities (NEPA &amp; Generator)</span>
+                    <span class="fw-700">₦185,000 <span style="color:var(--ran-text-muted);font-weight:400;">(22%)</span></span>
+                  </div>
+                  <div class="progress-ran"><div class="progress-ran-bar" style="width:22%;background:#3b82f6;"></div></div>
+                </div>
+                <div>
+                  <div class="d-flex justify-content-between mb-1" style="font-size:.83rem;">
+                    <span class="fw-600"><i class="bi bi-people me-1" style="color:#059669;"></i>Staff Welfare</span>
+                    <span class="fw-700">₦124,000 <span style="color:var(--ran-text-muted);font-weight:400;">(15%)</span></span>
+                  </div>
+                  <div class="progress-ran"><div class="progress-ran-bar" style="width:15%;"></div></div>
+                </div>
+                <div>
+                  <div class="d-flex justify-content-between mb-1" style="font-size:.83rem;">
+                    <span class="fw-600"><i class="bi bi-megaphone me-1" style="color:#7c3aed;"></i>Marketing &amp; Ads</span>
+                    <span class="fw-700">₦84,000 <span style="color:var(--ran-text-muted);font-weight:400;">(10%)</span></span>
+                  </div>
+                  <div class="progress-ran"><div class="progress-ran-bar" style="width:10%;background:#7c3aed;"></div></div>
+                </div>
+                <div>
+                  <div class="d-flex justify-content-between mb-1" style="font-size:.83rem;">
+                    <span class="fw-600"><i class="bi bi-tools me-1" style="color:#b45309;"></i>Maintenance &amp; Repairs</span>
+                    <span class="fw-700">₦67,000 <span style="color:var(--ran-text-muted);font-weight:400;">(8%)</span></span>
+                  </div>
+                  <div class="progress-ran"><div class="progress-ran-bar warning" style="width:8%;"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-4">
+          <div class="ran-card h-100">
+            <div class="ran-card-header">
+              <h6><i class="bi bi-lightning-charge me-2 text-primary-ran"></i>Quick Log</h6>
+            </div>
+            <div class="ran-card-body">
+              <div class="form-group-ran">
+                <label class="form-label-ran">Amount (₦)</label>
+                <input type="number" class="form-control-ran" placeholder="e.g. 15000" id="ql-amount"/>
+              </div>
+              <div class="form-group-ran">
+                <label class="form-label-ran">Vendor / Paid To</label>
+                <input type="text" class="form-control-ran" placeholder="e.g. Dangote Fuel" id="ql-vendor"/>
+              </div>
+              <div class="form-group-ran">
+                <label class="form-label-ran">Category</label>
+                <select class="form-control-ran form-select-ran" id="ql-category">
+                  <option value="">Select category</option>
+                  <option>Logistics &amp; Delivery</option>
+                  <option>Utilities</option>
+                  <option>Staff Welfare</option>
+                  <option>Marketing &amp; Ads</option>
+                  <option>Maintenance &amp; Repairs</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <button class="btn-ran btn-ran-primary btn-ran-full" onclick="quickLog()"><i class="bi bi-check-circle me-1"></i>Log Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Expenses Table -->
+      <div class="ran-card" style="overflow:hidden; min-width:0;">
+        <div class="ran-card-header">
+          <h6><i class="bi bi-wallet2 me-2 text-primary-ran"></i>All Expenses</h6>
+          <span class="badge-ran badge-danger">₦840K this month</span>
+        </div>
+        <div class="table-responsive">
+          <div style="min-width:700px;">
+            <!-- Search toolbar -->
+            <div class="rs-toolbar">
+              <div class="rs-search">
+                <i class="bi bi-search"></i>
+                <input type="text" id="exp-search-input" placeholder="Search expenses…" autocomplete="off" />
+              </div>
+              <div id="exp-count" class="rs-count">Showing <span id="exp-showing">0</span> of <span id="exp-total">0</span> entries</div>
+            </div>
+            <table class="rs-table" id="expenses-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Vendor</th>
+                <th>Category</th>
+                <th>Amount</th>
+                <th>Receipt</th>
+                <th>Logged By</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>03 Jun 2026</td>
+                <td class="fw-600">Dangote Fuel Station</td>
+                <td><span class="badge-ran badge-orange">Logistics</span></td>
+                <td class="fw-700">₦45,000</td>
+                <td><span class="badge-ran badge-success"><i class="bi bi-check-circle"></i> Uploaded</span></td>
+                <td>Ade Michael</td>
+                <td>
+                  <div class="d-flex gap-1">
+                    <button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="RANToast('Viewing receipt...','info')"><i class="bi bi-eye"></i></button>
+                    <button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="RANConfirm('Delete this expense entry?', () => RANToast('Expense deleted','success'))"><i class="bi bi-trash" style="color:var(--ran-danger);"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>03 Jun 2026</td>
+                <td class="fw-600">Ikeja Electric (EKEDC)</td>
+                <td><span class="badge-ran badge-info">Utilities</span></td>
+                <td class="fw-700">₦62,000</td>
+                <td><span class="badge-ran badge-success"><i class="bi bi-check-circle"></i> Uploaded</span></td>
+                <td>Ade Michael</td>
+                <td>
+                  <div class="d-flex gap-1">
+                    <button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="RANToast('Viewing receipt...','info')"><i class="bi bi-eye"></i></button>
+                    <button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="RANConfirm('Delete this expense entry?', () => RANToast('Expense deleted','success'))"><i class="bi bi-trash" style="color:var(--ran-danger);"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>02 Jun 2026</td>
+                <td class="fw-600">Swift Couriers Ltd</td>
+                <td><span class="badge-ran badge-orange">Logistics</span></td>
+                <td class="fw-700">₦120,000</td>
+                <td><span class="badge-ran badge-success"><i class="bi bi-check-circle"></i> Uploaded</span></td>
+                <td>Emeka Johnson</td>
+                <td>
+                  <div class="d-flex gap-1">
+                    <button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="RANToast('Viewing receipt...','info')"><i class="bi bi-eye"></i></button>
+                    <button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="RANConfirm('Delete this expense entry?', () => RANToast('Expense deleted','success'))"><i class="bi bi-trash" style="color:var(--ran-danger);"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>02 Jun 2026</td>
+                <td class="fw-600">Tasty Bites Canteen</td>
+                <td><span class="badge-ran badge-success">Staff Welfare</span></td>
+                <td class="fw-700">₦38,000</td>
+                <td><span class="badge-ran badge-gray"><i class="bi bi-x-circle"></i> Pending</span></td>
+                <td>Ade Michael</td>
+                <td>
+                  <div class="d-flex gap-1">
+                    <button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="RANToast('Upload receipt first','warning')"><i class="bi bi-camera"></i></button>
+                    <button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="RANConfirm('Delete this expense entry?', () => RANToast('Expense deleted','success'))"><i class="bi bi-trash" style="color:var(--ran-danger);"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>02 Jun 2026</td>
+                <td class="fw-600">Meta Ads (Facebook)</td>
+                <td><span class="badge-ran badge-purple">Marketing</span></td>
+                <td class="fw-700">₦84,000</td>
+                <td><span class="badge-ran badge-success"><i class="bi bi-check-circle"></i> Uploaded</span></td>
+                <td>Ade Michael</td>
+                <td>
+                  <div class="d-flex gap-1">
+                    <button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="RANToast('Viewing receipt...','info')"><i class="bi bi-eye"></i></button>
+                    <button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="RANConfirm('Delete this expense entry?', () => RANToast('Expense deleted','success'))"><i class="bi bi-trash" style="color:var(--ran-danger);"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>01 Jun 2026</td>
+                <td class="fw-600">Okonkwo Repairs &amp; AC</td>
+                <td><span class="badge-ran badge-warning">Maintenance</span></td>
+                <td class="fw-700">₦67,000</td>
+                <td><span class="badge-ran badge-success"><i class="bi bi-check-circle"></i> Uploaded</span></td>
+                <td>Ade Michael</td>
+                <td>
+                  <div class="d-flex gap-1">
+                    <button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="RANToast('Viewing receipt...','info')"><i class="bi bi-eye"></i></button>
+                    <button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="RANConfirm('Delete this expense entry?', () => RANToast('Expense deleted','success'))"><i class="bi bi-trash" style="color:var(--ran-danger);"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>01 Jun 2026</td>
+                <td class="fw-600">Stallion Express (Delivery)</td>
+                <td><span class="badge-ran badge-orange">Logistics</span></td>
+                <td class="fw-700">₦215,000</td>
+                <td><span class="badge-ran badge-success"><i class="bi bi-check-circle"></i> Uploaded</span></td>
+                <td>Emeka Johnson</td>
+                <td>
+                  <div class="d-flex gap-1">
+                    <button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="RANToast('Viewing receipt...','info')"><i class="bi bi-eye"></i></button>
+                    <button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="RANConfirm('Delete this expense entry?', () => RANToast('Expense deleted','success'))"><i class="bi bi-trash" style="color:var(--ran-danger);"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>01 Jun 2026</td>
+                <td class="fw-600">LASEPA (State Permit)</td>
+                <td><span class="badge-ran badge-gray">Regulatory</span></td>
+                <td class="fw-700">₦29,000</td>
+                <td><span class="badge-ran badge-success"><i class="bi bi-check-circle"></i> Uploaded</span></td>
+                <td>Ade Michael</td>
+                <td>
+                  <div class="d-flex gap-1">
+                    <button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="RANToast('Viewing receipt...','info')"><i class="bi bi-eye"></i></button>
+                    <button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="RANConfirm('Delete this expense entry?', () => RANToast('Expense deleted','success'))"><i class="bi bi-trash" style="color:var(--ran-danger);"></i></button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+            </table>
+            <!-- Pagination footer -->
+            <div class="rs-footer">
+              <div class="rs-info" id="exp-info">Showing 1–10 of 10</div>
+              <div class="rs-pages" id="exp-pages"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- Log Expense Modal -->
+<div class="modal fade" id="logExpenseModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-700"><i class="bi bi-plus-circle me-2 text-primary-ran"></i>Log New Expense</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <!-- Snap Receipt Banner -->
+        <div class="alert-ran alert-ran-info mb-3" style="cursor:pointer;" onclick="RANToast('Camera opening — snap the receipt','info')">
+          <i class="bi bi-camera-fill"></i>
+          <div>
+            <strong>Snap Receipt</strong> — Tap to open camera and photograph the receipt. Auto-fills vendor and amount where possible.
+          </div>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-sm-6">
+            <label class="form-label-ran">Amount (₦) *</label>
+            <input type="number" class="form-control-ran" placeholder="e.g. 45000" required/>
+          </div>
+          <div class="col-12 col-sm-6">
+            <label class="form-label-ran">Vendor / Paid To *</label>
+            <input type="text" class="form-control-ran" placeholder="e.g. Dangote Fuel Station" required/>
+          </div>
+          <div class="col-12 col-sm-6">
+            <label class="form-label-ran">Category *</label>
+            <select class="form-control-ran form-select-ran" required>
+              <option value="">Select category</option>
+              <option>Logistics &amp; Delivery</option>
+              <option>Utilities</option>
+              <option>Staff Welfare</option>
+              <option>Marketing &amp; Ads</option>
+              <option>Maintenance &amp; Repairs</option>
+              <option>Regulatory / Permits</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="col-12 col-sm-6">
+            <label class="form-label-ran">Date *</label>
+            <input type="date" class="form-control-ran" value="2026-06-03" required/>
+          </div>
+          <div class="col-12">
+            <label class="form-label-ran">Description</label>
+            <textarea class="form-control-ran" rows="2" placeholder="Optional notes about this expense..."></textarea>
+          </div>
+          <div class="col-12">
+            <label class="form-label-ran">Upload Receipt Image</label>
+            <div style="border:2px dashed var(--ran-border);border-radius:var(--ran-radius-sm);padding:1.5rem;text-align:center;cursor:pointer;transition:var(--ran-transition);" onclick="RANToast('File picker opening...','info')" onmouseover="this.style.borderColor='var(--ran-primary)'" onmouseout="this.style.borderColor='var(--ran-border)'">
+              <i class="bi bi-cloud-upload" style="font-size:2rem;color:var(--ran-text-muted);display:block;margin-bottom:.5rem;"></i>
+              <div style="font-size:.83rem;color:var(--ran-text-muted);">Drag &amp; drop or <strong>click to upload</strong> (JPG, PNG, PDF)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-ran btn-ran-ghost" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn-ran btn-ran-primary" onclick="saveExpense()"><i class="bi bi-check-circle me-1"></i>Save Expense</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../../assets/js/ran.js"></script>
+<script>
+  function quickLog() {
+    const amt = document.getElementById('ql-amount').value;
+    const vendor = document.getElementById('ql-vendor').value;
+    const cat = document.getElementById('ql-category').value;
+    if (!amt || !vendor || !cat) { RANToast('Please fill all quick log fields','warning'); return; }
+    RANToast('Expense logged: ₦' + Number(amt).toLocaleString('en-NG') + ' — ' + vendor, 'success');
+    document.getElementById('ql-amount').value = '';
+    document.getElementById('ql-vendor').value = '';
+    document.getElementById('ql-category').value = '';
+  }
+  function saveExpense() {
+    bootstrap.Modal.getInstance(document.getElementById('logExpenseModal')).hide();
+    RANToast('Expense saved successfully!', 'success');
+  }
+
+  // Expenses pagination and filtering IIFE
+  (function () {
+    const PER_PAGE = 10;
+    const tbody = document.querySelector('#expenses-table tbody');
+    const input = document.getElementById('exp-search-input');
+    const info = document.getElementById('exp-info');
+    const pages = document.getElementById('exp-pages');
+    const showingEl = document.getElementById('exp-showing');
+    const totalEl = document.getElementById('exp-total');
+
+    // Date range filter elements
+    const fromInput = document.getElementById('filter-date-from');
+    const toInput = document.getElementById('filter-date-to');
+    const applyBtn = document.getElementById('apply-date-filter');
+    const clearBtn = document.getElementById('clear-date-filter');
+    const dropdownBtn = document.getElementById('dateFilterDropdownBtn');
+
+    let allRows = [], filtered = [], page = 1;
+    let filterFrom = null;
+    let filterTo = null;
+
+    function init() {
+      allRows = Array.from(tbody.querySelectorAll('tr'));
+      filtered = [...allRows];
+
+      if (input) {
+        input.addEventListener('input', () => {
+          page = 1;
+          applyFilters();
+        });
+      }
+
+      if (applyBtn) {
+        applyBtn.addEventListener('click', () => {
+          const fromVal = fromInput.value;
+          const toVal = toInput.value;
+
+          filterFrom = fromVal ? new Date(fromVal + 'T00:00:00') : null;
+          filterTo = toVal ? new Date(toVal + 'T23:59:59') : null;
+
+          if (filterFrom || filterTo) {
+            dropdownBtn.classList.add('btn-ran-primary');
+            dropdownBtn.classList.remove('btn-ran-ghost');
+            
+            let label = 'Filter Date';
+            if (fromVal && toVal) {
+              label = `${fromVal} to ${toVal}`;
+            } else if (fromVal) {
+              label = `From ${fromVal}`;
+            } else if (toVal) {
+              label = `Until ${toVal}`;
+            }
+            dropdownBtn.innerHTML = `<i class="bi bi-calendar-range me-1"></i> ${label}`;
+          } else {
+            resetDropdownButton();
+          }
+
+          // Close dropdown
+          const dd = bootstrap.Dropdown.getInstance(dropdownBtn);
+          if (dd) dd.hide();
+
+          page = 1;
+          applyFilters();
+        });
+      }
+
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          fromInput.value = '';
+          toInput.value = '';
+          filterFrom = null;
+          filterTo = null;
+          resetDropdownButton();
+
+          const dd = bootstrap.Dropdown.getInstance(dropdownBtn);
+          if (dd) dd.hide();
+
+          page = 1;
+          applyFilters();
+        });
+      }
+
+      applyFilters();
+    }
+
+    function resetDropdownButton() {
+      dropdownBtn.classList.remove('btn-ran-primary');
+      dropdownBtn.classList.add('btn-ran-ghost');
+      dropdownBtn.innerHTML = '<i class="bi bi-calendar-range me-1"></i> Date Filter';
+    }
+
+    function parseRowDate(row) {
+      // Date is in column index 0 (0-based)
+      // Format: "03 Jun 2026"
+      const td = row.cells[0];
+      if (!td) return null;
+      const text = td.textContent.trim();
+      
+      const parts = text.split(' '); // ["03", "Jun", "2026"]
+      if (parts.length < 3) return null;
+      
+      const day = parseInt(parts[0]);
+      const monthPart = parts[1];
+      const year = parseInt(parts[2]);
+      
+      const months = { 'Jan': 0, 'Feb': 1, 'Mar': 2, 'Apr': 3, 'May': 4, 'Jun': 5, 'Jul': 6, 'Aug': 7, 'Sep': 8, 'Oct': 9, 'Nov': 10, 'Dec': 11 };
+      const month = months[monthPart] !== undefined ? months[monthPart] : 5;
+      
+      return new Date(year, month, day);
+    }
+
+    function applyFilters() {
+      const q = input ? input.value.toLowerCase().trim() : '';
+
+      filtered = allRows.filter(row => {
+        // 1. Search filter
+        if (q && !row.textContent.toLowerCase().includes(q)) return false;
+
+        // 2. Date Range filter
+        const rowDate = parseRowDate(row);
+        if (rowDate) {
+          if (filterFrom && rowDate < filterFrom) return false;
+          if (filterTo && rowDate > filterTo) return false;
+        }
+
+        return true;
+      });
+
+      render();
+    }
+
+    function render() {
+      const total = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(total / PER_PAGE));
+      page = Math.min(page, totalPages);
+      const lo = (page - 1) * PER_PAGE, hi = Math.min(lo + PER_PAGE, total);
+
+      allRows.forEach(r => r.style.display = 'none');
+
+      if (total === 0) {
+        if (!tbody.querySelector('.rs-empty-row')) {
+          const e = document.createElement('tr');
+          e.className = 'rs-empty-row';
+          e.innerHTML = '<td colspan="7" class="rs-empty">No matching expenses found.</td>';
+          tbody.appendChild(e);
+        }
+      } else {
+        tbody.querySelector('.rs-empty-row')?.remove();
+        filtered.slice(lo, hi).forEach(r => r.style.display = '');
+      }
+
+      if (showingEl) showingEl.textContent = hi - lo;
+      if (totalEl) totalEl.textContent = total;
+      if (info) info.textContent = total ? `Showing ${lo + 1}–${hi} of ${total}` : 'No results';
+
+      if (pages) {
+        pages.innerHTML = '';
+        const btn = (lbl, p, dis, active) => {
+          const b = document.createElement('button');
+          b.innerHTML = lbl; b.disabled = dis;
+          if (active) b.classList.add('on');
+          b.addEventListener('click', () => { page = p; render(); });
+          pages.appendChild(b);
+        };
+
+        btn('‹', page - 1, page === 1, false);
+
+        let lo2 = Math.max(1, page - 2), hi2 = Math.min(totalPages, lo2 + 4);
+        if (hi2 - lo2 < 4) lo2 = Math.max(1, hi2 - 4);
+        for (let i = lo2; i <= hi2; i++) btn(i, i, false, i === page);
+
+        btn('›', page + 1, page === totalPages, false);
+      }
+    }
+
+    init();
+  })();
+</script>
+</body>
+</html>

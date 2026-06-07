@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — RAN</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="../assets/css/ran.css" rel="stylesheet" />
+  <link href="../assets/css/admin.css" rel="stylesheet"/>
+  
+</head>
+
+<body>
+  <div class="ran-layout admin-layout">
+    <aside class="ran-sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon"><i class="bi bi-shield-fill-check"></i></div>
+        <div class="brand-text">RAN Admin <small>Platform Management</small></div>
+      </div>
+      <div class="sidebar-role" style="background:rgba(96,165,250,.15);color:#93c5fd;">Super Admin</div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-label">Overview</div>
+        <a href="dashboard.html" class="sidebar-link active"><i class="bi bi-speedometer2"></i> Dashboard</a>
+        <div class="sidebar-section-label">Management</div>
+        <a href="businesses.html" class="sidebar-link"><i class="bi bi-building"></i> Businesses <span class="badge-nav">1,248</span></a>
+        <a href="partners.html" class="sidebar-link"><i class="bi bi-people"></i> Partners <span class="badge-nav">412</span></a>
+        <div class="sidebar-section-label">Revenue</div>
+        <a href="subscriptions.html" class="sidebar-link"><i class="bi bi-credit-card"></i> Subscriptions</a>
+        <div class="sidebar-section-label">Insights</div>
+        <a href="analytics.html" class="sidebar-link"><i class="bi bi-graph-up-arrow"></i> Analytics</a>
+        <div class="sidebar-section-label">System</div>
+        <a href="settings.html" class="sidebar-link"><i class="bi bi-gear"></i> Settings</a>
+        <a href="login.html" class="sidebar-link"><i class="bi bi-box-arrow-right"></i> Sign Out</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="avatar" style="background:rgba(96,165,250,.2);">SA</div>
+          <div class="user-info">
+            <div class="user-name">Super Admin</div>
+            <div class="user-role">admin@ran.ng</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="ran-overlay"></div>
+
+    <div class="ran-main">
+      <header class="ran-header">
+      <button class="header-toggle"><i class="bi bi-list"></i></button>
+      <h1 class="header-title ms-2">Admin Dashboard</h1>
+      <div class="header-actions ms-auto">
+        <button class="header-btn me-2" title="Refresh"><i class="bi bi-arrow-clockwise"></i></button>
+        <div class="header-avatar" style="background:#1e3a5f;">SA</div>
+        <span class="fw-semibold d-none d-sm-inline" style="font-size: .85rem; color: var(--ran-text);">Super Admin</span>
+      </div>
+    </header>
+
+      <main class="ran-content">
+
+        <!-- Page Header -->
+        <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-4">
+          <div>
+            <h2 style="font-size:1.3rem;margin-bottom:.2rem;">Platform Overview</h2>
+            <p class="text-muted mb-0" style="font-size:.82rem;">Last updated: <strong>3 Jun 2026, 10:41 AM</strong></p>
+          </div>
+          <button class="btn-ran btn-ran-ghost" onclick="RANToast('Dashboard refreshed.','success')">
+            <i class="bi bi-arrow-clockwise me-1"></i>Refresh
+          </button>
+        </div>
+
+        <!-- Stat Cards row 1 -->
+        <div class="row g-3 mb-4">
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="stat-card">
+              <div class="stat-icon blue"><i class="bi bi-building"></i></div>
+              <div class="stat-label">Total Businesses</div>
+              <div class="stat-value">1,248</div>
+              <div class="stat-change up"><i class="bi bi-arrow-up-short"></i>+42 this month</div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="stat-card">
+              <div class="stat-icon green"><i class="bi bi-people"></i></div>
+              <div class="stat-label">Active Users</div>
+              <div class="stat-value">3,891</div>
+              <div class="stat-change up"><i class="bi bi-arrow-up-short"></i>+187 this month</div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="stat-card">
+              <div class="stat-icon yellow"><i class="bi bi-person-workspace"></i></div>
+              <div class="stat-label">Solo Businesses</div>
+              <div class="stat-value" style="font-size:1.35rem;">847 Pro / 401 Free</div>
+              <div class="stat-change up"><i class="bi bi-stars me-1 text-warning"></i>1,248 Solo Mode</div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="stat-card">
+              <div class="stat-icon purple"><i class="bi bi-briefcase"></i></div>
+              <div class="stat-label">Business / Enterprise</div>
+              <div class="stat-value" style="font-size:1.35rem;">590 Std / 257 Ent</div>
+              <div class="stat-change up"><i class="bi bi-shield-check me-1 text-primary"></i>847 Multi-user Mode</div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="stat-card">
+              <div class="stat-icon teal"><i class="bi bi-currency-exchange"></i></div>
+              <div class="stat-label">MRR</div>
+              <div class="stat-value">₦18.4M</div>
+              <div class="stat-change up"><i class="bi bi-arrow-up-short"></i>+₦2.2M MoM</div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="stat-card">
+              <div class="stat-icon orange"><i class="bi bi-receipt"></i></div>
+              <div class="stat-label">Total Transactions</div>
+              <div class="stat-value">24,680</div>
+              <div class="stat-change up"><i class="bi bi-arrow-up-short"></i>+3,210 this month</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sign-ups + Plan Breakdown -->
+        <div class="row g-3 mb-4">
+          <!-- Recent Sign-ups -->
+          <div class="col-12 col-xl-8">
+            <div class="ran-card" style="overflow:hidden; min-width:0;">
+              <div class="ran-card-header">
+                <h6><i class="bi bi-person-plus me-2" style="color:#60a5fa;"></i>Recent Sign-ups</h6>
+                <a href="businesses.html" class="btn-ran btn-ran-ghost btn-ran-sm">View All</a>
+              </div>
+              <div class="table-responsive">
+                <div style="min-width:700px;">
+                  <table id="signups-table" data-paginate="true" data-per-page="8" class="rs-table w-100">
+                    <thead>
+                      <tr>
+                        <th>Business</th>
+                        <th>Owner</th>
+                        <th>Plan</th>
+                        <th>Location</th>
+                        <th>Joined</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>Ikeja Electronics Hub</strong>
+                          <div style="font-size:.72rem;color:var(--ran-text-muted);">Electronics</div>
+                        </td>
+                        <td>Chukwuemeka Obi</td>
+                        <td><span class="plan-badge-pro">Pro</span></td>
+                        <td>Ikeja, Lagos</td>
+                        <td>3 Jun 2026</td>
+                        <td><span class="badge-ran badge-success">Active</span></td>
+                      </tr>
+                      <tr>
+                        <td><strong>Mama Chioma Provisions</strong>
+                          <div style="font-size:.72rem;color:var(--ran-text-muted);">FMCG Retail</div>
+                        </td>
+                        <td>Chioma Nwosu</td>
+                        <td><span class="plan-badge-free">Free</span></td>
+                        <td>Aba, Abia</td>
+                        <td>2 Jun 2026</td>
+                        <td><span class="badge-ran badge-success">Active</span></td>
+                      </tr>
+                      <tr>
+                        <td><strong>Danmallam Tailors</strong>
+                          <div style="font-size:.72rem;color:var(--ran-text-muted);">Fashion</div>
+                        </td>
+                        <td>Ibrahim Danmallam</td>
+                        <td><span class="plan-badge-pro">Pro</span></td>
+                        <td>Kano, Kano</td>
+                        <td>2 Jun 2026</td>
+                        <td><span class="badge-ran badge-success">Active</span></td>
+                      </tr>
+                      <tr>
+                        <td><strong>Sunny Agro Supplies</strong>
+                          <div style="font-size:.72rem;color:var(--ran-text-muted);">Agriculture</div>
+                        </td>
+                        <td>Sunday Adeyemi</td>
+                        <td><span class="plan-badge-free">Free</span></td>
+                        <td>Ibadan, Oyo</td>
+                        <td>1 Jun 2026</td>
+                        <td><span class="badge-ran badge-success">Active</span></td>
+                      </tr>
+                      <tr>
+                        <td><strong>Abuja Skincare Studio</strong>
+                          <div style="font-size:.72rem;color:var(--ran-text-muted);">Health &amp; Beauty</div>
+                        </td>
+                        <td>Fatima Al-Hassan</td>
+                        <td><span class="plan-badge-pro">Pro</span></td>
+                        <td>Wuse, Abuja</td>
+                        <td>1 Jun 2026</td>
+                        <td><span class="badge-ran badge-success">Active</span></td>
+                      </tr>
+                      <tr>
+                        <td><strong>Port Harcourt Fuel Mart</strong>
+                          <div style="font-size:.72rem;color:var(--ran-text-muted);">Energy / Petroleum</div>
+                        </td>
+                        <td>Tonye Briggs</td>
+                        <td><span class="plan-badge-pro">Pro</span></td>
+                        <td>PH, Rivers</td>
+                        <td>31 May 2026</td>
+                        <td><span class="badge-ran badge-warning">Pending</span></td>
+                      </tr>
+                      <tr>
+                        <td><strong>Lagos Event Rentals</strong>
+                          <div style="font-size:.72rem;color:var(--ran-text-muted);">Events / Services</div>
+                        </td>
+                        <td>Adaeze Okonkwo</td>
+                        <td><span class="plan-badge-free">Free</span></td>
+                        <td>Lekki, Lagos</td>
+                        <td>30 May 2026</td>
+                        <td><span class="badge-ran badge-success">Active</span></td>
+                      </tr>
+                      <tr>
+                        <td><strong>Enugu Book World</strong>
+                          <div style="font-size:.72rem;color:var(--ran-text-muted);">Stationery / Books</div>
+                        </td>
+                        <td>Obiora Ezechukwu</td>
+                        <td><span class="plan-badge-pro">Pro</span></td>
+                        <td>Enugu, Enugu</td>
+                        <td>29 May 2026</td>
+                        <td><span class="badge-ran badge-success">Active</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Plan Breakdown -->
+          <div class="col-12 col-xl-4">
+            <div class="ran-card mb-3">
+              <div class="ran-card-header">
+                <h6><i class="bi bi-pie-chart me-2" style="color:#60a5fa;"></i>Plan Breakdown</h6>
+              </div>
+              <div class="ran-card-body">
+                <div class="plan-row">
+                  <div class="plan-row-label"><span class="plan-badge-pro">Pro</span></div>
+                  <div class="plan-row-bar-outer">
+                    <div class="plan-row-bar-inner" style="width:67.9%;background:var(--ran-primary);"></div>
+                  </div>
+                  <div class="plan-row-count">847 <span
+                      style="font-size:.68rem;color:var(--ran-text-muted);">67.9%</span></div>
+                </div>
+                <div class="plan-row">
+                  <div class="plan-row-label"><span class="plan-badge-free">Free</span></div>
+                  <div class="plan-row-bar-outer">
+                    <div class="plan-row-bar-inner" style="width:32.1%;background:#94a3b8;"></div>
+                  </div>
+                  <div class="plan-row-count">401 <span
+                      style="font-size:.68rem;color:var(--ran-text-muted);">32.1%</span></div>
+                </div>
+                <div class="plan-row">
+                  <div class="plan-row-label"><span class="badge-ran badge-orange"
+                      style="font-size:.68rem;">Business</span></div>
+                  <div class="plan-row-bar-outer">
+                    <div class="plan-row-bar-inner" style="width:47.3%;background:#f97316;"></div>
+                  </div>
+                  <div class="plan-row-count">590 <span
+                      style="font-size:.68rem;color:var(--ran-text-muted);">47.3%</span></div>
+                </div>
+                <div class="plan-row">
+                  <div class="plan-row-label"><span class="badge-ran badge-purple"
+                      style="font-size:.68rem;">Enterprise</span></div>
+                  <div class="plan-row-bar-outer">
+                    <div class="plan-row-bar-inner" style="width:20.7%;background:#8b5cf6;"></div>
+                  </div>
+                  <div class="plan-row-count">257 <span
+                      style="font-size:.68rem;color:var(--ran-text-muted);">20.7%</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Platform Health -->
+            <div class="ran-card">
+              <div class="ran-card-header">
+                <h6><i class="bi bi-heart-pulse me-2" style="color:#60a5fa;"></i>Platform Health</h6>
+                <span class="badge-ran badge-success" style="font-size:.68rem;">All Systems Go</span>
+              </div>
+              <div class="ran-card-body">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <span style="font-size:.83rem;"><i class="bi bi-cloud-check-fill text-success me-2"></i>API
+                    Gateway</span>
+                  <span class="badge-ran badge-success" style="font-size:.68rem;">Operational</span>
+                </div>
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <span style="font-size:.83rem;"><i class="bi bi-database-fill-check text-success me-2"></i>Database
+                    (PG)</span>
+                  <span class="badge-ran badge-success" style="font-size:.68rem;">Operational</span>
+                </div>
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <span style="font-size:.83rem;"><i class="bi bi-whatsapp text-success me-2"></i>WhatsApp Bot</span>
+                  <span class="badge-ran badge-success" style="font-size:.68rem;">Operational</span>
+                </div>
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <span style="font-size:.83rem;"><i class="bi bi-envelope-check text-success me-2"></i>Email
+                    Service</span>
+                  <span class="badge-ran badge-success" style="font-size:.68rem;">Operational</span>
+                </div>
+                <div class="d-flex align-items-center justify-content-between">
+                  <span style="font-size:.83rem;"><i class="bi bi-credit-card-2-front text-success me-2"></i>Payment
+                    Gateway</span>
+                  <span class="badge-ran badge-success" style="font-size:.68rem;">Operational</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Revenue Trend -->
+        <div class="row g-3 mb-4">
+          <div class="col-12 col-lg-8">
+            <div class="ran-card">
+              <div class="ran-card-header">
+                <h6><i class="bi bi-graph-up-arrow me-2" style="color:#60a5fa;"></i>Revenue Trend (Jan–Jun 2026)</h6>
+                <span class="badge-ran badge-success" style="font-size:.68rem;">+124% YoY</span>
+              </div>
+              <div class="ran-card-body">
+                <div class="rev-chart">
+                  <!-- Heights as % of max (₦18.4M) -->
+                  <div class="rev-bar-wrap">
+                    <div class="rev-bar-val">₦8.2M</div>
+                    <div class="rev-bar" style="height:44.6%;"></div>
+                    <div class="rev-bar-label">Jan</div>
+                  </div>
+                  <div class="rev-bar-wrap">
+                    <div class="rev-bar-val">₦10.1M</div>
+                    <div class="rev-bar" style="height:54.9%;"></div>
+                    <div class="rev-bar-label">Feb</div>
+                  </div>
+                  <div class="rev-bar-wrap">
+                    <div class="rev-bar-val">₦12.4M</div>
+                    <div class="rev-bar" style="height:67.4%;"></div>
+                    <div class="rev-bar-label">Mar</div>
+                  </div>
+                  <div class="rev-bar-wrap">
+                    <div class="rev-bar-val">₦14.8M</div>
+                    <div class="rev-bar" style="height:80.4%;"></div>
+                    <div class="rev-bar-label">Apr</div>
+                  </div>
+                  <div class="rev-bar-wrap">
+                    <div class="rev-bar-val">₦16.2M</div>
+                    <div class="rev-bar" style="height:88%;"></div>
+                    <div class="rev-bar-label">May</div>
+                  </div>
+                  <div class="rev-bar-wrap">
+                    <div class="rev-bar-val" style="color:#16a34a;font-weight:800;">₦18.4M</div>
+                    <div class="rev-bar" style="height:100%;background:linear-gradient(180deg,#4ade80,#16a34a);"></div>
+                    <div class="rev-bar-label" style="color:var(--ran-primary);font-weight:700;">Jun</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Top Markets -->
+          <div class="col-12 col-lg-4">
+            <div class="ran-card">
+              <div class="ran-card-header">
+                <h6><i class="bi bi-geo-alt me-2" style="color:#60a5fa;"></i>Top Markets</h6>
+              </div>
+              <div class="ran-card-body p-0">
+                <div style="overflow-x:auto;">
+                  <table id="markets-table" data-paginate="true" class="ran-table w-100">
+                    <thead>
+                      <tr>
+                        <th>Market</th>
+                        <th>Businesses</th>
+                        <th>Revenue</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>Lagos</strong></td>
+                        <td>487</td>
+                        <td>₦7.8M</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Abuja FCT</strong></td>
+                        <td>201</td>
+                        <td>₦3.2M</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Kano</strong></td>
+                        <td>178</td>
+                        <td>₦2.9M</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Rivers</strong></td>
+                        <td>142</td>
+                        <td>₦2.3M</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Oyo</strong></td>
+                        <td>98</td>
+                        <td>₦1.6M</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/ran.js"></script>
+</body>
+
+</html>

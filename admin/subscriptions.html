@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Subscriptions &amp; Revenue — RAN Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <link href="../assets/css/ran.css" rel="stylesheet"/>
+  <link href="../assets/css/admin.css" rel="stylesheet"/>
+  
+</head>
+<body>
+<div class="ran-layout admin-layout">
+  <aside class="ran-sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="bi bi-shield-fill-check"></i></div>
+      <div class="brand-text">RAN Admin <small>Platform Management</small></div>
+    </div>
+    <div class="sidebar-role" style="background:rgba(96,165,250,.15);color:#93c5fd;">Super Admin</div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Overview</div>
+      <a href="dashboard.html" class="sidebar-link"><i class="bi bi-speedometer2"></i> Dashboard</a>
+      <div class="sidebar-section-label">Management</div>
+      <a href="businesses.html" class="sidebar-link"><i class="bi bi-building"></i> Businesses <span class="badge-nav">1,248</span></a>
+      <a href="partners.html" class="sidebar-link"><i class="bi bi-people"></i> Partners <span class="badge-nav">412</span></a>
+      <div class="sidebar-section-label">Revenue</div>
+      <a href="subscriptions.html" class="sidebar-link active"><i class="bi bi-credit-card"></i> Subscriptions</a>
+      <div class="sidebar-section-label">Insights</div>
+      <a href="analytics.html" class="sidebar-link"><i class="bi bi-graph-up-arrow"></i> Analytics</a>
+      <div class="sidebar-section-label">System</div>
+      <a href="settings.html" class="sidebar-link"><i class="bi bi-gear"></i> Settings</a>
+      <a href="login.html" class="sidebar-link"><i class="bi bi-box-arrow-right"></i> Sign Out</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="avatar" style="background:rgba(96,165,250,.2);">SA</div>
+        <div class="user-info">
+          <div class="user-name">Super Admin</div>
+          <div class="user-role">admin@ran.ng</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="ran-overlay"></div>
+
+  <div class="ran-main">
+    <header class="ran-header">
+      <button class="header-toggle"><i class="bi bi-list"></i></button>
+      <h1 class="header-title ms-2">Subscriptions</h1>
+      <div class="header-actions ms-auto">
+        <button class="header-btn me-2" title="Refresh" onclick="window.location.reload()"><i class="bi bi-arrow-clockwise"></i></button>
+        <div class="header-avatar" style="background:#1e3a5f;">SA</div>
+        <span class="fw-semibold d-none d-sm-inline" style="font-size: .85rem; color: var(--ran-text);">Super Admin</span>
+      </div>
+    </header>
+
+    <main class="ran-content">
+
+      <!-- Page Header -->
+      <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-4">
+        <div>
+          <h2 style="font-size:1.3rem;margin-bottom:.2rem;">Subscriptions &amp; Revenue</h2>
+          <p class="text-muted mb-0" style="font-size:.82rem;">Monthly recurring revenue and subscription management</p>
+        </div>
+        <button class="btn-ran btn-ran-ghost" onclick="RANToast('Revenue report exported.','success')">
+          <i class="bi bi-download me-1"></i>Export Report
+        </button>
+      </div>
+
+      <!-- State Filter Bar -->
+      <div class="ran-card mb-4">
+        <div class="ran-card-body py-3">
+          <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-geo-alt-fill text-primary" style="font-size:1.1rem;"></i>
+              <h6 class="mb-0" style="font-size:.9rem;font-weight:700;">Filter Revenue by State</h6>
+            </div>
+            <select id="stateFilterSelect" class="form-select form-select-sm" style="width: 200px; font-size:.83rem; padding:.35rem .75rem; border:1.5px solid var(--ran-border); border-radius:8px;">
+              <option value="">All States</option>
+              <option value="Lagos">Lagos</option>
+              <option value="Abuja">Abuja FCT</option>
+              <option value="Kano">Kano</option>
+              <option value="Rivers">Rivers</option>
+              <option value="Oyo">Oyo</option>
+              <option value="Enugu">Enugu</option>
+              <option value="Delta">Delta</option>
+              <option value="Kaduna">Kaduna</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- MRR Hero -->
+      <div class="mrr-hero mb-4">
+        <div class="row align-items-center g-3">
+          <div class="col-12 col-md-7">
+            <div style="font-size:.78rem;font-weight:600;color:rgba(255,255,255,.65);text-transform:uppercase;letter-spacing:.8px;margin-bottom:.4rem;">Monthly Recurring Revenue</div>
+            <div class="mrr-number" id="mrrVal">₦18,400,000</div>
+            <div class="d-flex align-items-center gap-2 mt-2 flex-wrap">
+              <span class="mrr-change" id="mrrChangeBadge"><i class="bi bi-arrow-up-short"></i>+₦2.2M MoM</span>
+              <span style="font-size:.78rem;color:rgba(255,255,255,.6);" id="mrrGrowthSubtext">+13.6% growth · Jun 2026</span>
+            </div>
+            <div class="mrr-sparkline" id="mrrSparkline">
+              <div class="mrr-spark-bar" style="height:44%;"></div>
+              <div class="mrr-spark-bar" style="height:55%;"></div>
+              <div class="mrr-spark-bar" style="height:67%;"></div>
+              <div class="mrr-spark-bar" style="height:80%;"></div>
+              <div class="mrr-spark-bar" style="height:88%;"></div>
+              <div class="mrr-spark-bar current" style="height:100%;"></div>
+            </div>
+            <div style="font-size:.68rem;color:rgba(255,255,255,.45);margin-top:.3rem;">Jan · Feb · Mar · Apr · May · Jun 2026</div>
+          </div>
+          <div class="col-12 col-md-5">
+            <div class="row g-2">
+              <div class="col-6">
+                <div style="background:rgba(255,255,255,.08);border-radius:10px;padding:.875rem;">
+                  <div style="font-size:.7rem;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.5px;">ARR</div>
+                  <div style="font-size:1.2rem;font-weight:800;color:#fff;" id="arrVal">₦220.8M</div>
+                  <div style="font-size:.72rem;color:rgba(255,255,255,.5);">Annualized</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div style="background:rgba(255,255,255,.08);border-radius:10px;padding:.875rem;">
+                  <div style="font-size:.7rem;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.5px;">ARPU</div>
+                  <div style="font-size:1.2rem;font-weight:800;color:#fff;" id="arpuVal">₦21,722</div>
+                  <div style="font-size:.72rem;color:rgba(255,255,255,.5);">Per business</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div style="background:rgba(255,255,255,.08);border-radius:10px;padding:.875rem;">
+                  <div style="font-size:.7rem;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.5px;">Churn Rate</div>
+                  <div style="font-size:1.2rem;font-weight:800;color:#4ade80;" id="churnVal">2.1%</div>
+                  <div style="font-size:.72rem;color:rgba(255,255,255,.5);">This month</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div style="background:rgba(255,255,255,.08);border-radius:10px;padding:.875rem;">
+                  <div style="font-size:.7rem;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.5px;">New MRR</div>
+                  <div style="font-size:1.2rem;font-weight:800;color:#60a5fa;" id="newMrrVal">₦3.1M</div>
+                  <div style="font-size:.72rem;color:rgba(255,255,255,.5);">From new subs</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Plan Stats -->
+      <div class="row g-3 mb-4">
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="stat-card">
+            <div class="stat-icon green"><i class="bi bi-person-check"></i></div>
+            <div class="stat-label">Solo Free</div>
+            <div class="stat-value" id="statSoloFree">401</div>
+            <div class="stat-change" style="color:var(--ran-text-muted);">₦0 contribution</div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="stat-card">
+            <div class="stat-icon teal"><i class="bi bi-stars"></i></div>
+            <div class="stat-label">Solo Pro</div>
+            <div class="stat-value" id="statSoloPro">847</div>
+            <div class="stat-change up" id="statSoloProSub"><i class="bi bi-arrow-up-short"></i>₦2,117,500/mo</div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="stat-card">
+            <div class="stat-icon purple"><i class="bi bi-briefcase"></i></div>
+            <div class="stat-label">Business Std</div>
+            <div class="stat-value" id="statBusinessStd">590</div>
+            <div class="stat-change up" id="statBusinessStdSub"><i class="bi bi-arrow-up-short"></i>₦8,850,000/mo</div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="stat-card">
+            <div class="stat-icon orange"><i class="bi bi-building-fill"></i></div>
+            <div class="stat-label">Enterprise</div>
+            <div class="stat-value" id="statEnterprise">257</div>
+            <div class="stat-change up" id="statEnterpriseSub"><i class="bi bi-arrow-up-short"></i>₦7,432,500/mo</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payments Table -->
+      <div class="ran-card mb-4" style="overflow:hidden; min-width:0;">
+        <div class="ran-card-header">
+          <h6><i class="bi bi-receipt me-2" style="color:#60a5fa;"></i>Recent Payments</h6>
+          <button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="RANToast('CSV export started.','success')">
+            <i class="bi bi-download me-1"></i>Export
+          </button>
+        </div>
+        <div class="table-responsive">
+          <div style="min-width:700px;">
+            <table id="payments-table" class="ran-table w-100">
+              <thead>
+                <tr>
+                  <th>Business</th>
+                  <th>Plan</th>
+                  <th>Amount</th>
+                  <th>Date</th>
+                  <th>Method</th>
+                  <th>Status</th>
+                  <th>Receipt</th>
+                </tr>
+              </thead>
+              <tbody id="payments-tbody">
+                <!-- Javascript populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Failed Payments + Upcoming Renewals -->
+      <div class="row g-3">
+        <!-- Failed Payments -->
+        <div class="col-12 col-lg-6">
+          <div class="ran-card h-100">
+            <div class="ran-card-header">
+              <h6><i class="bi bi-exclamation-circle me-2 text-danger"></i>Failed Payments</h6>
+              <span class="badge-ran badge-danger" style="font-size:.68rem;">3 pending</span>
+            </div>
+            <div class="ran-card-body">
+              <div class="failed-alert">
+                <i class="bi bi-x-circle-fill"></i>
+                <div>
+                  <div class="fa-title">Port Harcourt Fuel Mart · Enterprise</div>
+                  <div class="fa-sub">₦29,000 · Paystack card declined · 30 May 2026</div>
+                  <button class="btn-ran btn-ran-outline btn-ran-sm mt-2" onclick="RANToast('Retry payment initiated.','info')">
+                    <i class="bi bi-arrow-clockwise me-1"></i>Retry Charge
+                  </button>
+                </div>
+              </div>
+              <div class="failed-alert">
+                <i class="bi bi-x-circle-fill"></i>
+                <div>
+                  <div class="fa-title">Northgate Kiosk Chain · Enterprise</div>
+                  <div class="fa-sub">₦29,000 · Insufficient funds · 25 May 2026</div>
+                  <button class="btn-ran btn-ran-outline btn-ran-sm mt-2" onclick="RANToast('Retry payment initiated.','info')">
+                    <i class="bi bi-arrow-clockwise me-1"></i>Retry Charge
+                  </button>
+                </div>
+              </div>
+              <div class="failed-alert">
+                <i class="bi bi-x-circle-fill"></i>
+                <div>
+                  <div class="fa-title">Lagos Event Rentals · Enterprise</div>
+                  <div class="fa-sub">₦29,000 · Payment gateway timeout · 28 May 2026</div>
+                  <button class="btn-ran btn-ran-outline btn-ran-sm mt-2" onclick="RANToast('Retry payment initiated.','info')">
+                    <i class="bi bi-arrow-clockwise me-1"></i>Retry Charge
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Upcoming Renewals -->
+        <div class="col-12 col-lg-6">
+          <div class="ran-card h-100">
+            <div class="ran-card-header">
+              <h6><i class="bi bi-calendar-check me-2" style="color:#60a5fa;"></i>Upcoming Renewals</h6>
+              <span class="badge-ran badge-info" style="font-size:.68rem;">Next 7 days</span>
+            </div>
+            <div class="ran-card-body">
+              <div class="renewal-item">
+                <div class="renewal-meta">
+                  <strong>Ikeja Electronics Hub</strong>
+                  <span>Enterprise · ₦29,000</span>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                  <span class="badge-ran badge-warning" style="font-size:.68rem;">4 Jun 2026</span>
+                  <span style="font-size:.75rem;color:var(--ran-primary);font-weight:600;">Tomorrow</span>
+                </div>
+              </div>
+              <div class="renewal-item">
+                <div class="renewal-meta">
+                  <strong>Danmallam Tailors</strong>
+                  <span>Solo Pro · ₦2,500</span>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                  <span class="badge-ran badge-info" style="font-size:.68rem;">5 Jun 2026</span>
+                </div>
+              </div>
+              <div class="renewal-item">
+                <div class="renewal-meta">
+                  <strong>Delta Motors Spare Parts</strong>
+                  <span>Business Std · ₦15,000</span>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                  <span class="badge-ran badge-gray" style="font-size:.68rem;">6 Jun 2026</span>
+                </div>
+              </div>
+              <div class="renewal-item">
+                <div class="renewal-meta">
+                  <strong>Abuja Skincare Studio</strong>
+                  <span>Solo Pro · ₦2,500</span>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                  <span class="badge-ran badge-gray" style="font-size:.68rem;">7 Jun 2026</span>
+                </div>
+              </div>
+              <div class="renewal-item">
+                <div class="renewal-meta">
+                  <strong>Enugu Book World</strong>
+                  <span>Business Std · ₦15,000</span>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                  <span class="badge-ran badge-gray" style="font-size:.68rem;">9 Jun 2026</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/ran.js"></script>
+<script>
+(function() {
+  // Payments Data
+  const payments = [
+    { bizName: 'Ikeja Electronics Hub', owner: 'Chukwuemeka Obi', plan: 'Enterprise', amount: 29000, date: '3 Jun 2026', method: 'Paystack', status: 'Paid', state: 'Lagos' },
+    { bizName: 'Abuja Skincare Studio', owner: 'Fatima Al-Hassan', plan: 'Solo Pro', amount: 2500, date: '2 Jun 2026', method: 'Flutterwave', status: 'Paid', state: 'Abuja' },
+    { bizName: 'Danmallam Tailors', owner: 'Ibrahim Danmallam', plan: 'Solo Pro', amount: 2500, date: '2 Jun 2026', method: 'Flutterwave', status: 'Paid', state: 'Kano' },
+    { bizName: 'Enugu Book World', owner: 'Obiora Ezechukwu', plan: 'Business Std', amount: 15000, date: '1 Jun 2026', method: 'Paystack', status: 'Paid', state: 'Enugu' },
+    { bizName: 'Delta Motors Spare Parts', owner: 'Emeka Okafor', plan: 'Business Std', amount: 15000, date: '31 May 2026', method: 'Bank Transfer', status: 'Paid', state: 'Delta' },
+    { bizName: 'Port Harcourt Fuel Mart', owner: 'Tonye Briggs', plan: 'Enterprise', amount: 29000, date: '30 May 2026', method: 'Paystack', status: 'Failed', state: 'Rivers' },
+    { bizName: 'Sunny Agro Supplies', owner: 'Sunday Adeyemi', plan: 'Business Std', amount: 15000, date: '29 May 2026', method: 'Flutterwave', status: 'Paid', state: 'Oyo' },
+    { bizName: 'Ade Michael Ventures', owner: 'Ade Michael Okafor', plan: 'Solo Free', amount: 0, date: '— Free Plan —', method: 'N/A', status: 'No Payment', state: 'Lagos' },
+    { bizName: 'Lagos Event Rentals', owner: 'Adaeze Okonkwo', plan: 'Enterprise', amount: 29000, date: '28 May 2026', method: 'Paystack', status: 'Pending', state: 'Lagos' },
+    { bizName: 'Northgate Kiosk Chain', owner: 'Musa Garba', plan: 'Enterprise', amount: 29000, date: '25 May 2026', method: 'Bank Transfer', status: 'Failed', state: 'Kaduna' }
+  ];
+
+  const stateData = {
+    'Lagos': { mrr: 7800000, free: 180, pro: 410, std: 250, ent: 110, change: '+₦850k', growth: '+12.2%' },
+    'Abuja': { mrr: 3200000, free: 80, pro: 150, std: 90, ent: 45, change: '+₦420k', growth: '+15.1%' },
+    'Kano': { mrr: 2900000, free: 60, pro: 110, std: 80, ent: 40, change: '+₦290k', growth: '+11.1%' },
+    'Rivers': { mrr: 2300000, free: 40, pro: 80, std: 70, ent: 30, change: '+₦210k', growth: '+10.0%' },
+    'Oyo': { mrr: 1600000, free: 30, pro: 50, std: 60, ent: 20, change: '+₦140k', growth: '+9.5%' },
+    'Enugu': { mrr: 1100000, free: 20, pro: 30, std: 40, ent: 12, change: '+₦90k', growth: '+8.9%' },
+    'Delta': { mrr: 800000, free: 15, pro: 20, std: 30, ent: 10, change: '+₦55k', growth: '+7.4%' },
+    'Kaduna': { mrr: 700000, free: 10, pro: 15, std: 20, ent: 8, change: '+₦42k', growth: '+6.3%' }
+  };
+
+  const stateSelect = document.getElementById('stateFilterSelect');
+  const mrrVal = document.getElementById('mrrVal');
+  const arrVal = document.getElementById('arrVal');
+  const mrrChange = document.getElementById('mrrChangeBadge');
+  const mrrSub = document.getElementById('mrrGrowthSubtext');
+
+  const statFree = document.getElementById('statSoloFree');
+  const statPro = document.getElementById('statSoloPro');
+  const statBusiness = document.getElementById('statBusinessStd');
+  const statEnterprise = document.getElementById('statEnterprise');
+
+  const statProSub = document.getElementById('statSoloProSub');
+  const statBizSub = document.getElementById('statBusinessStdSub');
+  const statEntSub = document.getElementById('statEnterpriseSub');
+
+  const tbody = document.getElementById('payments-tbody');
+
+  function updateRevenueStats(state) {
+    if (!state) {
+      // Overall default totals
+      mrrVal.textContent = '₦18,400,000';
+      arrVal.textContent = '₦220.8M';
+      mrrChange.innerHTML = '<i class="bi bi-arrow-up-short"></i>+₦2.2M MoM';
+      mrrSub.textContent = '+13.6% growth · Jun 2026';
+
+      statFree.textContent = '401';
+      statPro.textContent = '847';
+      statBusiness.textContent = '590';
+      statEnterprise.textContent = '257';
+
+      statProSub.innerHTML = '<i class="bi bi-arrow-up-short"></i>₦2,117,500/mo';
+      statBizSub.innerHTML = '<i class="bi bi-arrow-up-short"></i>₦8,850,000/mo';
+      statEntSub.innerHTML = '<i class="bi bi-arrow-up-short"></i>₦7,432,500/mo';
+
+      // Reset Sparkline highlights
+      document.querySelectorAll('.mrr-spark-bar').forEach(b => b.style.opacity = '1');
+      return;
+    }
+
+    const data = stateData[state];
+    if (!data) return;
+
+    mrrVal.textContent = '₦' + data.mrr.toLocaleString();
+    arrVal.textContent = '₦' + ((data.mrr * 12) / 1000000).toFixed(1) + 'M';
+    mrrChange.innerHTML = `<i class="bi bi-arrow-up-short"></i>${data.change} MoM`;
+    mrrSub.textContent = `${data.growth} growth · Jun 2026`;
+
+    statFree.textContent = data.free;
+    statPro.textContent = data.pro;
+    statBusiness.textContent = data.std;
+    statEnterprise.textContent = data.ent;
+
+    statProSub.innerHTML = `<i class="bi bi-arrow-up-short"></i>₦${(data.pro * 2500).toLocaleString()}/mo`;
+    statBizSub.innerHTML = `<i class="bi bi-arrow-up-short"></i>₦${(data.std * 15000).toLocaleString()}/mo`;
+    statEntSub.innerHTML = `<i class="bi bi-arrow-up-short"></i>₦${(data.ent * 29000).toLocaleString()}/mo`;
+
+    // Visual effect on sparkline
+    document.querySelectorAll('.mrr-spark-bar').forEach((b, idx) => {
+      if (idx === 5) b.style.opacity = '1';
+      else b.style.opacity = '0.5';
+    });
+  }
+
+  function renderPayments(state) {
+    tbody.innerHTML = '';
+    const filtered = payments.filter(p => !state || p.state === state);
+
+    if (filtered.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="7" class="text-center py-4 text-muted">No payments recorded for this state.</td></tr>';
+      return;
+    }
+
+    filtered.forEach(p => {
+      const planBadge = p.plan === 'Solo Free' ? `<span class="plan-badge-free">${p.plan}</span>` :
+                        p.plan === 'Solo Pro' ? `<span class="plan-badge-pro">${p.plan}</span>` :
+                        p.plan === 'Business Std' ? `<span class="badge-ran badge-purple" style="font-size:.7rem;">${p.plan}</span>` :
+                        `<span class="badge-ran badge-orange" style="font-size:.7rem;">${p.plan}</span>`;
+
+      const statusBadge = p.status === 'Paid' ? `<span class="badge-ran badge-success">Paid</span>` :
+                          p.status === 'Pending' ? `<span class="badge-ran badge-warning">Pending</span>` :
+                          p.status === 'Failed' ? `<span class="badge-ran badge-danger">Failed</span>` :
+                          `<span class="badge-ran badge-gray">No Payment</span>`;
+
+      const actionBtn = p.status === 'Paid' ? 
+        `<button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="RANToast('Receipt PDF downloaded.','success')"><i class="bi bi-download"></i></button>` :
+        p.status === 'No Payment' ? `<span style="font-size:.78rem;color:var(--ran-text-muted);">—</span>` :
+        `<button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="RANToast('Retrying charge...','info')"><i class="bi bi-arrow-clockwise"></i></button>`;
+
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>
+          <div style="font-weight:600;white-space:nowrap;">${p.bizName}</div>
+          <div style="font-size:.72rem;color:var(--ran-text-muted);">${p.owner} (${p.state})</div>
+        </td>
+        <td>${planBadge}</td>
+        <td style="white-space:nowrap;font-weight:700;">₦${p.amount.toLocaleString()}</td>
+        <td style="white-space:nowrap;">${p.date}</td>
+        <td>${p.method}</td>
+        <td>${statusBadge}</td>
+        <td>${actionBtn}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  stateSelect.addEventListener('change', function() {
+    const selectedState = stateSelect.value;
+    updateRevenueStats(selectedState);
+    renderPayments(selectedState);
+  });
+
+  // Init
+  renderPayments('');
+
+})();
+</script>
+</body>
+</html>

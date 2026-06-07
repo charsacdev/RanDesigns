@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Add Product — RAN Business</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <link href="../../assets/css/ran.css" rel="stylesheet"/>
+  <link href="../../assets/css/business.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="ran-layout">
+
+  <aside class="ran-sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="bi bi-grid-fill"></i></div>
+      <div class="brand-text">Record Am Now <small>Business Suite</small></div>
+    </div>
+    <div class="sidebar-role">Manager</div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Overview</div>
+      <a href="manager.html" class="sidebar-link"><i class="bi bi-speedometer2"></i> Dashboard</a>
+      <div class="sidebar-section-label">Inventory</div>
+      <a href="add-product.html" class="sidebar-link active"><i class="bi bi-plus-circle"></i> Add Product</a>
+      <a href="products.html" class="sidebar-link"><i class="bi bi-box-seam"></i> Products &amp; Prices</a>
+      <a href="inventory.html" class="sidebar-link"><i class="bi bi-arrow-left-right"></i> Inventory Journey</a>
+      <a href="orders.html" class="sidebar-link"><i class="bi bi-truck"></i> Purchase Orders</a>
+      <div class="sidebar-section-label">Sales</div>
+      <a href="sales.html" class="sidebar-link"><i class="bi bi-receipt"></i> Sales History</a>
+      <div class="sidebar-section-label">Team</div>
+      <a href="employees.html" class="sidebar-link"><i class="bi bi-people"></i> Team</a>
+      <div class="sidebar-section-label">Finance</div>
+      <a href="expenses.html" class="sidebar-link"><i class="bi bi-wallet2"></i> Expenses</a>
+      <a href="losses.html" class="sidebar-link"><i class="bi bi-exclamation-triangle"></i> Losses</a>
+      <a href="tax-report.html" class="sidebar-link"><i class="bi bi-file-earmark-text"></i> Tax Report</a>
+      <div class="sidebar-section-label">Intelligence</div>
+      <a href="market-intelligence.html" class="sidebar-link"><i class="bi bi-graph-up-arrow"></i> Market Intel <span class="badge-nav">Pro</span></a>
+      <div class="sidebar-section-label">Account</div>
+      <a href="profile.html" class="sidebar-link"><i class="bi bi-person-circle"></i> Profile</a>
+      <a href="billing.html" class="sidebar-link"><i class="bi bi-credit-card"></i> Billing</a>
+      <a href="../../auth/login.html" class="sidebar-link"><i class="bi bi-box-arrow-right"></i> Sign Out</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="avatar">AM</div>
+        <div class="user-info"><div class="user-name">Ade Michael</div><div class="user-role">Manager</div></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="ran-overlay"></div>
+
+  <div class="ran-main">
+    <header class="ran-header">
+      <button class="header-toggle"><i class="bi bi-list"></i></button>
+      <h1 class="header-title">Add Product</h1>
+      
+      <div class="header-actions ms-auto">
+        
+        <div class="header-avatar">AM</div>
+      </div>
+    </header>
+
+    <main class="ran-content">
+
+      <div class="d-flex align-items-start justify-content-between mb-4 flex-wrap gap-2">
+        <div>
+          <h2 class="mb-1 fw-700" style="font-size:1.4rem;">Add New Product</h2>
+          <nav aria-label="breadcrumb"><ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="products.html" class="text-primary-ran">Inventory</a></li>
+            <li class="breadcrumb-item active text-muted-ran">Add Product</li>
+          </ol></nav>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <!-- LEFT: Voice Entry Panel -->
+        <div class="col-lg-5">
+          <div class="voice-entry-card">
+            <h4><i class="bi bi-mic-fill me-2"></i>Voice Entry</h4>
+            <p>Speak your answers — RAN listens and fills the form for you automatically.</p>
+
+            <!-- Start button -->
+            <button class="btn-start-voice" id="start-voice-btn" type="button">
+              <i class="bi bi-play-circle-fill" style="font-size:1.2rem;"></i>
+              Start Voice Entry
+            </button>
+
+            <!-- Voice Guide Container -->
+            <div id="voice-guide-container" class="voice-guide vg-state-idle">
+              <!-- Progress bar -->
+              <div class="vg-progress-wrap">
+                <div class="vg-progress" role="progressbar" style="width:0%"></div>
+              </div>
+
+              <!-- Current field label -->
+              <div class="vg-field-name">Product Name</div>
+
+              <!-- Question display -->
+              <div class="vg-question">What is the name of this product?</div>
+
+              <!-- Microphone button + wave animation -->
+              <div class="vg-mic-area">
+                <button class="vg-mic-btn" type="button">
+                  <div class="vg-wave">
+                    <span></span><span></span><span></span><span></span>
+                  </div>
+                  <i class="bi bi-mic-fill"></i>
+                </button>
+                <div class="vg-status">Tap the mic to answer</div>
+              </div>
+
+              <!-- What was heard -->
+              <div class="vg-heard-wrap">
+                <div class="vg-heard-label">I heard:</div>
+                <div class="vg-heard"></div>
+              </div>
+
+              <!-- Confirm section -->
+              <div class="vg-confirm">
+                <div class="vg-confirm-text"></div>
+                <div class="vg-confirm-actions">
+                  <button class="vg-btn-yes btn-ran btn-ran-primary btn-ran-sm"><i class="bi bi-check-lg"></i> That's correct</button>
+                  <button class="vg-btn-no btn-ran btn-ran-ghost btn-ran-sm"><i class="bi bi-arrow-counterclockwise"></i> Try again</button>
+                </div>
+              </div>
+
+              <!-- Skip link -->
+              <div class="vg-skip-wrap">
+                <button class="vg-skip" type="button">Skip this field →</button>
+              </div>
+            </div>
+
+            <p class="vg-info-text">
+              <i class="bi bi-info-circle me-1"></i>
+              RAN will ask you about each field one by one.<br>Just speak your answer clearly.
+            </p>
+
+            <!-- Camera snap -->
+            <button class="camera-snap-btn" type="button" onclick="document.getElementById('prod-image-cam').click()">
+              📷 Snap Product Photo
+            </button>
+            <input type="file" id="prod-image-cam" accept="image/*" capture="camera" class="d-none"/>
+
+            <!-- Image preview (hidden until photo taken) -->
+            <div class="img-preview-wrap d-none" id="cam-preview-wrap">
+              <img id="cam-preview" src="" alt="Product photo preview"/>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- RIGHT: Manual Form -->
+        <div class="col-lg-7">
+          <div class="ran-card">
+            <div class="ran-card-header">
+              <h6><i class="bi bi-box-seam me-2 text-primary-ran"></i>Product Details</h6>
+              <small class="text-muted-ran"><span style="color:var(--ran-danger);">*</span> = required</small>
+            </div>
+            <div class="ran-card-body">
+              <form id="addProductForm" novalidate>
+                <div class="row g-3">
+
+                  <!-- Product Name -->
+                  <div class="col-12">
+                    <div class="form-group-ran">
+                      <label class="form-label-ran">Product Name <span style="color:var(--ran-danger);">*</span></label>
+                      <div class="input-icon-wrap">
+                        <i class="bi bi-box-seam input-icon"></i>
+                        <input type="text" class="form-control-ran" id="productName" placeholder="e.g. Samsung 43 inch LED TV — be as specific as possible" required oninput="updatePreview()"/>
+                      </div>
+                      <div class="form-hint">Use the full name including brand, model or size so it's easy to find later.</div>
+                    </div>
+                  </div>
+
+                  <!-- Category + Supplier -->
+                  <div class="col-12 col-md-6">
+                    <div class="form-group-ran">
+                      <label class="form-label-ran">Category <span style="color:var(--ran-danger);">*</span></label>
+                      <div class="input-icon-wrap">
+                        <i class="bi bi-tags input-icon"></i>
+                        <input type="text" class="form-control-ran" id="productCategory" placeholder="e.g. Electronics, Appliances, Food, Clothing" required oninput="updatePreview()"/>
+                      </div>
+                      <div class="form-hint">Group similar products by category for better reports.</div>
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <div class="form-group-ran">
+                      <label class="form-label-ran">Supplier <span style="color:var(--ran-danger);">*</span> <span class="badge-nav ms-1" style="font-size:.65rem;">Business</span></label>
+                      <div class="input-icon-wrap">
+                        <i class="bi bi-building input-icon"></i>
+                        <input type="text" class="form-control-ran" id="productSupplier" placeholder="e.g. Samsung Nigeria Ltd · Haier Electrical Co." required oninput="updatePreview()"/>
+                      </div>
+                      <div class="form-hint">Required for purchase order tracking and audit trail.</div>
+                    </div>
+                  </div>
+
+                  <!-- Cost + Selling Price -->
+                  <div class="col-12 col-md-6">
+                    <div class="form-group-ran">
+                      <label class="form-label-ran">Cost Price (₦) <span style="color:var(--ran-danger);">*</span></label>
+                      <div class="input-icon-wrap">
+                        <span class="input-icon" style="font-size:.9rem;font-weight:700;color:var(--ran-text-muted);">₦</span>
+                        <input type="number" class="form-control-ran" id="costPrice" placeholder="0 — amount you paid the supplier" min="0" step="0.01" required oninput="updatePreview();calcMargin()"/>
+                      </div>
+                      <div class="form-hint">The price you paid to buy this product (NOT the selling price).</div>
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <div class="form-group-ran">
+                      <label class="form-label-ran">Selling Price (₦) <span style="color:var(--ran-danger);">*</span></label>
+                      <div class="input-icon-wrap">
+                        <span class="input-icon" style="font-size:.9rem;font-weight:700;color:var(--ran-text-muted);">₦</span>
+                        <input type="number" class="form-control-ran" id="sellingPrice" placeholder="0 — the price your customers will pay" min="0" step="0.01" required oninput="updatePreview();calcMargin()"/>
+                      </div>
+                      <div class="form-hint">The price customers see. Must be higher than cost price.</div>
+                    </div>
+                  </div>
+
+                  <!-- Margin display -->
+                  <div class="col-12" id="marginRow" style="display:none;">
+                    <div style="background:var(--ran-primary-bg);border-radius:8px;padding:.65rem 1rem;font-size:.85rem;">
+                      <i class="bi bi-graph-up me-2 text-primary-ran"></i>
+                      <span>Profit Margin: </span>
+                      <strong id="marginDisplay" style="color:var(--ran-primary);">—</strong>
+                      <span class="ms-2 text-muted-ran" style="font-size:.78rem;">per unit profit: </span>
+                      <strong id="profitDisplay" style="color:var(--ran-primary);font-size:.78rem;">—</strong>
+                    </div>
+                  </div>
+
+                  <!-- Stock Qty + Reorder Level -->
+                  <div class="col-12 col-md-6">
+                    <div class="form-group-ran">
+                      <label class="form-label-ran">Current Stock Quantity <span style="color:var(--ran-danger);">*</span></label>
+                      <div class="input-icon-wrap">
+                        <i class="bi bi-boxes input-icon"></i>
+                        <input type="number" class="form-control-ran" id="stockQty" placeholder="e.g. 20 — how many units you have right now" min="0" required oninput="updatePreview()"/>
+                      </div>
+                      <div class="form-hint">The number of units currently in your warehouse or store.</div>
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <div class="form-group-ran">
+                      <label class="form-label-ran">Reorder Level <span style="color:var(--ran-danger);">*</span> <span class="badge-nav ms-1" style="font-size:.65rem;">Business</span></label>
+                      <div class="input-icon-wrap">
+                        <i class="bi bi-bell input-icon"></i>
+                        <input type="number" class="form-control-ran" id="reorderLevel" placeholder="e.g. 5 — alert fires when stock drops to this number" min="0" required oninput="updatePreview()"/>
+                      </div>
+                      <div class="form-hint">When stock falls to this level, you'll get a restock alert (WhatsApp + in-app).</div>
+                    </div>
+                  </div>
+
+                  <!-- SKU -->
+                  <div class="col-12 col-md-6">
+                    <div class="form-group-ran">
+                      <label class="form-label-ran">SKU / Product Code <span class="text-muted-ran fw-400" style="font-size:.73rem;">(optional)</span></label>
+                      <div class="input-icon-wrap">
+                        <i class="bi bi-upc-scan input-icon"></i>
+                        <input type="text" class="form-control-ran" id="productSKU" placeholder="e.g. SAM-TV-43-001 — your internal reference code"/>
+                      </div>
+                      <div class="form-hint">Used for internal tracking. Leave blank to auto-generate.</div>
+                    </div>
+                  </div>
+
+                  <!-- Unit of Measure -->
+                  <div class="col-12 col-md-6">
+                    <div class="form-group-ran">
+                      <label class="form-label-ran">Unit of Measure</label>
+                      <select class="form-control-ran form-select-ran">
+                        <option value="unit" selected>Unit (each)</option>
+                        <option value="pack">Pack</option>
+                        <option value="carton">Carton</option>
+                        <option value="kg">Kilogram (kg)</option>
+                        <option value="litre">Litre</option>
+                        <option value="dozen">Dozen</option>
+                        <option value="bag">Bag</option>
+                        <option value="roll">Roll</option>
+                      </select>
+                      <div class="form-hint">How is this product counted or sold?</div>
+                    </div>
+                  </div>
+
+                  <!-- Product Description -->
+                  <div class="col-12">
+                    <div class="form-group-ran">
+                      <label class="form-label-ran">Product Description <span class="text-muted-ran fw-400" style="font-size:.73rem;">(optional)</span></label>
+                      <textarea class="form-control-ran" rows="2" placeholder="e.g. Samsung 43-inch Full HD LED TV with built-in Wi-Fi and 3 HDMI ports. Model: UA43T5300." style="resize:vertical;"></textarea>
+                      <div class="form-hint">Optional description — useful for sales reps to identify products quickly.</div>
+                    </div>
+                  </div>
+
+                  <!-- Product Image -->
+                  <div class="col-12">
+                    <div class="form-group-ran">
+                      <label class="form-label-ran">Product Photo <span class="text-muted-ran fw-400" style="font-size:.73rem;">(optional)</span></label>
+                      <input type="file" class="form-control-ran" accept=".jpg,.jpeg,.png,.webp" style="padding:.5rem 1rem;cursor:pointer;"/>
+                      <div class="form-hint"><i class="bi bi-camera me-1"></i>Upload a clear photo of the product. Accepted formats: JPG, PNG, WEBP.</div>
+                    </div>
+                  </div>
+
+                </div>
+
+                <hr class="ran-divider my-3">
+
+                <div class="d-flex gap-3 flex-wrap">
+                  <button type="submit" class="btn-ran btn-ran-primary" onclick="submitProduct(event)">
+                    <i class="bi bi-plus-circle me-1"></i>Add Product to Inventory
+                  </button>
+                  <button type="button" class="btn-ran btn-ran-ghost" onclick="resetForm()">
+                    <i class="bi bi-arrow-counterclockwise me-1"></i>Reset Form
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../../assets/js/ran.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  // ── Profit margin live calculation
+  function calcMargin() {
+    const cost = parseFloat(document.getElementById('costPrice').value) || 0;
+    const sell = parseFloat(document.getElementById('sellingPrice').value) || 0;
+    const row = document.getElementById('marginRow');
+    if (cost > 0 && sell > 0) {
+      const margin = ((sell - cost) / sell * 100).toFixed(1);
+      const profit = (sell - cost).toLocaleString('en-NG');
+      document.getElementById('marginDisplay').textContent = margin + '%';
+      document.getElementById('profitDisplay').textContent = '₦' + profit;
+      row.style.display = 'block';
+    } else {
+      row.style.display = 'none';
+    }
+  }
+  document.querySelector('#sellingPrice')?.addEventListener('input', calcMargin);
+  document.querySelector('#costPrice')?.addEventListener('input', calcMargin);
+
+  // ── Camera snap preview
+  document.querySelector('#prod-image-cam')?.addEventListener('change', function () {
+    const file = this.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      const wrap = document.querySelector('#cam-preview-wrap');
+      const img  = document.querySelector('#cam-preview');
+      if (wrap && img) { img.src = e.target.result; wrap.classList.remove('d-none'); }
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // ── Voice guide init
+  const guide = (typeof VoiceGuide !== 'undefined') ? VoiceGuide.create('voice-guide-container') : null;
+  if (guide) {
+    guide.setFields([
+      { label: 'Product Name',  inputId: 'productName',     type: 'text',     prompt: 'What is the name of this product?' },
+      { label: 'Category',      inputId: 'productCategory', type: 'category', prompt: 'What category? Say Electronics, Appliances, FMCG, Beverages, Fashion, or Other.' },
+      { label: 'Supplier',      inputId: 'productSupplier', type: 'text',     prompt: 'Who is your supplier for this product? You can skip this.' },
+      { label: 'Cost Price',    inputId: 'costPrice',       type: 'price',    prompt: 'What is the buying price or cost price? Say skip if you are not sure.' },
+      { label: 'Selling Price', inputId: 'sellingPrice',    type: 'price',    prompt: 'What is the selling price in Naira?' },
+      { label: 'Quantity',      inputId: 'stockQty',        type: 'number',   prompt: 'How many units do you currently have in stock?' },
+      { label: 'Reorder Level', inputId: 'reorderLevel',    type: 'number',   prompt: 'What is the reorder level?' },
+      { label: 'SKU',           inputId: 'productSKU',      type: 'text',     prompt: 'What is the product code or SKU?' }
+    ]);
+    if (typeof guide.onDone === 'function') {
+      guide.onDone(() => {
+        if (typeof RANToast !== 'undefined') RANToast('All fields filled! Review and save.', 'success', 'Voice Entry Complete');
+      });
+    }
+  }
+
+  document.querySelector('#start-voice-btn')?.addEventListener('click', function () {
+    this.style.display = 'none';
+    document.querySelector('#voice-guide-container')?.classList.add('active');
+    if (guide) guide.start();
+    document.querySelector('#voice-guide-container')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  // ── Save product form
+  document.querySelector('#addProductForm')?.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const name = document.getElementById('productName').value.trim();
+    const supplier = document.getElementById('productSupplier').value.trim();
+    const cost = document.getElementById('costPrice').value;
+    const sell = document.getElementById('sellingPrice').value;
+    const qty = document.getElementById('stockQty').value;
+    const reorder = document.getElementById('reorderLevel').value;
+    if (!name || !supplier || !cost || !sell || !qty || !reorder) {
+      RANToast('Please fill in all required fields (marked with *).','warning','Incomplete');
+      return;
+    }
+    RANToast(name + ' added to inventory successfully!','success','Product Added');
+    setTimeout(() => { window.location.href = 'products.html'; }, 1800);
+  });
+
+});
+
+function resetForm() {
+  RANConfirm('Clear all form fields?', () => {
+    document.getElementById('addProductForm').reset();
+    document.getElementById('marginRow').style.display = 'none';
+    RANToast('Form cleared.','info');
+  });
+}
+</script>
+</body>
+</html>

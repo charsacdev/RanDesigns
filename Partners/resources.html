@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Training Kit — RAN Partners</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <link href="../assets/css/ran.css" rel="stylesheet"/>
+  <link href="../assets/css/partners.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="ran-layout partner-layout">
+  <aside class="ran-sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="bi bi-people-fill text-success"></i></div>
+      <div class="brand-text">RAN Partners <small>Advisor Hub</small></div>
+    </div>
+    <div class="sidebar-role" style="background:rgba(16, 185, 129, 0.15);color:#10b981;">Growth Advisor</div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Overview</div>
+      <a href="index.html" class="sidebar-link"><i class="bi bi-speedometer2"></i> Dashboard</a>
+      <div class="sidebar-section-label">Action</div>
+      <a href="onboard-business.html" class="sidebar-link"><i class="bi bi-person-plus-fill"></i> Onboard Merchant</a>
+      <div class="sidebar-section-label">Finance</div>
+      <a href="earnings.html" class="sidebar-link"><i class="bi bi-wallet2"></i> Earnings Ledger</a>
+      <a href="payout-history.html" class="sidebar-link"><i class="bi bi-clock-history"></i> Payout History</a>
+      <div class="sidebar-section-label">Learning</div>
+      <a href="resources.html" class="sidebar-link active"><i class="bi bi-mortarboard"></i> Training Kit</a>
+      <div class="sidebar-section-label">Account</div>
+      <a href="profile.html" class="sidebar-link"><i class="bi bi-person-circle"></i> Profile &amp; Bank</a>
+      <a href="../auth/login.html" class="sidebar-link"><i class="bi bi-box-arrow-right"></i> Sign Out</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="avatar" id="sidebarAvatar" style="background:#10b981;color:#fff;">JO</div>
+        <div class="user-info">
+          <div class="user-name" id="sidebarName">John Obinna</div>
+          <div class="user-role">Lagos Advisor</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="ran-overlay"></div>
+
+  <div class="ran-main">
+    <header class="ran-header">
+      <button class="header-toggle"><i class="bi bi-list"></i></button>
+      <h1 class="header-title">Training Kit</h1>
+      <div class="header-actions ms-auto">
+        <div class="location-badge me-2" id="headerLocation">
+          <i class="bi bi-geo-alt-fill"></i> Surulere LGA, Lagos State
+        </div>
+        <div class="header-avatar" id="headerAvatar" style="background:#10b981;color:#fff;font-weight:700;">JO</div>
+      </div>
+    </header>
+
+    <main class="ran-content">
+
+      <!-- Page Header -->
+      <div class="page-header mb-4">
+        <h2 style="font-size:1.35rem;margin-bottom:.2rem;">Growth Advisor Sales Academy</h2>
+        <p class="text-muted-ran mb-0" style="font-size:.85rem;">Master the art of pitching RAN, closed deals, setting up cashiers, and securing passive commission payout flows.</p>
+      </div>
+
+      <!-- Course Progress Card -->
+      <div class="course-progress-card">
+        <div class="d-flex justify-content-between align-items-center">
+          <h5>Your Academy Progress</h5>
+          <span class="fw-bold" style="font-size:.85rem;" id="progressPercentage">80% Completed</span>
+        </div>
+        <div class="course-progress-bar-wrap">
+          <div class="course-progress-bar" id="progressBar" style="width: 80%"></div>
+        </div>
+        <small class="text-white-50" style="font-size:.7rem;">Complete all 4 study modules to achieve Growth Certification.</small>
+      </div>
+
+      <!-- Modules Accordion Grid -->
+      <div class="mb-4">
+
+        <!-- Module 1 -->
+        <div class="course-module-card open">
+          <div class="course-module-header">
+            <div>
+              <div class="module-label">MODULE 1</div>
+              <h5 class="module-title">Prospecting & Lead Qualification</h5>
+            </div>
+            <i class="bi bi-chevron-down chevron-icon text-muted"></i>
+          </div>
+          <div class="course-module-body">
+            <ul class="learning-points-list">
+              <li><strong>Target Profiles</strong>: Focus on wholesale grocery provision shops, cosmetics dealers, boutiques, electrical merchants, and pharmacies with high daily footfall.</li>
+              <li><strong>Decision Maker Verification</strong>: Avoid pitching directly to sales staff or cashier boys. Always ask: <em>"Who owns this store? I have a solution that saves the owner money."</em></li>
+              <li><strong>The Visual Cue</strong>: Look for shops logging sales manually on paper notebooks or storing cash in plastic drawer boxes. They are prime prospects for RAN.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Module 2 -->
+        <div class="course-module-card">
+          <div class="course-module-header">
+            <div>
+              <div class="module-label">MODULE 2</div>
+              <h5 class="module-title">The 2-Minute Elevator Pitch</h5>
+            </div>
+            <i class="bi bi-chevron-down chevron-icon text-muted"></i>
+          </div>
+          <div class="course-module-body">
+            <p class="text-muted mb-3" style="font-size:.82rem;line-height:1.45;">Use these high-converting scripts to open the conversation:</p>
+            <div style="background:#fff;border:1px solid var(--ran-border);border-radius:8px;padding:1rem;margin-bottom:1rem;">
+              <span class="badge bg-success mb-2" style="font-size:.65rem;">English Version</span>
+              <p class="text-dark mb-0" style="font-size:.82rem;line-height:1.5;font-style:italic;" id="pitchScriptEn">
+                "Good day, sir. This software helps you track exactly what leaves your showroom to your warehouse, stop cash loss at the counter, and send a beautiful sales and profit summary directly to your WhatsApp every evening. You don't even need to be in the shop to monitor your cashiers."
+              </p>
+            </div>
+            <div style="background:#fff;border:1px solid var(--ran-border);border-radius:8px;padding:1rem;margin-bottom:1.25rem;">
+              <span class="badge bg-warning text-dark mb-2" style="font-size:.65rem;">Pidgin English Version</span>
+              <p class="text-dark mb-0" style="font-size:.82rem;line-height:1.5;font-style:italic;" id="pitchScriptPid">
+                "Boss, this application go show you exactly how much sales you make, which product dey finish, and how much profit dey enter inside your account. Everyday, e go send you the total report straight to your WhatsApp so you fit monitor your boys even if you travel."
+              </p>
+            </div>
+            <div class="d-flex gap-2">
+              <button class="btn-ran btn-ran-sm btn-ran-primary" onclick="copyPitch()"><i class="bi bi-clipboard me-1"></i>Copy English Pitch</button>
+              <button class="btn-ran btn-ran-sm btn-ran-ghost" onclick="copyPidginPitch()"><i class="bi bi-clipboard-check me-1"></i>Copy Pidgin Pitch</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Module 3 -->
+        <div class="course-module-card">
+          <div class="course-module-header">
+            <div>
+              <div class="module-label">MODULE 3</div>
+              <h5 class="module-title">Overcoming Typical Objections</h5>
+            </div>
+            <i class="bi bi-chevron-down chevron-icon text-muted"></i>
+          </div>
+          <div class="course-module-body">
+            <ul class="learning-points-list">
+              <li>
+                <strong>Objection: "I don't have time to look at reports or manage apps."</strong>
+                <br>
+                <span class="text-muted">Handling: "You don't need to open the app, sir. RAN sends a daily recap of sales, profits, and expenses directly to your WhatsApp. Just open WhatsApp, look at the PDF recap, and you know how your store did."</span>
+              </li>
+              <li>
+                <strong>Objection: "What if my sales boys steal my data or change product prices?"</strong>
+                <br>
+                <span class="text-muted">Handling: "RAN has a multi-user role system. The sales boys have a special 'Cashier' login. They can only log sales, they can never edit stock amounts, see your purchase costs, delete records, or change prices. Only you have the Manager password."</span>
+              </li>
+              <li>
+                <strong>Objection: "Subscription is too expensive."</strong>
+                <br>
+                <span class="text-muted">Handling: "If your boys steal just one carton of provision or shortchange you on one transaction, you lose more than ₦5,000. RAN saves you thousands of Naira in losses every month. The software pays for itself."</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Module 4 -->
+        <div class="course-module-card">
+          <div class="course-module-header">
+            <div>
+              <div class="module-label">MODULE 4</div>
+              <h5 class="module-title">Practical Onboarding & Setup</h5>
+            </div>
+            <i class="bi bi-chevron-down chevron-icon text-muted"></i>
+          </div>
+          <div class="course-module-body">
+            <ul class="learning-points-list">
+              <li><strong>Step 1: First 10 Core Products</strong>: Open the product editor and help the merchant add their first 10 core products using the Voice command tool to demonstrate speed.</li>
+              <li><strong>Step 2: Cashier Setup</strong>: Go to Team Management and create a separate Cashier role login with a restricted PIN for their showroom boys.</li>
+              <li><strong>Step 3: Test Transaction</strong>: Log a mock sale of one product, complete the checkout, and show them how the stock count drops automatically.</li>
+              <li><strong>Step 4: WhatsApp hook</strong>: Enable WhatsApp Daily Report Summaries and link their phone number.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Join Community Block -->
+      <div class="academy-community-card">
+        <h5>Join the Growth Advisor Community</h5>
+        <p>Connect with other partners across Nigeria. Share sales pitches, join weekly strategies, and request live support from our regional managers.</p>
+        <div class="d-flex justify-content-center gap-2 flex-wrap">
+          <a href="https://chat.whatsapp.com/mock" target="_blank" class="community-btn"><i class="bi bi-whatsapp"></i> Join WhatsApp Group</a>
+          <a href="https://t.me/mock" target="_blank" class="community-btn tg"><i class="bi bi-telegram"></i> Telegram Support Channel</a>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/ran.js"></script>
+<script>
+(function() {
+  if (localStorage.getItem('partnerName')) {
+    const pName = localStorage.getItem('partnerName');
+    document.getElementById('sidebarName').textContent = pName;
+    document.getElementById('headerAvatar').textContent = pName.split(' ').map(n => n[0]).join('').substring(0, 2);
+    document.getElementById('sidebarAvatar').textContent = pName.split(' ').map(n => n[0]).join('').substring(0, 2);
+  }
+  
+  if (localStorage.getItem('partnerState') && localStorage.getItem('partnerLga')) {
+    const pState = localStorage.getItem('partnerState');
+    const pLga = localStorage.getItem('partnerLga');
+    document.getElementById('headerLocation').innerHTML = `<i class="bi bi-geo-alt-fill"></i> ${pLga} LGA, ${pState} State`;
+  }
+
+  // Accordion Toggle Logic
+  document.querySelectorAll('.course-module-header').forEach(header => {
+    header.addEventListener('click', () => {
+      const card = header.parentElement;
+      const isOpen = card.classList.contains('open');
+      
+      // Close all cards (optional, or just toggle this one)
+      // For accordion effect, close others:
+      document.querySelectorAll('.course-module-card').forEach(c => c.classList.remove('open'));
+      
+      if (!isOpen) {
+        card.classList.add('open');
+      }
+    });
+  });
+
+  window.copyPitch = function() {
+    const text = document.getElementById('pitchScriptEn').textContent.trim();
+    navigator.clipboard.writeText(text).then(() => {
+      RANToast('English Pitch copy to clipboard!', 'success');
+    });
+  };
+
+  window.copyPidginPitch = function() {
+    const text = document.getElementById('pitchScriptPid').textContent.trim();
+    navigator.clipboard.writeText(text).then(() => {
+      RANToast('Pidgin Pitch copy to clipboard!', 'success');
+    });
+  };
+})();
+</script>
+</body>
+</html>

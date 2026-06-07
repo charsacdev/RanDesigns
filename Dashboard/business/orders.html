@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Purchase Orders — RAN Business</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <link href="../../assets/css/ran.css" rel="stylesheet"/>
+  <link href="../../assets/css/business.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="ran-layout">
+
+  <aside class="ran-sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="bi bi-grid-fill"></i></div>
+      <div class="brand-text">Record Am Now <small>Business Suite</small></div>
+    </div>
+    <div class="sidebar-role">Manager</div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Overview</div>
+      <a href="manager.html" class="sidebar-link"><i class="bi bi-speedometer2"></i> Dashboard</a>
+      <div class="sidebar-section-label">Inventory</div>
+      <a href="add-product.html" class="sidebar-link"><i class="bi bi-plus-circle"></i> Add Product</a>
+      <a href="products.html" class="sidebar-link"><i class="bi bi-box-seam"></i> Products &amp; Prices</a>
+      <a href="inventory.html" class="sidebar-link"><i class="bi bi-arrow-left-right"></i> Inventory Journey</a>
+      <a href="orders.html" class="sidebar-link active"><i class="bi bi-truck"></i> Purchase Orders</a>
+      <div class="sidebar-section-label">Sales</div>
+      <a href="sales.html" class="sidebar-link"><i class="bi bi-receipt"></i> Sales History</a>
+      <div class="sidebar-section-label">Team</div>
+      <a href="employees.html" class="sidebar-link"><i class="bi bi-people"></i> Team</a>
+      <div class="sidebar-section-label">Finance</div>
+      <a href="expenses.html" class="sidebar-link"><i class="bi bi-wallet2"></i> Expenses</a>
+      <a href="losses.html" class="sidebar-link"><i class="bi bi-exclamation-triangle"></i> Losses</a>
+      <a href="tax-report.html" class="sidebar-link"><i class="bi bi-file-earmark-text"></i> Tax Report</a>
+      <div class="sidebar-section-label">Intelligence</div>
+      <a href="market-intelligence.html" class="sidebar-link"><i class="bi bi-graph-up-arrow"></i> Market Intel <span class="badge-nav">Pro</span></a>
+      <div class="sidebar-section-label">Account</div>
+      <a href="profile.html" class="sidebar-link"><i class="bi bi-person-circle"></i> Profile</a>
+      <a href="billing.html" class="sidebar-link"><i class="bi bi-credit-card"></i> Billing</a>
+      <a href="../../auth/login.html" class="sidebar-link"><i class="bi bi-box-arrow-right"></i> Sign Out</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="avatar">AM</div>
+        <div class="user-info"><div class="user-name">Ade Michael</div><div class="user-role">Manager</div></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="ran-overlay"></div>
+
+  <div class="ran-main">
+    <header class="ran-header">
+      <button class="header-toggle"><i class="bi bi-list"></i></button>
+      <h1 class="header-title">Purchase Orders</h1>
+      
+      <div class="header-actions ms-auto">
+        
+        <div class="header-avatar">AM</div>
+      </div>
+    </header>
+
+    <main class="ran-content">
+
+      <!-- Page Header -->
+      <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-4">
+        <div>
+          <h2 class="mb-1 fw-700" style="font-size:1.35rem;">Purchase Orders</h2>
+          <p class="text-muted-ran mb-0" style="font-size:.84rem;"><i class="bi bi-truck me-1"></i>Manage supplier orders and delivery tracking</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <button class="btn-ran btn-ran-primary btn-ran-sm" data-bs-toggle="modal" data-bs-target="#newOrderModal"><i class="bi bi-plus-circle me-1"></i>New Order</button>
+        </div>
+      </div>
+
+      <!-- Status Filter Tabs -->
+      <ul class="nav nav-pills mb-4 flex-wrap gap-2" id="orderTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" id="all-orders-tab" data-bs-toggle="pill" data-bs-target="#all-orders" type="button" role="tab">All <span class="badge bg-secondary ms-1">8</span></button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="pending-tab" data-bs-toggle="pill" data-bs-target="#pending-orders" type="button" role="tab">Pending <span class="badge bg-secondary ms-1">2</span></button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="transit-tab" data-bs-toggle="pill" data-bs-target="#transit-orders" type="button" role="tab">In Transit <span class="badge bg-secondary ms-1">3</span></button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="received-tab" data-bs-toggle="pill" data-bs-target="#received-orders" type="button" role="tab">Received <span class="badge bg-secondary ms-1">3</span></button>
+        </li>
+      </ul>
+
+      <div class="tab-content" id="orderTabContent">
+
+        <!-- All Orders -->
+        <div class="tab-pane fade show active" id="all-orders" role="tabpanel">
+          <div class="ran-card" style="overflow:hidden; min-width:0;">
+            <div class="ran-card-header">
+              <h6><i class="bi bi-truck me-2 text-primary-ran"></i>All Purchase Orders</h6>
+              <span class="badge-ran badge-info">8 orders</span>
+            </div>
+            <div class="table-responsive">
+              <div style="min-width:700px;">
+                <!-- Search toolbar -->
+                <div class="rs-toolbar">
+                  <div class="rs-search">
+                    <i class="bi bi-search"></i>
+                    <input type="text" id="orders-search-input" placeholder="Search orders…" autocomplete="off" />
+                  </div>
+                  <div id="orders-count" class="rs-count">Showing <span id="orders-showing">0</span> of <span id="orders-total">0</span> entries</div>
+                </div>
+                <table class="rs-table" id="orders-table">
+                <thead>
+                  <tr>
+                    <th>PO #</th>
+                    <th>Supplier</th>
+                    <th>Products</th>
+                    <th>Total Value</th>
+                    <th>Order Date</th>
+                    <th>Expected</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="fw-700 text-primary-ran">#PO-2026-041</td>
+                    <td>Samsung Nigeria Ltd</td>
+                    <td>43" TV × 10, Fridge × 5</td>
+                    <td class="fw-700">₦3,150,000</td>
+                    <td>29 May 2026</td>
+                    <td>03 Jun 2026</td>
+                    <td><span class="badge-ran badge-warning">In Transit</span></td>
+                    <td>
+                      <div class="d-flex gap-1">
+                        <button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="RANToast('Viewing PO-041...','info')"><i class="bi bi-eye"></i></button>
+                        <button class="btn-ran btn-ran-primary btn-ran-sm" onclick="RANConfirm('Mark PO-041 as Received?', ()=>RANToast('PO-041 marked as Received','success'))">Receive</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fw-700 text-primary-ran">#PO-2026-040</td>
+                    <td>Haier Electrical Co.</td>
+                    <td>AC 1.5HP × 8, Washing Machine × 3</td>
+                    <td class="fw-700">₦2,640,000</td>
+                    <td>30 May 2026</td>
+                    <td>07 Jun 2026</td>
+                    <td><span class="badge-ran badge-gray">Pending</span></td>
+                    <td>
+                      <div class="d-flex gap-1">
+                        <button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="RANToast('Viewing PO-040...','info')"><i class="bi bi-eye"></i></button>
+                        <button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="RANConfirm('Cancel PO-040?', ()=>RANToast('PO-040 cancelled','warning'))"><i class="bi bi-x-circle" style="color:var(--ran-danger);"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fw-700 text-primary-ran">#PO-2026-039</td>
+                    <td>Nexus Appliances Ltd</td>
+                    <td>Blenders × 50, Fans × 20</td>
+                    <td class="fw-700">₦985,000</td>
+                    <td>25 May 2026</td>
+                    <td>28 May 2026</td>
+                    <td><span class="badge-ran badge-success">Received</span></td>
+                    <td>
+                      <div class="d-flex gap-1">
+                        <button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="RANToast('Viewing PO-039...','info')"><i class="bi bi-eye"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fw-700 text-primary-ran">#PO-2026-038</td>
+                    <td>Thermocool Distributors</td>
+                    <td>Fridge 200L × 10</td>
+                    <td class="fw-700">₦1,450,000</td>
+                    <td>22 May 2026</td>
+                    <td>26 May 2026</td>
+                    <td><span class="badge-ran badge-warning">In Transit</span></td>
+                    <td>
+                      <div class="d-flex gap-1">
+                        <button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="RANToast('Viewing PO-038...','info')"><i class="bi bi-eye"></i></button>
+                        <button class="btn-ran btn-ran-primary btn-ran-sm" onclick="RANConfirm('Mark PO-038 as Received?', ()=>RANToast('PO-038 marked as Received','success'))">Receive</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fw-700 text-primary-ran">#PO-2026-037</td>
+                    <td>LG Electronics Nigeria</td>
+                    <td>Fridge 360L × 8, Washing Machine × 5</td>
+                    <td class="fw-700">₦2,115,000</td>
+                    <td>18 May 2026</td>
+                    <td>23 May 2026</td>
+                    <td><span class="badge-ran badge-info">Partial</span></td>
+                    <td>
+                      <div class="d-flex gap-1">
+                        <button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="RANToast('Viewing PO-037 — partial delivery','warning')"><i class="bi bi-eye"></i></button>
+                        <button class="btn-ran btn-ran-primary btn-ran-sm" onclick="RANConfirm('Mark remaining PO-037 items as received?', ()=>RANToast('PO-037 fully received','success'))">Complete</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fw-700 text-primary-ran">#PO-2026-036</td>
+                    <td>Samsung Nigeria Ltd</td>
+                    <td>65" TV × 5, 55" TV × 8</td>
+                    <td class="fw-700">₦5,200,000</td>
+                    <td>10 May 2026</td>
+                    <td>15 May 2026</td>
+                    <td><span class="badge-ran badge-success">Received</span></td>
+                    <td>
+                      <div class="d-flex gap-1">
+                        <button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="RANToast('Viewing PO-036...','info')"><i class="bi bi-eye"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fw-700 text-primary-ran">#PO-2026-035</td>
+                    <td>Haier Electrical Co.</td>
+                    <td>AC 1HP × 12</td>
+                    <td class="fw-700">₦1,560,000</td>
+                    <td>08 May 2026</td>
+                    <td>13 May 2026</td>
+                    <td><span class="badge-ran badge-warning">In Transit</span></td>
+                    <td>
+                      <div class="d-flex gap-1">
+                        <button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="RANToast('Viewing PO-035...','info')"><i class="bi bi-eye"></i></button>
+                        <button class="btn-ran btn-ran-primary btn-ran-sm" onclick="RANConfirm('Mark PO-035 as Received?', ()=>RANToast('PO-035 marked as Received','success'))">Receive</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fw-700 text-primary-ran">#PO-2026-034</td>
+                    <td>Nexus Appliances Ltd</td>
+                    <td>Standing Fan × 30, Rechargeable Fan × 20</td>
+                    <td class="fw-700">₦625,000</td>
+                    <td>03 May 2026</td>
+                    <td>07 May 2026</td>
+                    <td><span class="badge-ran badge-gray">Pending</span></td>
+                    <td>
+                      <div class="d-flex gap-1">
+                        <button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="RANToast('Viewing PO-034...','info')"><i class="bi bi-eye"></i></button>
+                        <button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="RANConfirm('Cancel PO-034?', ()=>RANToast('PO-034 cancelled','warning'))"><i class="bi bi-x-circle" style="color:var(--ran-danger);"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+                </table>
+                <!-- Pagination footer -->
+                <div class="rs-footer">
+                  <div class="rs-info" id="orders-info">Showing 1–10 of 10</div>
+                  <div class="rs-pages" id="orders-pages"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pending -->
+        <div class="tab-pane fade" id="pending-orders" role="tabpanel">
+          <div class="alert-ran alert-ran-info mb-3">
+            <i class="bi bi-clock-history"></i>
+            <div>2 orders are pending — awaiting supplier processing or dispatch.</div>
+          </div>
+          <div class="ran-card" style="overflow:hidden; min-width:0;">
+            <div class="table-responsive">
+              <div style="min-width:700px;">
+                <!-- Search toolbar -->
+                <div class="rs-toolbar">
+                  <div class="rs-search">
+                    <i class="bi bi-search"></i>
+                    <input type="text" id="pending-search-input" placeholder="Search pending orders…" autocomplete="off" />
+                  </div>
+                  <div id="pending-count" class="rs-count">Showing <span id="pending-showing">0</span> of <span id="pending-total">0</span> entries</div>
+                </div>
+                <table class="rs-table" id="pending-orders-table">
+                <thead><tr><th>PO #</th><th>Supplier</th><th>Total Value</th><th>Order Date</th><th>Expected</th><th>Actions</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td class="fw-700 text-primary-ran">#PO-2026-040</td><td>Haier Electrical Co.</td><td class="fw-700">₦2,640,000</td><td>30 May 2026</td><td>07 Jun 2026</td>
+                    <td><div class="d-flex gap-1"><button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="RANToast('Viewing PO-040...','info')"><i class="bi bi-eye"></i></button><button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="RANConfirm('Cancel PO-040?', ()=>RANToast('Cancelled','warning'))"><i class="bi bi-x-circle" style="color:var(--ran-danger);"></i></button></div></td>
+                  </tr>
+                  <tr>
+                    <td class="fw-700 text-primary-ran">#PO-2026-034</td><td>Nexus Appliances Ltd</td><td class="fw-700">₦625,000</td><td>03 May 2026</td><td>07 May 2026</td>
+                    <td><div class="d-flex gap-1"><button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="RANToast('Viewing PO-034...','info')"><i class="bi bi-eye"></i></button><button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="RANConfirm('Cancel PO-034?', ()=>RANToast('Cancelled','warning'))"><i class="bi bi-x-circle" style="color:var(--ran-danger);"></i></button></div></td>
+                  </tr>
+                </tbody>
+                </table>
+                <!-- Pagination footer -->
+                <div class="rs-footer">
+                  <div class="rs-info" id="pending-info">Showing 1–10 of 10</div>
+                  <div class="rs-pages" id="pending-pages"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- In Transit -->
+        <div class="tab-pane fade" id="transit-orders" role="tabpanel">
+          <div class="ran-card" style="overflow:hidden; min-width:0;">
+            <div class="table-responsive">
+              <div style="min-width:700px;">
+                <!-- Search toolbar -->
+                <div class="rs-toolbar">
+                  <div class="rs-search">
+                    <i class="bi bi-search"></i>
+                    <input type="text" id="transit-search-input" placeholder="Search transit orders…" autocomplete="off" />
+                  </div>
+                  <div id="transit-count" class="rs-count">Showing <span id="transit-showing">0</span> of <span id="transit-total">0</span> entries</div>
+                </div>
+                <table class="rs-table" id="transit-orders-table">
+                <thead><tr><th>PO #</th><th>Supplier</th><th>Total Value</th><th>Order Date</th><th>Expected</th><th>Actions</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td class="fw-700 text-primary-ran">#PO-2026-041</td><td>Samsung Nigeria Ltd</td><td class="fw-700">₦3,150,000</td><td>29 May 2026</td><td>03 Jun 2026</td>
+                    <td><button class="btn-ran btn-ran-primary btn-ran-sm" onclick="RANConfirm('Mark as Received?', ()=>RANToast('Marked Received','success'))">Receive</button></td>
+                  </tr>
+                  <tr>
+                    <td class="fw-700 text-primary-ran">#PO-2026-038</td><td>Thermocool Distributors</td><td class="fw-700">₦1,450,000</td><td>22 May 2026</td><td>26 May 2026</td>
+                    <td><button class="btn-ran btn-ran-primary btn-ran-sm" onclick="RANConfirm('Mark as Received?', ()=>RANToast('Marked Received','success'))">Receive</button></td>
+                  </tr>
+                  <tr>
+                    <td class="fw-700 text-primary-ran">#PO-2026-035</td><td>Haier Electrical Co.</td><td class="fw-700">₦1,560,000</td><td>08 May 2026</td><td>13 May 2026</td>
+                    <td><button class="btn-ran btn-ran-primary btn-ran-sm" onclick="RANConfirm('Mark as Received?', ()=>RANToast('Marked Received','success'))">Receive</button></td>
+                  </tr>
+                </tbody>
+                </table>
+                <!-- Pagination footer -->
+                <div class="rs-footer">
+                  <div class="rs-info" id="transit-info">Showing 1–10 of 10</div>
+                  <div class="rs-pages" id="transit-pages"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Received -->
+        <div class="tab-pane fade" id="received-orders" role="tabpanel">
+          <div class="ran-card" style="overflow:hidden; min-width:0;">
+            <div class="table-responsive">
+              <div style="min-width:700px;">
+                <!-- Search toolbar -->
+                <div class="rs-toolbar">
+                  <div class="rs-search">
+                    <i class="bi bi-search"></i>
+                    <input type="text" id="received-search-input" placeholder="Search received orders…" autocomplete="off" />
+                  </div>
+                  <div id="received-count" class="rs-count">Showing <span id="received-showing">0</span> of <span id="received-total">0</span> entries</div>
+                </div>
+                <table class="rs-table" id="received-orders-table">
+                <thead><tr><th>PO #</th><th>Supplier</th><th>Total Value</th><th>Order Date</th><th>Received Date</th><th>Actions</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td class="fw-700 text-primary-ran">#PO-2026-039</td><td>Nexus Appliances Ltd</td><td class="fw-700">₦985,000</td><td>25 May 2026</td><td>28 May 2026</td>
+                    <td><button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="RANToast('Viewing PO-039...','info')"><i class="bi bi-eye"></i></button></td>
+                  </tr>
+                  <tr>
+                    <td class="fw-700 text-primary-ran">#PO-2026-036</td><td>Samsung Nigeria Ltd</td><td class="fw-700">₦5,200,000</td><td>10 May 2026</td><td>15 May 2026</td>
+                    <td><button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="RANToast('Viewing PO-036...','info')"><i class="bi bi-eye"></i></button></td>
+                  </tr>
+                  <tr>
+                    <td class="fw-700 text-primary-ran">#PO-2026-037</td><td>LG Electronics Nigeria</td><td class="fw-700">₦2,115,000</td><td>18 May 2026</td><td>23 May 2026</td>
+                    <td><button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="RANToast('Viewing PO-037 (partial)...','info')"><i class="bi bi-eye"></i></button></td>
+                  </tr>
+                </tbody>
+                </table>
+                <!-- Pagination footer -->
+                <div class="rs-footer">
+                  <div class="rs-info" id="received-info">Showing 1–10 of 10</div>
+                  <div class="rs-pages" id="received-pages"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- New Order Modal -->
+<div class="modal fade" id="newOrderModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-700"><i class="bi bi-truck me-2 text-primary-ran"></i>Create New Purchase Order</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-3 mb-3">
+          <div class="col-12 col-sm-6">
+            <label class="form-label-ran">Supplier *</label>
+            <select class="form-control-ran form-select-ran" required>
+              <option value="">Select supplier</option>
+              <option>Samsung Nigeria Ltd</option>
+              <option>Haier Electrical Co.</option>
+              <option>LG Electronics Nigeria</option>
+              <option>Nexus Appliances Ltd</option>
+              <option>Thermocool Distributors</option>
+            </select>
+          </div>
+          <div class="col-12 col-sm-6">
+            <label class="form-label-ran">Expected Delivery Date *</label>
+            <input type="date" class="form-control-ran" required/>
+          </div>
+        </div>
+
+        <!-- Line Items -->
+        <label class="form-label-ran mb-2">Order Items</label>
+        <div id="line-items">
+          <div class="line-item-row">
+            <div class="row g-2">
+              <div class="col-12 col-sm-5">
+                <input type="text" class="form-control-ran" placeholder="Product name e.g. Samsung 43&quot; TV"/>
+              </div>
+              <div class="col-6 col-sm-3">
+                <input type="number" class="form-control-ran" placeholder="Qty" min="1"/>
+              </div>
+              <div class="col-6 col-sm-4">
+                <input type="number" class="form-control-ran" placeholder="Unit cost (₦)"/>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="btn-ran btn-ran-ghost btn-ran-sm mt-2" onclick="addLineItem()"><i class="bi bi-plus-circle me-1"></i>Add Another Item</button>
+
+        <div class="mt-3">
+          <label class="form-label-ran">Notes / Special Instructions</label>
+          <textarea class="form-control-ran" rows="2" placeholder="e.g. Deliver before noon, call before arrival..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-ran btn-ran-ghost" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn-ran btn-ran-primary" onclick="createOrder()"><i class="bi bi-send me-1"></i>Create Order</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../../assets/js/ran.js"></script>
+<script>
+  function addLineItem() {
+    const container = document.getElementById('line-items');
+    const div = document.createElement('div');
+    div.className = 'line-item-row';
+    div.innerHTML = `<div class="row g-2">
+      <div class="col-12 col-sm-5"><input type="text" class="form-control-ran" placeholder="Product name"/></div>
+      <div class="col-6 col-sm-3"><input type="number" class="form-control-ran" placeholder="Qty" min="1"/></div>
+      <div class="col-5 col-sm-3"><input type="number" class="form-control-ran" placeholder="Unit cost (₦)"/></div>
+      <div class="col-1"><button type="button" class="btn-ran btn-ran-ghost btn-ran-sm" onclick="this.closest('.line-item-row').remove()" style="padding:.4rem .5rem;"><i class="bi bi-x" style="color:var(--ran-danger);"></i></button></div>
+    </div>`;
+    container.appendChild(div);
+  }
+  function createOrder() {
+    bootstrap.Modal.getInstance(document.getElementById('newOrderModal')).hide();
+    RANToast('Purchase Order created successfully!', 'success');
+  }
+
+  // Local search and pagination IIFE for all 4 tables in Orders
+  (function () {
+    function setupTable(tableId, searchInputId, infoId, pagesId, showingId, totalId, perPage) {
+      const table = document.getElementById(tableId);
+      if (!table) return;
+      const tbody = table.querySelector('tbody');
+      const input = document.getElementById(searchInputId);
+      const info = document.getElementById(infoId);
+      const pages = document.getElementById(pagesId);
+      const showingEl = document.getElementById(showingId);
+      const totalEl = document.getElementById(totalId);
+
+      let allRows = [], filtered = [], page = 1;
+
+      function render() {
+        const total = filtered.length;
+        const totalPages = Math.max(1, Math.ceil(total / perPage));
+        page = Math.min(page, totalPages);
+        const lo = (page - 1) * perPage, hi = Math.min(lo + perPage, total);
+
+        allRows.forEach(r => r.style.display = 'none');
+
+        if (total === 0) {
+          if (!tbody.querySelector('.rs-empty-row')) {
+            const e = document.createElement('tr');
+            e.className = 'rs-empty-row';
+            const colCount = table.querySelectorAll('thead th').length;
+            e.innerHTML = `<td colspan="${colCount}" class="rs-empty">No matching orders found.</td>`;
+            tbody.appendChild(e);
+          }
+        } else {
+          tbody.querySelector('.rs-empty-row')?.remove();
+          filtered.slice(lo, hi).forEach(r => r.style.display = '');
+        }
+
+        if (showingEl) showingEl.textContent = hi - lo;
+        if (totalEl) totalEl.textContent = total;
+        if (info) info.textContent = total ? `Showing ${lo + 1}–${hi} of ${total}` : 'No results';
+
+        if (pages) {
+          pages.innerHTML = '';
+          const btn = (lbl, p, dis, active) => {
+            const b = document.createElement('button');
+            b.innerHTML = lbl; b.disabled = dis;
+            if (active) b.classList.add('on');
+            b.addEventListener('click', () => { page = p; render(); });
+            pages.appendChild(b);
+          };
+
+          btn('‹', page - 1, page === 1, false);
+
+          let lo2 = Math.max(1, page - 2), hi2 = Math.min(totalPages, lo2 + 4);
+          if (hi2 - lo2 < 4) lo2 = Math.max(1, hi2 - 4);
+          for (let i = lo2; i <= hi2; i++) btn(i, i, false, i === page);
+
+          btn('›', page + 1, page === totalPages, false);
+        }
+      }
+
+      allRows = Array.from(tbody.querySelectorAll('tr'));
+      filtered = [...allRows];
+
+      if (input) {
+        input.addEventListener('input', function () {
+          const q = this.value.toLowerCase().trim();
+          filtered = q ? allRows.filter(r => r.textContent.toLowerCase().includes(q)) : [...allRows];
+          page = 1;
+          render();
+        });
+      }
+
+      render();
+    }
+
+    setupTable('orders-table', 'orders-search-input', 'orders-info', 'orders-pages', 'orders-showing', 'orders-total', 10);
+    setupTable('pending-orders-table', 'pending-search-input', 'pending-info', 'pending-pages', 'pending-showing', 'pending-total', 10);
+    setupTable('transit-orders-table', 'transit-search-input', 'transit-info', 'transit-pages', 'transit-showing', 'transit-total', 10);
+    setupTable('received-orders-table', 'received-search-input', 'received-info', 'received-pages', 'received-showing', 'received-total', 10);
+  })();
+</script>
+</body>
+</html>

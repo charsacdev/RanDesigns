@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Losses &amp; Write-offs — RAN Solo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <link href="../../assets/css/ran.css" rel="stylesheet"/>
+  <link href="../../assets/css/solo.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="ran-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="ran-sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="bi bi-grid-fill"></i></div>
+      <div class="brand-text">Record Am Now <small>Solo Business</small></div>
+    </div>
+    <div class="sidebar-role">Solo Business</div>
+    <nav class="sidebar-nav">
+      <a href="index.html" class="sidebar-link"><i class="bi bi-speedometer2"></i> Dashboard</a>
+      <a href="add-product.html" class="sidebar-link"><i class="bi bi-plus-circle"></i> Add Product</a>
+      <a href="products.html" class="sidebar-link"><i class="bi bi-box-seam"></i> My Products</a>
+      <a href="sales.html" class="sidebar-link"><i class="bi bi-receipt"></i> Sales</a>
+      <a href="expenses.html" class="sidebar-link"><i class="bi bi-wallet2"></i> Expenses</a>
+      <a href="losses.html" class="sidebar-link active"><i class="bi bi-exclamation-triangle"></i> Losses</a>
+      <a href="tax-report.html" class="sidebar-link"><i class="bi bi-file-earmark-text"></i> Tax Report</a>
+      <div class="sidebar-section-label">Account</div>
+      <a href="profile.html" class="sidebar-link"><i class="bi bi-person-circle"></i> Profile</a>
+      <a href="billing.html" class="sidebar-link"><i class="bi bi-credit-card"></i> Billing</a>
+      <a href="../../auth/login.html" class="sidebar-link"><i class="bi bi-box-arrow-right"></i> Sign Out</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="avatar">AM</div>
+        <div class="user-info"><div class="user-name">Ade Michael</div><div class="user-role">Solo Business</div></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="ran-overlay"></div>
+
+  <div class="ran-main">
+    <header class="ran-header">
+      <button class="header-toggle"><i class="bi bi-list"></i></button>
+      <h1 class="header-title">Losses</h1>
+      
+      <div class="header-actions ms-auto">
+        
+        <div class="header-avatar">AM</div>
+      </div>
+    </header>
+
+    <main class="ran-content">
+
+      <!-- Page Header -->
+      <div class="mb-4">
+        <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap mb-1">
+          <h2 class="fw-700 mb-0" style="font-size:1.25rem;">Losses &amp; Write-offs</h2>
+          <div class="d-flex gap-2 flex-shrink-0 flex-wrap">
+            <button class="btn-ran btn-ran-primary btn-ran-sm" data-bs-toggle="modal" data-bs-target="#recordLossModal">
+              <i class="bi bi-plus-circle-fill"></i> Record Loss
+            </button>
+          </div>
+        </div>
+        <p class="text-muted mb-0" style="font-size:.82rem;">Record damaged goods, theft, and write-offs.</p>
+      </div>
+
+      <!-- Info Alert -->
+      <div class="alert-ran alert-ran-info mb-4">
+        <i class="bi bi-shield-check-fill"></i>
+        <div>
+          <strong>Tax Benefit:</strong> Losses reduce your taxable income. Keep evidence (photos, invoices, police reports) for potential FIRS audit purposes.
+        </div>
+      </div>
+
+      <!-- Stat Cards -->
+      <div class="row g-3 mb-4">
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="stat-card h-100">
+            <div class="stat-icon red"><i class="bi bi-graph-down-arrow"></i></div>
+            <div class="stat-label">Total Losses</div>
+            <div class="stat-value">₦320K</div>
+            <div class="stat-change" style="color:var(--ran-text-muted);">This financial year</div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="stat-card h-100">
+            <div class="stat-icon teal"><i class="bi bi-receipt-cutoff"></i></div>
+            <div class="stat-label">Est. Tax Saving</div>
+            <div class="stat-value">₦48K</div>
+            <div class="stat-change up"><i class="bi bi-arrow-up-short"></i>15% deduction rate</div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="stat-card h-100">
+            <div class="stat-icon orange"><i class="bi bi-file-earmark-text"></i></div>
+            <div class="stat-label">Loss Records</div>
+            <div class="stat-value">8</div>
+            <div class="stat-change" style="color:var(--ran-text-muted);">All documented</div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="stat-card h-100">
+            <div class="stat-icon yellow"><i class="bi bi-camera-fill"></i></div>
+            <div class="stat-label">With Evidence</div>
+            <div class="stat-value">6 / 8</div>
+            <div class="stat-change" style="color:#059669;">75% documented</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Losses Table -->
+      <div class="ran-card" style="overflow:hidden; min-width:0;">
+        <div class="ran-card-header">
+          <h6><i class="bi bi-list-ul me-2 text-danger"></i>All Loss Records</h6>
+          <div class="d-flex flex-wrap gap-2">
+            <button class="btn-ran btn-ran-ghost btn-ran-sm"><i class="bi bi-download"></i> Export</button>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <div style="min-width:800px;">
+            <!-- Search toolbar -->
+            <div class="rs-toolbar">
+              <div class="rs-search">
+                <i class="bi bi-search"></i>
+                <input type="text" id="loss-search-input" placeholder="Search losses…" autocomplete="off" />
+              </div>
+              <div id="loss-count" class="rs-count">Showing <span id="loss-showing">0</span> of <span id="loss-total">0</span> entries</div>
+            </div>
+            <table class="rs-table" id="solo-losses-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Item Lost</th>
+              <th>Type</th>
+              <th>Qty</th>
+              <th>Value Lost</th>
+              <th>Tax Deductible</th>
+              <th>Evidence</th>
+              <th>Notes</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="color:var(--ran-text-muted);font-size:.8rem;">Jun 1, 2026</td>
+              <td class="fw-600">Tecno Spark 20 (Blue)</td>
+              <td><span class="badge-ran badge-danger">Theft</span></td>
+              <td>1 unit</td>
+              <td class="fw-700" style="color:var(--ran-danger);">₦73,000</td>
+              <td><span class="badge-ran badge-success">₦10,950</span></td>
+              <td><span class="badge-ran badge-success"><i class="bi bi-check-lg"></i> Yes</span></td>
+              <td style="font-size:.78rem;color:var(--ran-text-muted);">Reported to police — ref #PH2026/0312</td>
+              <td><button class="btn-ran btn-ran-ghost btn-ran-sm"><i class="bi bi-eye"></i></button></td>
+            </tr>
+            <tr>
+              <td style="color:var(--ran-text-muted);font-size:.8rem;">May 28, 2026</td>
+              <td class="fw-600">Peak Milk 400g Tin (x20)</td>
+              <td><span class="badge-ran badge-warning">Expired Goods</span></td>
+              <td>20 units</td>
+              <td class="fw-700" style="color:var(--ran-danger);">₦28,000</td>
+              <td><span class="badge-ran badge-success">₦4,200</span></td>
+              <td><span class="badge-ran badge-success"><i class="bi bi-check-lg"></i> Yes</span></td>
+              <td style="font-size:.78rem;color:var(--ran-text-muted);">Batch expired — disposal photos attached</td>
+              <td><button class="btn-ran btn-ran-ghost btn-ran-sm"><i class="bi bi-eye"></i></button></td>
+            </tr>
+            <tr>
+              <td style="color:var(--ran-text-muted);font-size:.8rem;">May 20, 2026</td>
+              <td class="fw-600">Samsung 43" Smart TV</td>
+              <td><span class="badge-ran badge-orange">Damage</span></td>
+              <td>1 unit</td>
+              <td class="fw-700" style="color:var(--ran-danger);">₦163,000</td>
+              <td><span class="badge-ran badge-success">₦24,450</span></td>
+              <td><span class="badge-ran badge-success"><i class="bi bi-check-lg"></i> Yes</span></td>
+              <td style="font-size:.78rem;color:var(--ran-text-muted);">Screen cracked during delivery — courier claim filed</td>
+              <td><button class="btn-ran btn-ran-ghost btn-ran-sm"><i class="bi bi-eye"></i></button></td>
+            </tr>
+            <tr>
+              <td style="color:var(--ran-text-muted);font-size:.8rem;">May 14, 2026</td>
+              <td class="fw-600">Ariel Washing Powder 2kg (x5)</td>
+              <td><span class="badge-ran badge-orange">Damage</span></td>
+              <td>5 units</td>
+              <td class="fw-700" style="color:var(--ran-danger);">₦8,500</td>
+              <td><span class="badge-ran badge-success">₦1,275</span></td>
+              <td><span class="badge-ran badge-success"><i class="bi bi-check-lg"></i> Yes</span></td>
+              <td style="font-size:.78rem;color:var(--ran-text-muted);">Bags torn in flooding — warehouse damage</td>
+              <td><button class="btn-ran btn-ran-ghost btn-ran-sm"><i class="bi bi-eye"></i></button></td>
+            </tr>
+            <tr>
+              <td style="color:var(--ran-text-muted);font-size:.8rem;">May 8, 2026</td>
+              <td class="fw-600">Malta Guinness 24-pack (x3)</td>
+              <td><span class="badge-ran badge-orange">Damage</span></td>
+              <td>3 cartons</td>
+              <td class="fw-700" style="color:var(--ran-danger);">₦7,800</td>
+              <td><span class="badge-ran badge-success">₦1,170</span></td>
+              <td><span class="badge-ran badge-gray">None</span></td>
+              <td style="font-size:.78rem;color:var(--ran-text-muted);">Bottles broken during offloading</td>
+              <td><button class="btn-ran btn-ran-ghost btn-ran-sm"><i class="bi bi-eye"></i></button></td>
+            </tr>
+            <tr>
+              <td style="color:var(--ran-text-muted);font-size:.8rem;">Apr 25, 2026</td>
+              <td class="fw-600">Ankara Print Fabric (x2 pieces)</td>
+              <td><span class="badge-ran badge-info">Write-off</span></td>
+              <td>2 pieces</td>
+              <td class="fw-700" style="color:var(--ran-danger);">₦17,000</td>
+              <td><span class="badge-ran badge-success">₦2,550</span></td>
+              <td><span class="badge-ran badge-success"><i class="bi bi-check-lg"></i> Yes</span></td>
+              <td style="font-size:.78rem;color:var(--ran-text-muted);">Stained by water — unsellable stock write-off</td>
+              <td><button class="btn-ran btn-ran-ghost btn-ran-sm"><i class="bi bi-eye"></i></button></td>
+            </tr>
+            <tr>
+              <td style="color:var(--ran-text-muted);font-size:.8rem;">Apr 18, 2026</td>
+              <td class="fw-600">Indomie Super Pack (x4 cartons)</td>
+              <td><span class="badge-ran badge-warning">Expired Goods</span></td>
+              <td>4 cartons</td>
+              <td class="fw-700" style="color:var(--ran-danger);">₦14,000</td>
+              <td><span class="badge-ran badge-success">₦2,100</span></td>
+              <td><span class="badge-ran badge-success"><i class="bi bi-check-lg"></i> Yes</span></td>
+              <td style="font-size:.78rem;color:var(--ran-text-muted);">Expired stock from old batch — disposed responsibly</td>
+              <td><button class="btn-ran btn-ran-ghost btn-ran-sm"><i class="bi bi-eye"></i></button></td>
+            </tr>
+            <tr>
+              <td style="color:var(--ran-text-muted);font-size:.8rem;">Apr 5, 2026</td>
+              <td class="fw-600">Pears Baby Lotion (x10 pieces)</td>
+              <td><span class="badge-ran badge-danger">Theft</span></td>
+              <td>10 units</td>
+              <td class="fw-700" style="color:var(--ran-danger);">₦11,000</td>
+              <td><span class="badge-ran badge-success">₦1,650</span></td>
+              <td><span class="badge-ran badge-gray">None</span></td>
+              <td style="font-size:.78rem;color:var(--ran-text-muted);">Suspected shoplifting during busy market day</td>
+              <td><button class="btn-ran btn-ran-ghost btn-ran-sm"><i class="bi bi-eye"></i></button></td>
+            </tr>
+          </tbody>
+            </table>
+            <!-- Pagination footer -->
+            <div class="rs-footer">
+              <div class="rs-info" id="loss-info">Showing 1–10 of 10</div>
+              <div class="rs-pages" id="loss-pages"></div>
+            </div>
+          </div>
+        </div><!-- /table-responsive -->
+      </div><!-- /ran-card -->
+
+    </main>
+  </div>
+</div>
+
+<!-- Record Loss Modal -->
+<div class="modal fade" id="recordLossModal" tabindex="-1" aria-labelledby="recordLossModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content" style="border-radius:var(--ran-radius);border:none;">
+      <div class="modal-header" style="border-bottom:1px solid var(--ran-border);padding:1.25rem 1.5rem;">
+        <h5 class="modal-title fw-700" id="recordLossModalLabel"><i class="bi bi-exclamation-triangle-fill text-danger me-2"></i>Record a Loss</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" style="padding:1.5rem;">
+        <div class="row g-3">
+          <div class="col-12 col-sm-6">
+            <label class="form-label-ran" for="loss-item">Item / Product Lost <span style="color:var(--ran-danger);">*</span></label>
+            <input type="text" class="form-control-ran" id="loss-item" placeholder="e.g. Samsung Smart TV"/>
+          </div>
+          <div class="col-12 col-sm-6">
+            <label class="form-label-ran" for="loss-type">Loss Type <span style="color:var(--ran-danger);">*</span></label>
+            <select class="form-control-ran form-select-ran" id="loss-type">
+              <option value="" disabled selected>— Select type —</option>
+              <option>Theft</option>
+              <option>Damage</option>
+              <option>Expired Goods</option>
+              <option>Write-off</option>
+              <option>Natural Disaster</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="col-12 col-sm-6">
+            <label class="form-label-ran" for="loss-qty">Quantity Lost <span style="color:var(--ran-danger);">*</span></label>
+            <input type="number" class="form-control-ran" id="loss-qty" placeholder="0" min="1"/>
+          </div>
+          <div class="col-12 col-sm-6">
+            <label class="form-label-ran" for="loss-value">Value Lost (₦) <span style="color:var(--ran-danger);">*</span></label>
+            <div class="input-group">
+              <span class="input-group-text fw-600" style="background:var(--ran-danger-bg);border-color:var(--ran-border);color:var(--ran-danger);">₦</span>
+              <input type="number" class="form-control" id="loss-value" placeholder="0" min="0"
+                     style="border-radius:0 var(--ran-radius-sm) var(--ran-radius-sm) 0;border:1.5px solid var(--ran-border);font-family:inherit;font-size:.875rem;"/>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6">
+            <label class="form-label-ran" for="loss-date">Date of Loss <span style="color:var(--ran-danger);">*</span></label>
+            <input type="date" class="form-control-ran" id="loss-date" value="2026-06-03"/>
+          </div>
+          <div class="col-12 col-sm-6">
+            <label class="form-label-ran" for="loss-evidence">Evidence / Documentation</label>
+            <input type="file" class="form-control-ran" id="loss-evidence" accept="image/*,.pdf" style="padding:.5rem .875rem;"/>
+            <div class="form-hint">Photo, invoice, or police report. Helps with FIRS audit.</div>
+          </div>
+          <div class="col-12">
+            <label class="form-label-ran" for="loss-notes">Description / Notes</label>
+            <textarea class="form-control-ran" id="loss-notes" rows="3" placeholder="Describe what happened — circumstances, reference numbers, any action taken…"></textarea>
+          </div>
+          <div class="col-12">
+            <div class="p-3" style="background:var(--ran-danger-bg);border-radius:var(--ran-radius-sm);border:1px solid #fecaca;">
+              <div style="font-size:.78rem;color:#7f1d1d;"><i class="bi bi-info-circle-fill me-1"></i><strong>Tax Note:</strong> At 15% deduction rate, a ₦100,000 loss saves approximately ₦15,000 in taxes. Ensure you keep physical evidence.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer" style="padding:1rem 1.5rem;border-top:1px solid var(--ran-border);">
+        <button type="button" class="btn-ran btn-ran-ghost" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn-ran btn-ran-primary" onclick="saveLoss()">
+          <i class="bi bi-check-circle-fill"></i> Save Loss Record
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../../assets/js/ran.js"></script>
+<script>
+  function saveLoss() {
+    const item = document.getElementById('loss-item')?.value;
+    const val  = document.getElementById('loss-value')?.value;
+    if (!item || !val) { RANToast('Please fill Item and Value fields.', 'warning', 'Incomplete'); return; }
+    RANToast('Loss record saved. Tax impact updated in your report.', 'success', 'Loss Recorded');
+    bootstrap.Modal.getInstance(document.getElementById('recordLossModal'))?.hide();
+  }
+
+  (function () {
+    const PER_PAGE = 10;
+    const tbody = document.querySelector('#solo-losses-table tbody');
+    const input = document.getElementById('loss-search-input');
+    const info = document.getElementById('loss-info');
+    const pages = document.getElementById('loss-pages');
+    const showingEl = document.getElementById('loss-showing');
+    const totalEl = document.getElementById('loss-total');
+
+    let allRows = [], filtered = [], page = 1;
+
+    function init() {
+      allRows = Array.from(tbody.querySelectorAll('tr'));
+      filtered = [...allRows];
+      render();
+    }
+
+    function render() {
+      const total = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(total / PER_PAGE));
+      page = Math.min(page, totalPages);
+      const lo = (page - 1) * PER_PAGE, hi = Math.min(lo + PER_PAGE, total);
+
+      allRows.forEach(r => r.style.display = 'none');
+
+      if (total === 0) {
+        if (!tbody.querySelector('.rs-empty-row')) {
+          const e = document.createElement('tr');
+          e.className = 'rs-empty-row';
+          e.innerHTML = '<td colspan="9" class="rs-empty">No matching losses found.</td>';
+          tbody.appendChild(e);
+        }
+      } else {
+        tbody.querySelector('.rs-empty-row')?.remove();
+        filtered.slice(lo, hi).forEach(r => r.style.display = '');
+      }
+
+      if (showingEl) showingEl.textContent = hi - lo;
+      if (totalEl) totalEl.textContent = total;
+      info.textContent = total ? `Showing ${lo + 1}–${hi} of ${total}` : 'No results';
+
+      pages.innerHTML = '';
+      const btn = (lbl, p, dis, active) => {
+        const b = document.createElement('button');
+        b.innerHTML = lbl; b.disabled = dis;
+        if (active) b.classList.add('on');
+        b.addEventListener('click', () => { page = p; render(); });
+        pages.appendChild(b);
+      };
+
+      btn('‹', page - 1, page === 1, false);
+
+      let lo2 = Math.max(1, page - 2), hi2 = Math.min(totalPages, lo2 + 4);
+      if (hi2 - lo2 < 4) lo2 = Math.max(1, hi2 - 4);
+      for (let i = lo2; i <= hi2; i++) btn(i, i, false, i === page);
+
+      btn('›', page + 1, page === totalPages, false);
+    }
+
+    input.addEventListener('input', function () {
+      const q = this.value.toLowerCase().trim();
+      filtered = q ? allRows.filter(r => r.textContent.toLowerCase().includes(q)) : [...allRows];
+      page = 1;
+      render();
+    });
+
+    init();
+  })();
+</script>
+</body>
+</html>

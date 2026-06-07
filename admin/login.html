@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login — RAN Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="../assets/css/ran.css" rel="stylesheet" />
+  <link href="../assets/css/admin.css" rel="stylesheet"/>
+  
+</head>
+<body>
+  <div class="auth-page-admin">
+    <div class="admin-auth-card">
+      <div class="admin-auth-header">
+        <div class="admin-shield-icon">
+          <i class="bi bi-shield-fill-check"></i>
+        </div>
+        <div class="admin-auth-title">RAN Admin Portal</div>
+        <div class="admin-auth-subtitle">Platform Management</div>
+        <div class="admin-secure-badge">
+          <i class="bi bi-lock-fill"></i> Secured Access Only
+        </div>
+      </div>
+
+      <div class="admin-auth-body">
+        <div class="access-warning">
+          <i class="bi bi-exclamation-triangle-fill" style="margin-top:.05rem;"></i>
+          <div>Restricted area. Unauthorized access attempts are logged and reported.</div>
+        </div>
+
+        <form id="adminLoginForm" novalidate>
+          <div class="form-group-ran">
+            <label class="form-label-ran" for="adminEmail">Admin Email Address</label>
+            <div class="input-icon-wrap">
+              <i class="bi bi-envelope input-icon"></i>
+              <input
+                type="email"
+                id="adminEmail"
+                class="form-control-ran"
+                placeholder="admin@ran.ng"
+                autocomplete="email"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group-ran">
+            <label class="form-label-ran" for="adminPassword">Password</label>
+            <div class="input-icon-wrap">
+              <i class="bi bi-lock input-icon"></i>
+              <input
+                type="password"
+                id="adminPassword"
+                class="form-control-ran"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                style="padding-right: 2.8rem;"
+                required
+              />
+              <i class="bi bi-eye input-icon input-icon-right" id="toggleAdminPwd" style="cursor:pointer;right:.9rem;"></i>
+            </div>
+          </div>
+
+          <div class="d-flex align-items-center justify-content-between mb-4" style="font-size:.82rem;">
+            <div class="d-flex align-items-center gap-2">
+              <input type="checkbox" class="form-check-input" id="rememberDevice" style="width:16px;height:16px;accent-color:#1e3a5f;" />
+              <label for="rememberDevice" class="mb-0" style="color:var(--ran-text);font-weight:500;cursor:pointer;">Remember this device</label>
+            </div>
+            <span style="color:var(--ran-text-muted);">30-day session</span>
+          </div>
+
+          <button type="submit" class="btn-admin-signin">
+            <i class="bi bi-shield-check"></i>
+            Sign In to Admin Portal
+          </button>
+        </form>
+      </div>
+
+      <div class="admin-auth-footer">
+        <div class="mb-2">
+          <i class="bi bi-question-circle me-1"></i>
+          Forgot password? <a href="mailto:support@ran.ng" style="color:#1e3a5f;font-weight:600;">Contact system administrator</a>
+        </div>
+        <div>
+          <a href="../auth/login.html" style="color:var(--ran-text-muted);">
+            <i class="bi bi-arrow-left me-1"></i>Back to User Login
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/ran.js"></script>
+  <script>
+    // Toggle password visibility
+    document.getElementById('toggleAdminPwd').addEventListener('click', function() {
+      const pwd = document.getElementById('adminPassword');
+      const isText = pwd.type === 'text';
+      pwd.type = isText ? 'password' : 'text';
+      this.className = isText
+        ? 'bi bi-eye input-icon input-icon-right'
+        : 'bi bi-eye-slash input-icon input-icon-right';
+      this.style.right = '.9rem';
+    });
+
+    // Form submit
+    document.getElementById('adminLoginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const btn = this.querySelector('button[type="submit"]');
+      btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Authenticating...';
+      btn.disabled = true;
+      setTimeout(() => {
+        window.location.href = 'dashboard.html';
+      }, 1500);
+    });
+  </script>
+</body>
+</html>

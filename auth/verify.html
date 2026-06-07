@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Verify your phone number — RAN Record Am Now" />
+  <title>Verify Your Number — RAN Record Am Now</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5.3.3 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <!-- Bootstrap Icons 1.11.3 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <!-- RAN Design System -->
+  <link rel="stylesheet" href="../assets/css/ran.css" />
+  <link href="../assets/css/auth.css" rel="stylesheet"/>
+
+  
+</head>
+<body class="auth-page">
+  <div class="auth-bg-pattern"></div>
+
+  <div class="auth-card animate-fade-up" style="position:relative;z-index:2;">
+
+    <!-- Header -->
+    <div class="auth-card-header">
+      <div class="auth-logo-mark">
+        <i class="bi bi-phone-fill"></i>
+      </div>
+      <div class="auth-logo">Verify Your Number</div>
+      <p class="auth-subtitle">Enter the code we sent to your phone</p>
+    </div>
+
+    <!-- Body -->
+    <div class="auth-card-body text-center">
+
+      <!-- Sent to label -->
+      <p style="font-size:.875rem;color:var(--ran-text-muted);margin-bottom:.75rem;">
+        We sent a 6-digit code to
+      </p>
+      <div class="phone-badge">
+        <i class="bi bi-phone-fill"></i>
+        +234 801 234 5678
+      </div>
+
+      <!-- OTP Form -->
+      <div id="otpForm">
+        <!-- OTP Inputs -->
+        <div class="otp-inputs mb-1" id="otpInputsWrap">
+          <input type="text" class="otp-input" maxlength="1" inputmode="numeric" autocomplete="one-time-code" aria-label="Digit 1" />
+          <input type="text" class="otp-input" maxlength="1" inputmode="numeric" aria-label="Digit 2" />
+          <input type="text" class="otp-input" maxlength="1" inputmode="numeric" aria-label="Digit 3" />
+          <input type="text" class="otp-input" maxlength="1" inputmode="numeric" aria-label="Digit 4" />
+          <input type="text" class="otp-input" maxlength="1" inputmode="numeric" aria-label="Digit 5" />
+          <input type="text" class="otp-input" maxlength="1" inputmode="numeric" aria-label="Digit 6" />
+        </div>
+
+        <!-- Error message -->
+        <div id="otpError" style="font-size:.8rem;color:var(--ran-danger);margin-top:.5rem;display:none;">
+          <i class="bi bi-exclamation-circle-fill me-1"></i>
+          <span id="otpErrorMsg">Incorrect code. Please try again.</span>
+        </div>
+
+        <div class="mt-4 mb-3">
+          <button type="button" class="btn-ran btn-ran-primary btn-ran-full btn-ran-lg" id="verifyBtn">
+            <i class="bi bi-shield-check-fill"></i> Verify Number
+          </button>
+        </div>
+
+        <!-- Resend -->
+        <div class="countdown-timer" id="countdownWrap">
+          Resend code in <span class="countdown-num" id="countdownNum">60</span>s
+        </div>
+        <button type="button" class="resend-link" id="resendBtn">
+          <i class="bi bi-arrow-repeat me-1"></i> Resend Code
+        </button>
+
+        <div class="verify-tip mt-3 text-start">
+          <i class="bi bi-lightbulb-fill"></i>
+          <span>The code expires in <strong>10 minutes</strong>. If you don't receive it within 60 seconds, tap "Resend Code" or check that your number is correct.</span>
+        </div>
+      </div>
+
+      <!-- Success State (shown after correct code) -->
+      <div class="verify-success" id="verifySuccess">
+        <div class="success-icon">
+          <i class="bi bi-check-lg"></i>
+        </div>
+        <h5 style="font-size:1.1rem;margin-bottom:.5rem;">Number Verified!</h5>
+        <p style="font-size:.875rem;color:var(--ran-text-muted);margin-bottom:1.5rem;">
+          Your phone number has been verified successfully. Taking you to your dashboard...
+        </p>
+        <div class="d-flex align-items-center justify-content-center gap-2" style="color:var(--ran-primary);font-size:.85rem;">
+          <span class="spinner-border spinner-border-sm"></span>
+          Setting up your account...
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="auth-card-footer">
+      <a href="register.html" style="color:var(--ran-text-muted);text-decoration:none;">
+        <i class="bi bi-arrow-left me-1"></i> Wrong number? Go back
+      </a>
+    </div>
+
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- RAN JS -->
+  <script src="../assets/js/ran.js"></script>
+
+  <script>
+    // ── Countdown Timer ──
+    let countdownSeconds = 60;
+    let countdownInterval = null;
+
+    function startCountdown() {
+      countdownSeconds = 60;
+      document.getElementById('countdownWrap').style.display = 'block';
+      document.getElementById('resendBtn').style.display = 'none';
+      document.getElementById('countdownNum').textContent = countdownSeconds;
+
+      countdownInterval = setInterval(function() {
+        countdownSeconds--;
+        document.getElementById('countdownNum').textContent = countdownSeconds;
+        if (countdownSeconds <= 0) {
+          clearInterval(countdownInterval);
+          document.getElementById('countdownWrap').style.display = 'none';
+          document.getElementById('resendBtn').style.display = 'inline';
+        }
+      }, 1000);
+    }
+
+    // Start countdown immediately
+    startCountdown();
+
+    // Resend button
+    document.getElementById('resendBtn').addEventListener('click', function() {
+      this.style.display = 'none';
+      this.textContent = 'Code resent!';
+      setTimeout(function() {
+        document.getElementById('resendBtn').innerHTML = '<i class="bi bi-arrow-repeat me-1"></i> Resend Code';
+      }, 100);
+      startCountdown();
+      RANToast('A new verification code has been sent to your phone.', 'success', 'Code Sent');
+    });
+
+    // ── Verify Button ──
+    document.getElementById('verifyBtn').addEventListener('click', function() {
+      const inputs = document.querySelectorAll('.otp-input');
+      const code = Array.from(inputs).map(i => i.value).join('');
+      const otpWrap = document.getElementById('otpInputsWrap');
+      const otpError = document.getElementById('otpError');
+
+      if (code.length < 6 || code.replace(/\d/g, '').length > 0) {
+        otpError.style.display = 'block';
+        document.getElementById('otpErrorMsg').textContent = 'Please enter the complete 6-digit code.';
+        otpWrap.classList.add('shake');
+        setTimeout(() => otpWrap.classList.remove('shake'), 400);
+        return;
+      }
+
+      // Simulate: "123456" is correct for demo
+      const btn = this;
+      btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span> Verifying...';
+      btn.disabled = true;
+      otpError.style.display = 'none';
+
+      setTimeout(function() {
+        if (code === '123456') {
+          // Show success state
+          document.getElementById('otpForm').style.display = 'none';
+          document.getElementById('verifySuccess').style.display = 'block';
+          // Redirect after 2 seconds
+          setTimeout(function() {
+            window.location.href = '../dashboard/solo.html';
+          }, 2000);
+        } else {
+          // Wrong code
+          btn.innerHTML = '<i class="bi bi-shield-check-fill"></i> Verify Number';
+          btn.disabled = false;
+          otpError.style.display = 'block';
+          document.getElementById('otpErrorMsg').textContent = 'Incorrect code. Please check and try again.';
+          otpWrap.classList.add('shake');
+          setTimeout(() => otpWrap.classList.remove('shake'), 400);
+          // Clear inputs
+          inputs.forEach(inp => inp.value = '');
+          inputs[0].focus();
+        }
+      }, 1200);
+    });
+
+    // Allow Enter key to submit
+    document.querySelectorAll('.otp-input').forEach(function(inp) {
+      inp.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+          document.getElementById('verifyBtn').click();
+        }
+      });
+    });
+
+    // Focus first input on load
+    document.querySelectorAll('.otp-input')[0].focus();
+  </script>
+</body>
+</html>

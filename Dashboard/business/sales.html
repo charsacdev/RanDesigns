@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sales History — RAN Business</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <link href="../../assets/css/ran.css" rel="stylesheet"/>
+  <link href="../../assets/css/business.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="ran-layout">
+
+  <aside class="ran-sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="bi bi-grid-fill"></i></div>
+      <div class="brand-text">Record Am Now <small>Business Suite</small></div>
+    </div>
+    <div class="sidebar-role">Manager</div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Overview</div>
+      <a href="manager.html" class="sidebar-link"><i class="bi bi-speedometer2"></i> Dashboard</a>
+      <div class="sidebar-section-label">Inventory</div>
+      <a href="add-product.html" class="sidebar-link"><i class="bi bi-plus-circle"></i> Add Product</a>
+      <a href="products.html" class="sidebar-link"><i class="bi bi-box-seam"></i> Products &amp; Prices</a>
+      <a href="inventory.html" class="sidebar-link"><i class="bi bi-arrow-left-right"></i> Inventory Journey</a>
+      <a href="orders.html" class="sidebar-link"><i class="bi bi-truck"></i> Purchase Orders</a>
+      <div class="sidebar-section-label">Sales</div>
+      <a href="sales.html" class="sidebar-link active"><i class="bi bi-receipt"></i> Sales History</a>
+      <div class="sidebar-section-label">Team</div>
+      <a href="employees.html" class="sidebar-link"><i class="bi bi-people"></i> Team</a>
+      <div class="sidebar-section-label">Finance</div>
+      <a href="expenses.html" class="sidebar-link"><i class="bi bi-wallet2"></i> Expenses</a>
+      <a href="losses.html" class="sidebar-link"><i class="bi bi-exclamation-triangle"></i> Losses</a>
+      <a href="tax-report.html" class="sidebar-link"><i class="bi bi-file-earmark-text"></i> Tax Report</a>
+      <div class="sidebar-section-label">Intelligence</div>
+      <a href="market-intelligence.html" class="sidebar-link"><i class="bi bi-graph-up-arrow"></i> Market Intel <span class="badge-nav">Pro</span></a>
+      <div class="sidebar-section-label">Account</div>
+      <a href="profile.html" class="sidebar-link"><i class="bi bi-person-circle"></i> Profile</a>
+      <a href="billing.html" class="sidebar-link"><i class="bi bi-credit-card"></i> Billing</a>
+      <a href="../../auth/login.html" class="sidebar-link"><i class="bi bi-box-arrow-right"></i> Sign Out</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="avatar">AM</div>
+        <div class="user-info"><div class="user-name">Ade Michael</div><div class="user-role">Manager</div></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="ran-overlay"></div>
+
+  <div class="ran-main">
+    <header class="ran-header">
+      <button class="header-toggle"><i class="bi bi-list"></i></button>
+      <h1 class="header-title">Sales History</h1>
+      
+      <div class="header-actions ms-auto">
+        
+        <div class="header-avatar">AM</div>
+      </div>
+    </header>
+
+    <main class="ran-content">
+
+      <!-- Page Header -->
+      <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-4">
+        <div>
+          <h2 class="mb-1 fw-700" style="font-size:1.35rem;">Sales History</h2>
+          <p class="text-muted-ran mb-0" style="font-size:.84rem;"><i class="bi bi-calendar3 me-1"></i>June 2026 &mdash; Ikeja Electronics Hub</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <input type="date" class="form-control-ran" style="max-width:160px;" value="2026-06-01"/>
+          <input type="date" class="form-control-ran" style="max-width:160px;" value="2026-06-03"/>
+          <button class="btn-ran btn-ran-outline btn-ran-sm" onclick="RANToast('Exporting CSV...','info')"><i class="bi bi-download me-1"></i>Export CSV</button>
+        </div>
+      </div>
+
+      <!-- Stat Cards -->
+      <div class="row g-3 mb-4">
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="stat-card">
+            <div class="stat-icon green"><i class="bi bi-cash-stack"></i></div>
+            <div class="stat-label">Month Revenue</div>
+            <div class="stat-value">₦12.4M</div>
+            <div class="stat-change up"><i class="bi bi-arrow-up-short"></i>+22% vs last month</div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="stat-card">
+            <div class="stat-icon blue"><i class="bi bi-receipt"></i></div>
+            <div class="stat-label">Transactions</div>
+            <div class="stat-value">187</div>
+            <div class="stat-change up"><i class="bi bi-arrow-up-short"></i>+14 vs last month</div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="stat-card">
+            <div class="stat-icon teal"><i class="bi bi-calculator"></i></div>
+            <div class="stat-label">Avg Transaction</div>
+            <div class="stat-value">₦66K</div>
+            <div class="stat-change up"><i class="bi bi-arrow-up-short"></i>+₦4K vs last month</div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="stat-card">
+            <div class="stat-icon red"><i class="bi bi-arrow-return-left"></i></div>
+            <div class="stat-label">Returns</div>
+            <div class="stat-value">2</div>
+            <div class="stat-change down"><i class="bi bi-arrow-down-short"></i>Down 1 vs last month</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Row -->
+      <div class="ran-card mb-4">
+        <div class="ran-card-body">
+          <div class="d-flex flex-wrap gap-2 align-items-end">
+            <div style="flex:1 1 140px;">
+              <label class="form-label-ran mb-1">From Date</label>
+              <input type="date" class="form-control-ran" value="2026-06-01"/>
+            </div>
+            <div style="flex:1 1 140px;">
+              <label class="form-label-ran mb-1">To Date</label>
+              <input type="date" class="form-control-ran" value="2026-06-03"/>
+            </div>
+            <div style="flex:1 1 140px;">
+              <label class="form-label-ran mb-1">Cashier</label>
+              <select class="form-control-ran form-select-ran">
+                <option value="">All Cashiers</option>
+                <option>Chidi Okafor</option>
+                <option>Amaka Okonkwo</option>
+                <option>Babatunde Salami</option>
+              </select>
+            </div>
+            <div style="flex:1 1 140px;">
+              <label class="form-label-ran mb-1">Min Amount (₦)</label>
+              <input type="number" class="form-control-ran" placeholder="0"/>
+            </div>
+            <div style="flex:0 0 auto;">
+              <button class="btn-ran btn-ran-primary btn-ran-sm"><i class="bi bi-funnel me-1"></i>Apply Filter</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sales Table -->
+      <div class="ran-card" style="overflow:hidden; min-width:0;">
+        <div class="ran-card-header">
+          <h6><i class="bi bi-receipt me-2 text-primary-ran"></i>All Sales</h6>
+          <span class="badge-ran badge-success">187 this month</span>
+        </div>
+        <div class="table-responsive">
+          <div style="min-width:700px;">
+            <!-- Search toolbar -->
+            <div class="rs-toolbar">
+              <div class="rs-search">
+                <i class="bi bi-search"></i>
+                <input type="text" id="sales-search-input" placeholder="Search sales…" autocomplete="off" />
+              </div>
+              <div id="sales-count" class="rs-count">Showing <span id="sales-showing">0</span> of <span id="sales-total">0</span> entries</div>
+            </div>
+            <table class="rs-table" id="sales-table">
+            <thead>
+              <tr>
+                <th>Receipt #</th>
+                <th>Date / Time</th>
+                <th>Cashier</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-700 text-primary-ran">#RAN-2026-0187</td>
+                <td>03 Jun 2026, 4:47 PM</td>
+                <td>Chidi Okafor</td>
+                <td>Samsung 43" TV × 1</td>
+                <td class="fw-700">₦185,000</td>
+                <td><span class="badge-ran badge-success">Completed</span></td>
+                <td><button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="openReceipt('RAN-2026-0187','03 Jun 2026, 4:47 PM','Chidi Okafor','Samsung 43&quot; Full HD TV','₦185,000','Cash','₦15,000')"><i class="bi bi-eye"></i></button></td>
+              </tr>
+              <tr>
+                <td class="fw-700 text-primary-ran">#RAN-2026-0186</td>
+                <td>03 Jun 2026, 3:22 PM</td>
+                <td>Amaka Okonkwo</td>
+                <td>Blender × 2, Fan × 1</td>
+                <td class="fw-700">₦42,500</td>
+                <td><span class="badge-ran badge-success">Completed</span></td>
+                <td><button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="openReceipt('RAN-2026-0186','03 Jun 2026, 3:22 PM','Amaka Okonkwo','Binatone Blender × 2, Standing Fan × 1','₦42,500','POS','₦0')"><i class="bi bi-eye"></i></button></td>
+              </tr>
+              <tr>
+                <td class="fw-700 text-primary-ran">#RAN-2026-0185</td>
+                <td>03 Jun 2026, 1:05 PM</td>
+                <td>Chidi Okafor</td>
+                <td>LG Fridge 360L × 1</td>
+                <td class="fw-700">₦320,000</td>
+                <td><span class="badge-ran badge-success">Completed</span></td>
+                <td><button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="openReceipt('RAN-2026-0185','03 Jun 2026, 1:05 PM','Chidi Okafor','LG Side-by-Side Fridge 360L × 1','₦320,000','Transfer','₦0')"><i class="bi bi-eye"></i></button></td>
+              </tr>
+              <tr>
+                <td class="fw-700 text-primary-ran">#RAN-2026-0184</td>
+                <td>03 Jun 2026, 10:38 AM</td>
+                <td>Babatunde Salami</td>
+                <td>Standing Fan × 3</td>
+                <td class="fw-700">₦37,500</td>
+                <td><span class="badge-ran badge-danger">Returned</span></td>
+                <td><button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="openReceipt('RAN-2026-0184','03 Jun 2026, 10:38 AM','Babatunde Salami','Standing Fan × 3','₦37,500','Cash','₦2,500')"><i class="bi bi-eye"></i></button></td>
+              </tr>
+              <tr>
+                <td class="fw-700 text-primary-ran">#RAN-2026-0183</td>
+                <td>02 Jun 2026, 5:51 PM</td>
+                <td>Amaka Okonkwo</td>
+                <td>Haier AC 1.5HP × 1</td>
+                <td class="fw-700">₦275,000</td>
+                <td><span class="badge-ran badge-success">Completed</span></td>
+                <td><button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="openReceipt('RAN-2026-0183','02 Jun 2026, 5:51 PM','Amaka Okonkwo','Haier 1.5HP Split AC × 1','₦275,000','Transfer','₦0')"><i class="bi bi-eye"></i></button></td>
+              </tr>
+              <tr>
+                <td class="fw-700 text-primary-ran">#RAN-2026-0182</td>
+                <td>02 Jun 2026, 3:15 PM</td>
+                <td>Chidi Okafor</td>
+                <td>Washing Machine × 1, Iron × 2</td>
+                <td class="fw-700">₦198,000</td>
+                <td><span class="badge-ran badge-success">Completed</span></td>
+                <td><button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="openReceipt('RAN-2026-0182','02 Jun 2026, 3:15 PM','Chidi Okafor','LG Washing Machine × 1, Philips Steam Iron × 2','₦198,000','Cash','₦2,000')"><i class="bi bi-eye"></i></button></td>
+              </tr>
+              <tr>
+                <td class="fw-700 text-primary-ran">#RAN-2026-0181</td>
+                <td>02 Jun 2026, 1:44 PM</td>
+                <td>Babatunde Salami</td>
+                <td>Binatone Blender × 5</td>
+                <td class="fw-700">₦62,500</td>
+                <td><span class="badge-ran badge-success">Completed</span></td>
+                <td><button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="openReceipt('RAN-2026-0181','02 Jun 2026, 1:44 PM','Babatunde Salami','Binatone Blender 2L × 5','₦62,500','POS','₦0')"><i class="bi bi-eye"></i></button></td>
+              </tr>
+              <tr>
+                <td class="fw-700 text-primary-ran">#RAN-2026-0180</td>
+                <td>01 Jun 2026, 6:02 PM</td>
+                <td>Chidi Okafor</td>
+                <td>Samsung 65" TV × 1</td>
+                <td class="fw-700">₦520,000</td>
+                <td><span class="badge-ran badge-success">Completed</span></td>
+                <td><button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="openReceipt('RAN-2026-0180','01 Jun 2026, 6:02 PM','Chidi Okafor','Samsung 65&quot; 4K OLED TV × 1','₦520,000','Transfer','₦0')"><i class="bi bi-eye"></i></button></td>
+              </tr>
+              <tr>
+                <td class="fw-700 text-primary-ran">#RAN-2026-0179</td>
+                <td>01 Jun 2026, 4:29 PM</td>
+                <td>Amaka Okonkwo</td>
+                <td>Thermocool Fridge × 1, Fan × 2</td>
+                <td class="fw-700">₦245,000</td>
+                <td><span class="badge-ran badge-warning">Partial Refund</span></td>
+                <td><button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="openReceipt('RAN-2026-0179','01 Jun 2026, 4:29 PM','Amaka Okonkwo','Thermocool Fridge 200L × 1, Rechargeable Fan × 2','₦245,000','Cash','₦5,000')"><i class="bi bi-eye"></i></button></td>
+              </tr>
+              <tr>
+                <td class="fw-700 text-primary-ran">#RAN-2026-0178</td>
+                <td>01 Jun 2026, 11:15 AM</td>
+                <td>Babatunde Salami</td>
+                <td>Rechargeable Fan × 4</td>
+                <td class="fw-700">₦68,000</td>
+                <td><span class="badge-ran badge-success">Completed</span></td>
+                <td><button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="openReceipt('RAN-2026-0178','01 Jun 2026, 11:15 AM','Babatunde Salami','Qasa Rechargeable Fan × 4','₦68,000','Cash','₦2,000')"><i class="bi bi-eye"></i></button></td>
+              </tr>
+            </tbody>
+            </table>
+            <!-- Pagination footer -->
+            <div class="rs-footer">
+              <div class="rs-info" id="sales-info">Showing 1–10 of 10</div>
+              <div class="rs-pages" id="sales-pages"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- View Receipt Modal -->
+<div class="modal fade" id="receiptModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-700"><i class="bi bi-receipt me-2 text-primary-ran"></i>Receipt <span id="r-num"></span></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="d-flex flex-wrap justify-content-between gap-2 mb-3">
+          <div>
+            <div style="font-size:.75rem;color:var(--ran-text-muted);text-transform:uppercase;letter-spacing:.5px;">Business</div>
+            <div class="fw-700">Ikeja Electronics Hub</div>
+            <div style="font-size:.82rem;">14 Obafemi Awolowo Way, Ikeja, Lagos</div>
+            <div style="font-size:.82rem;">Tel: 0802-345-6789</div>
+          </div>
+          <div class="text-sm-end">
+            <div style="font-size:.75rem;color:var(--ran-text-muted);text-transform:uppercase;letter-spacing:.5px;">Date &amp; Time</div>
+            <div class="fw-600" id="r-date"></div>
+            <div style="font-size:.82rem;">Cashier: <span id="r-cashier"></span></div>
+          </div>
+        </div>
+        <hr class="ran-divider"/>
+        <table class="rs-table w-100 mb-3">
+          <thead>
+            <tr><th>Item</th><th>Qty</th><th>Unit Price</th><th>Total</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td id="r-item"></td>
+              <td>1</td>
+              <td id="r-total"></td>
+              <td class="fw-700" id="r-total2"></td>
+            </tr>
+          </tbody>
+        </table>
+        <hr class="ran-divider"/>
+        <div class="d-flex justify-content-between fw-700 mb-1" style="font-size:1rem;">
+          <span>Total Paid</span><span class="text-primary-ran" id="r-total3"></span>
+        </div>
+        <div class="d-flex justify-content-between" style="font-size:.82rem;color:var(--ran-text-muted);">
+          <span>Payment Method</span><span id="r-method"></span>
+        </div>
+        <div class="d-flex justify-content-between" style="font-size:.82rem;color:var(--ran-text-muted);">
+          <span>Change Given</span><span id="r-change"></span>
+        </div>
+        <div class="alert-ran alert-ran-success mt-3">
+          <i class="bi bi-check-circle-fill"></i>
+          <div><strong>Transaction completed successfully.</strong> Thank you for your patronage!</div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="RANToast('Printing receipt...','info')"><i class="bi bi-printer me-1"></i>Print</button>
+        <button class="btn-ran btn-ran-outline btn-ran-sm" onclick="RANToast('Sending via WhatsApp...','success')"><i class="bi bi-whatsapp me-1"></i>Send WhatsApp</button>
+        <button type="button" class="btn-ran btn-ran-ghost btn-ran-sm" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../../assets/js/ran.js"></script>
+<script>
+  function openReceipt(num, date, cashier, item, total, method, change) {
+    document.getElementById('r-num').textContent = '#' + num;
+    document.getElementById('r-date').textContent = date;
+    document.getElementById('r-cashier').textContent = cashier;
+    document.getElementById('r-item').innerHTML = item;
+    document.getElementById('r-total').textContent = total;
+    document.getElementById('r-total2').textContent = total;
+    document.getElementById('r-total3').textContent = total;
+    document.getElementById('r-method').textContent = method;
+    document.getElementById('r-change').textContent = change;
+    new bootstrap.Modal(document.getElementById('receiptModal')).show();
+  }
+
+  // Sales Table search and pagination IIFE
+  (function () {
+    const PER_PAGE = 10;
+    const tbody = document.querySelector('#sales-table tbody');
+    const input = document.getElementById('sales-search-input');
+    const info = document.getElementById('sales-info');
+    const pages = document.getElementById('sales-pages');
+    const showingEl = document.getElementById('sales-showing');
+    const totalEl = document.getElementById('sales-total');
+
+    let allRows = [], filtered = [], page = 1;
+
+    function init() {
+      allRows = Array.from(tbody.querySelectorAll('tr'));
+      filtered = [...allRows];
+
+      if (input) {
+        input.addEventListener('input', () => {
+          const q = input.value.toLowerCase().trim();
+          filtered = q ? allRows.filter(r => r.textContent.toLowerCase().includes(q)) : [...allRows];
+          page = 1;
+          render();
+        });
+      }
+
+      render();
+    }
+
+    function render() {
+      const total = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(total / PER_PAGE));
+      page = Math.min(page, totalPages);
+      const lo = (page - 1) * PER_PAGE, hi = Math.min(lo + PER_PAGE, total);
+
+      allRows.forEach(r => r.style.display = 'none');
+
+      if (total === 0) {
+        if (!tbody.querySelector('.rs-empty-row')) {
+          const e = document.createElement('tr');
+          e.className = 'rs-empty-row';
+          e.innerHTML = '<td colspan="7" class="rs-empty">No matching sales found.</td>';
+          tbody.appendChild(e);
+        }
+      } else {
+        tbody.querySelector('.rs-empty-row')?.remove();
+        filtered.slice(lo, hi).forEach(r => r.style.display = '');
+      }
+
+      if (showingEl) showingEl.textContent = hi - lo;
+      if (totalEl) totalEl.textContent = total;
+      if (info) info.textContent = total ? `Showing ${lo + 1}–${hi} of ${total}` : 'No results';
+
+      if (pages) {
+        pages.innerHTML = '';
+        const btn = (lbl, p, dis, active) => {
+          const b = document.createElement('button');
+          b.innerHTML = lbl; b.disabled = dis;
+          if (active) b.classList.add('on');
+          b.addEventListener('click', () => { page = p; render(); });
+          pages.appendChild(b);
+        };
+
+        btn('‹', page - 1, page === 1, false);
+
+        let lo2 = Math.max(1, page - 2), hi2 = Math.min(totalPages, lo2 + 4);
+        if (hi2 - lo2 < 4) lo2 = Math.max(1, hi2 - 4);
+        for (let i = lo2; i <= hi2; i++) btn(i, i, false, i === page);
+
+        btn('›', page + 1, page === totalPages, false);
+      }
+    }
+
+    init();
+  })();
+</script>
+</body>
+</html>

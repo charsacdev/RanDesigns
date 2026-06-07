@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Store Keeper — RAN</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <link href="../../../../assets/css/ran.css" rel="stylesheet"/>
+  <link href="../../../../assets/css/business.css" rel="stylesheet"/>
+  
+</head>
+<body>
+<div class="ran-layout">
+
+  <!-- ═══ SIDEBAR ═══ -->
+  <aside class="ran-sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="bi bi-grid-fill"></i></div>
+      <div class="brand-text">Record Am Now <small>Business Suite</small></div>
+    </div>
+    <div class="sidebar-role">Store Keeper</div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Inventory</div>
+      <a href="storekeeper.html" class="sidebar-link active"><i class="bi bi-clipboard-data"></i> Stock &amp; Tasks</a>
+      <a href="add-product.html" class="sidebar-link "><i class="bi bi-plus-circle"></i> Add Product</a>
+      <a href="inventory.html" class="sidebar-link "><i class="bi bi-arrow-left-right"></i> Inventory Journey</a>
+      <a href="orders.html" class="sidebar-link "><i class="bi bi-truck"></i> Purchase Orders</a>
+      <a href="price-lookup.html" class="sidebar-link "><i class="bi bi-tags"></i> Price Check</a>
+      <div class="sidebar-section-label">Account</div>
+      <a href="profile.html" class="sidebar-link "><i class="bi bi-person-circle"></i> Profile</a>
+      <a href="../../../../auth/login.html" class="sidebar-link"><i class="bi bi-box-arrow-right"></i> Sign Out</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="avatar">EK</div>
+        <div class="user-info">
+          <div class="user-name">Emeka Kelechi</div>
+          <div class="user-role">Store Keeper</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="ran-overlay"></div>
+
+  <!-- ═══ MAIN ═══ -->
+  <div class="ran-main">
+    <header class="ran-header">
+      <button class="header-toggle"><i class="bi bi-list"></i></button>
+      <h1 class="header-title">Store Keeper</h1>
+      <div class="header-actions ms-auto">
+        
+        <div class="header-avatar">EK</div>
+      </div>
+    </header>
+
+    <main class="ran-content">
+
+      <!-- Big Tab Nav -->
+      <ul class="nav sk-tabs flex-wrap gap-2 mb-4" id="skTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" id="tab-receive-btn" data-bs-toggle="pill" data-bs-target="#tab-receive" type="button" role="tab">
+            <i class="bi bi-box-arrow-in-down me-2"></i>Receive Goods
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="tab-move-btn" data-bs-toggle="pill" data-bs-target="#tab-move" type="button" role="tab">
+            <i class="bi bi-arrow-right-circle me-2"></i>Move to Showroom
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="tab-stock-btn" data-bs-toggle="pill" data-bs-target="#tab-stock" type="button" role="tab">
+            <i class="bi bi-clipboard-data me-2"></i>Current Stock
+          </button>
+        </li>
+      </ul>
+
+      <div class="tab-content">
+
+        <!-- ══ TAB 1: Receive Goods ══ -->
+        <div class="tab-pane fade show active" id="tab-receive" role="tabpanel">
+          <div class="info-banner">
+            <i class="bi bi-info-circle-fill"></i>
+            <div>When a delivery arrives, find the Purchase Order below and tap <strong>Receive</strong> to confirm what was delivered.</div>
+          </div>
+
+          <div class="ran-card">
+            <div class="ran-card-header">
+              <h6><i class="bi bi-truck me-2 text-primary-ran"></i>Pending Purchase Orders</h6>
+              <span class="badge-ran badge-warning">3 Pending</span>
+            </div>
+            <div class="ran-card-body p-0">
+              <table class="ran-table w-100" id="pending-orders-table" data-paginate="true">
+                <thead>
+                  <tr>
+                    <th>PO #</th>
+                    <th>Supplier</th>
+                    <th>Expected Date</th>
+                    <th>Items</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="fw-700">#PO-2406</td>
+                    <td>Elegant Electronics Ltd</td>
+                    <td>3 Jun 2026</td>
+                    <td>Samsung 43" TV × 5, Sony 32" TV × 3</td>
+                    <td>
+                      <button class="btn-ran btn-ran-primary btn-ran-sm" data-bs-toggle="modal" data-bs-target="#receiveModal" onclick="setReceiveOrder('PO-2406','Elegant Electronics Ltd')">
+                        <i class="bi bi-box-arrow-in-down"></i> Receive
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fw-700">#PO-2405</td>
+                    <td>Haier Nigeria Distributors</td>
+                    <td>4 Jun 2026</td>
+                    <td>Haier AC 1.5HP × 4</td>
+                    <td>
+                      <button class="btn-ran btn-ran-primary btn-ran-sm" data-bs-toggle="modal" data-bs-target="#receiveModal" onclick="setReceiveOrder('PO-2405','Haier Nigeria Distributors')">
+                        <i class="bi bi-box-arrow-in-down"></i> Receive
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fw-700">#PO-2404</td>
+                    <td>LG Authorised Dealers</td>
+                    <td>5 Jun 2026</td>
+                    <td>LG Fridge 350L × 2, LG AC 1.5HP × 3</td>
+                    <td>
+                      <button class="btn-ran btn-ran-primary btn-ran-sm" data-bs-toggle="modal" data-bs-target="#receiveModal" onclick="setReceiveOrder('PO-2404','LG Authorised Dealers')">
+                        <i class="bi bi-box-arrow-in-down"></i> Receive
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ TAB 2: Move to Showroom ══ -->
+        <div class="tab-pane fade" id="tab-move" role="tabpanel">
+          <div class="info-banner">
+            <i class="bi bi-info-circle-fill"></i>
+            <div>Select a product and enter how many units to move from the <strong>warehouse</strong> to the <strong>showroom floor</strong>.</div>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-12 col-lg-5">
+              <div class="ran-card">
+                <div class="ran-card-header">
+                  <h6><i class="bi bi-arrow-right-circle me-2 text-primary-ran"></i>Move Stock</h6>
+                </div>
+                <div class="ran-card-body">
+                  <div class="mb-3">
+                    <label class="sk-label" for="moveProduct">Select Product</label>
+                    <select class="sk-control" id="moveProduct" onchange="updateWarehouseQty(this)">
+                      <option value="">-- Choose a product --</option>
+                      <option value="12">Samsung 43" TV — Wh: 12</option>
+                      <option value="8">LG Fridge 350L — Wh: 8</option>
+                      <option value="6">Haier AC 1.5HP — Wh: 6</option>
+                      <option value="15">Sony 32" TV — Wh: 15</option>
+                      <option value="20">Nexus Blender Pro — Wh: 20</option>
+                      <option value="4">Samsung Fridge 500L — Wh: 4</option>
+                    </select>
+                    <span class="form-hint">Select the product you want to move</span>
+                  </div>
+                  <div class="mb-3">
+                    <label class="sk-label" for="whQty">Qty in Warehouse</label>
+                    <input type="number" class="sk-control" id="whQty" readonly placeholder="Auto-filled when product is selected"/>
+                    <span class="form-hint">Available units in the warehouse</span>
+                  </div>
+                  <div class="mb-4">
+                    <label class="sk-label" for="moveQty">Qty to Move</label>
+                    <input type="number" class="sk-control" id="moveQty" placeholder="e.g. 2" min="1"/>
+                    <span class="form-hint">Must not exceed warehouse quantity</span>
+                  </div>
+                  <button class="btn-ran btn-ran-primary btn-ran-lg btn-ran-full" onclick="doMoveStock()">
+                    <i class="bi bi-check2-circle"></i> Move Stock to Showroom
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-lg-7">
+              <div class="ran-card">
+                <div class="ran-card-header">
+                  <h6><i class="bi bi-clock-history me-2 text-primary-ran"></i>Recent Movements</h6>
+                </div>
+                <div class="ran-card-body p-0">
+                  <table class="ran-table w-100" id="movement-table" data-paginate="true">
+                    <thead>
+                      <tr>
+                        <th>Product</th>
+                        <th>Qty Moved</th>
+                        <th>Date</th>
+                        <th>Done By</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="fw-600">Samsung 43" TV</td>
+                        <td><span class="badge-ran badge-success">3 units</span></td>
+                        <td>2 Jun 2026</td>
+                        <td>Emeka K.</td>
+                      </tr>
+                      <tr>
+                        <td class="fw-600">Sony 32" TV</td>
+                        <td><span class="badge-ran badge-success">5 units</span></td>
+                        <td>1 Jun 2026</td>
+                        <td>Emeka K.</td>
+                      </tr>
+                      <tr>
+                        <td class="fw-600">Haier AC 1.5HP</td>
+                        <td><span class="badge-ran badge-success">2 units</span></td>
+                        <td>30 May 2026</td>
+                        <td>Fatima A.</td>
+                      </tr>
+                      <tr>
+                        <td class="fw-600">Nexus Blender Pro</td>
+                        <td><span class="badge-ran badge-success">8 units</span></td>
+                        <td>28 May 2026</td>
+                        <td>Emeka K.</td>
+                      </tr>
+                      <tr>
+                        <td class="fw-600">LG Fridge 350L</td>
+                        <td><span class="badge-ran badge-success">1 unit</span></td>
+                        <td>27 May 2026</td>
+                        <td>Emeka K.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ TAB 3: Current Stock ══ -->
+        <div class="tab-pane fade" id="tab-stock" role="tabpanel">
+          <div class="info-banner">
+            <i class="bi bi-info-circle-fill"></i>
+            <div>This is the current stock count for all products — both in the warehouse and on the showroom floor.</div>
+          </div>
+
+          <div class="ran-card">
+            <div class="ran-card-header">
+              <h6><i class="bi bi-clipboard-data me-2 text-primary-ran"></i>All Products — Stock Count</h6>
+              <button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="RANToast('Exporting stock report...','info')">
+                <i class="bi bi-download"></i> Export
+              </button>
+            </div>
+            <div class="ran-card-body p-0">
+              <table class="ran-table w-100" id="stock-table" data-paginate="true">
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Warehouse</th>
+                    <th>Display</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="fw-600">Samsung 43" TV</td>
+                    <td>12</td>
+                    <td>2</td>
+                    <td class="fw-700">14</td>
+                    <td><span class="badge-ran badge-success">Good</span></td>
+                  </tr>
+                  <tr>
+                    <td class="fw-600">LG Fridge 350L</td>
+                    <td>8</td>
+                    <td>3</td>
+                    <td class="fw-700">11</td>
+                    <td><span class="badge-ran badge-success">Good</span></td>
+                  </tr>
+                  <tr>
+                    <td class="fw-600">Haier AC 1.5HP</td>
+                    <td>6</td>
+                    <td>1</td>
+                    <td class="fw-700">7</td>
+                    <td><span class="badge-ran badge-warning">Low Display</span></td>
+                  </tr>
+                  <tr>
+                    <td class="fw-600">Sony 32" TV</td>
+                    <td>15</td>
+                    <td>6</td>
+                    <td class="fw-700">21</td>
+                    <td><span class="badge-ran badge-success">Good</span></td>
+                  </tr>
+                  <tr>
+                    <td class="fw-600">Nexus Blender Pro</td>
+                    <td>20</td>
+                    <td>8</td>
+                    <td class="fw-700">28</td>
+                    <td><span class="badge-ran badge-success">Good</span></td>
+                  </tr>
+                  <tr>
+                    <td class="fw-600">Samsung Fridge 500L</td>
+                    <td>4</td>
+                    <td>1</td>
+                    <td class="fw-700">5</td>
+                    <td><span class="badge-ran badge-warning">Low Stock</span></td>
+                  </tr>
+                  <tr>
+                    <td class="fw-600">LG AC 1.5HP</td>
+                    <td>3</td>
+                    <td>0</td>
+                    <td class="fw-700">3</td>
+                    <td><span class="badge-ran badge-danger">Not Displayed</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /tab-content -->
+
+    </main>
+  </div>
+</div><!-- /ran-layout -->
+
+<!-- ══ Receive Goods Modal ══ -->
+<div class="modal fade" id="receiveModal" tabindex="-1" aria-labelledby="receiveModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header" style="background:var(--ran-primary);">
+        <h5 class="modal-title text-white fw-700" id="receiveModalLabel">
+          <i class="bi bi-box-arrow-in-down me-2"></i>Confirm Delivery — <span id="rcv-po-num"></span>
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="alert-ran alert-ran-info mb-4">
+          <i class="bi bi-info-circle-fill"></i>
+          <div>Supplier: <strong id="rcv-supplier"></strong>. Enter the actual quantity received for each item below.</div>
+        </div>
+        <div id="rcv-items">
+          <!-- Items injected by JS -->
+        </div>
+        <div class="mb-3">
+          <label class="sk-label" for="rcvNotes">Delivery Notes <span class="text-muted-ran fw-400">(optional)</span></label>
+          <textarea class="sk-control" id="rcvNotes" rows="2" placeholder="e.g. 1 box arrived with dented corner..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-ran btn-ran-ghost" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn-ran btn-ran-primary" onclick="confirmReceive()">
+          <i class="bi bi-check2-circle"></i> Confirm Received
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../../../../assets/js/ran.js"></script>
+<script>
+  const poItems = {
+    'PO-2406': [
+      { name: 'Samsung 43" TV', expected: 5 },
+      { name: 'Sony 32" TV', expected: 3 }
+    ],
+    'PO-2405': [
+      { name: 'Haier AC 1.5HP', expected: 4 }
+    ],
+    'PO-2404': [
+      { name: 'LG Fridge 350L', expected: 2 },
+      { name: 'LG AC 1.5HP', expected: 3 }
+    ]
+  };
+
+  function setReceiveOrder(poNum, supplier) {
+    document.getElementById('rcv-po-num').textContent = '#' + poNum;
+    document.getElementById('rcv-supplier').textContent = supplier;
+    const items = poItems[poNum] || [];
+    const html = items.map((it, i) => `
+      <div class="row g-3 align-items-center mb-3">
+        <div class="col-12 col-sm-6">
+          <label class="sk-label">${it.name}</label>
+          <div class="form-hint">Expected: ${it.expected} units</div>
+        </div>
+        <div class="col-12 col-sm-6">
+          <input type="number" class="sk-control rcv-qty" id="rcv-qty-${i}" placeholder="Actual qty received" min="0" value="${it.expected}"/>
+        </div>
+      </div>
+    `).join('');
+    document.getElementById('rcv-items').innerHTML = html || '<p class="text-muted-ran">No items found for this order.</p>';
+  }
+
+  function confirmReceive() {
+    bootstrap.Modal.getInstance(document.getElementById('receiveModal'))?.hide();
+    RANToast('Delivery confirmed and stock updated!', 'success');
+  }
+
+  function updateWarehouseQty(sel) {
+    const val = sel.value;
+    document.getElementById('whQty').value = val || '';
+  }
+
+  function doMoveStock() {
+    const product = document.getElementById('moveProduct');
+    const whQty = parseInt(document.getElementById('whQty').value) || 0;
+    const moveQty = parseInt(document.getElementById('moveQty').value) || 0;
+    if (!product.value) { RANToast('Please select a product.', 'warning'); return; }
+    if (moveQty < 1) { RANToast('Please enter a quantity to move.', 'warning'); return; }
+    if (moveQty > whQty) { RANToast('Quantity exceeds available warehouse stock!', 'error'); return; }
+    RANToast(`${moveQty} unit(s) of ${product.options[product.selectedIndex].text.split(' —')[0]} moved to showroom!`, 'success');
+    document.getElementById('moveProduct').value = '';
+    document.getElementById('whQty').value = '';
+    document.getElementById('moveQty').value = '';
+  }
+
+  function switchTab(tabId, linkEl) {
+    // Sidebar link active state
+    document.querySelectorAll('.ran-sidebar .sidebar-link').forEach(l => l.classList.remove('active'));
+    linkEl.classList.add('active');
+  }
+</script>
+</body>
+</html>

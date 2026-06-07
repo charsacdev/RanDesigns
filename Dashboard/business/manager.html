@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Store Overview — RAN</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <link href="../../assets/css/ran.css" rel="stylesheet"/>
+  <link href="../../assets/css/business.css" rel="stylesheet"/>
+  
+</head>
+<body>
+<div class="ran-layout">
+
+  <!-- ═══ SIDEBAR ═══ -->
+  <aside class="ran-sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="bi bi-grid-fill"></i></div>
+      <div class="brand-text">Record Am Now <small>Business Suite</small></div>
+    </div>
+    <div class="sidebar-role">Manager</div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Overview</div>
+      <a href="manager.html" class="sidebar-link active"><i class="bi bi-speedometer2"></i> Dashboard</a>
+      <div class="sidebar-section-label">Inventory</div>
+      <a href="add-product.html" class="sidebar-link"><i class="bi bi-plus-circle"></i> Add Product</a>
+      <a href="products.html" class="sidebar-link"><i class="bi bi-box-seam"></i> Products &amp; Prices</a>
+      <a href="inventory.html" class="sidebar-link"><i class="bi bi-arrow-left-right"></i> Inventory Journey</a>
+      <a href="orders.html" class="sidebar-link"><i class="bi bi-truck"></i> Purchase Orders</a>
+      <div class="sidebar-section-label">Sales</div>
+      <a href="sales.html" class="sidebar-link"><i class="bi bi-receipt"></i> Sales History</a>
+      <div class="sidebar-section-label">Team</div>
+      <a href="employees.html" class="sidebar-link"><i class="bi bi-people"></i> Team</a>
+      <div class="sidebar-section-label">Finance</div>
+      <a href="expenses.html" class="sidebar-link"><i class="bi bi-wallet2"></i> Expenses</a>
+      <a href="losses.html" class="sidebar-link"><i class="bi bi-exclamation-triangle"></i> Losses</a>
+      <a href="tax-report.html" class="sidebar-link"><i class="bi bi-file-earmark-text"></i> Tax Report</a>
+      <div class="sidebar-section-label">Intelligence</div>
+      <a href="market-intelligence.html" class="sidebar-link"><i class="bi bi-graph-up-arrow"></i> Market Intel <span class="badge-nav">Pro</span></a>
+      <div class="sidebar-section-label">Account</div>
+      <a href="profile.html" class="sidebar-link"><i class="bi bi-person-circle"></i> Profile</a>
+      <a href="billing.html" class="sidebar-link"><i class="bi bi-credit-card"></i> Billing</a>
+      <a href="../../auth/login.html" class="sidebar-link"><i class="bi bi-box-arrow-right"></i> Sign Out</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="avatar">KA</div>
+        <div class="user-info">
+          <div class="user-name">Kunle Adeyemi</div>
+          <div class="user-role">Manager</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="ran-overlay"></div>
+
+  <!-- ═══ MAIN ═══ -->
+  <div class="ran-main">
+    <header class="ran-header">
+      <button class="header-toggle"><i class="bi bi-list"></i></button>
+      <h1 class="header-title">Store Overview</h1>
+      <div class="header-actions ms-auto">
+        
+        <div class="header-avatar">KA</div>
+      </div>
+    </header>
+
+    <main class="ran-content">
+
+      <!-- Page Header -->
+      <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-4">
+        <div>
+          <h1 class="mb-1">Store Overview</h1>
+          <p class="text-muted-ran mb-0" style="font-size:.85rem;">Wednesday, June 3, 2026 — Live snapshot of your business</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <select class="form-select form-select-sm" style="width:auto;min-width:145px;border-radius:20px;font-size:.82rem;border-color:var(--ran-border);">
+            <option>This Week</option>
+            <option>This Month</option>
+            <option>This Quarter</option>
+          </select>
+          <button class="btn-ran btn-ran-outline btn-ran-sm" onclick="RANToast('Generating export...','info')">
+            <i class="bi bi-download"></i> Export
+          </button>
+        </div>
+      </div>
+
+      <!-- Pro Alert -->
+      <div class="alert alert-success alert-dismissible d-flex align-items-start gap-2 mb-4" role="alert" style="border-radius:var(--ran-radius);font-size:.84rem;">
+        <i class="bi bi-patch-check-fill flex-shrink-0 mt-1"></i>
+        <div><strong>Business Pro Plan Active</strong> — Market Intelligence updated 2 hours ago.</div>
+        <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+
+      <!-- ── Stat Cards: col-12 col-sm-6 col-xl-4 = 2-per-row mobile, 3-per-row xl ── -->
+      <div class="row g-3 mb-4">
+        <div class="col-12 col-sm-6 col-xl-4">
+          <div class="stat-card">
+            <div class="stat-icon green"><i class="bi bi-cash-stack"></i></div>
+            <div class="stat-label">Today Revenue</div>
+            <div class="stat-value">₦1.24M</div>
+            <div class="stat-change up"><i class="bi bi-arrow-up-short"></i> +12% vs yesterday</div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-4">
+          <div class="stat-card">
+            <div class="stat-icon blue"><i class="bi bi-receipt-cutoff"></i></div>
+            <div class="stat-label">Transactions</div>
+            <div class="stat-value">18</div>
+            <div class="stat-change up"><i class="bi bi-arrow-up-short"></i> +3 vs yesterday</div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-4">
+          <div class="stat-card">
+            <div class="stat-icon purple"><i class="bi bi-person-badge"></i></div>
+            <div class="stat-label">Top Cashier</div>
+            <div class="stat-value">Chidi</div>
+            <div class="stat-change up"><i class="bi bi-star-fill"></i> ₦520K today</div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-4">
+          <div class="stat-card">
+            <div class="stat-icon orange"><i class="bi bi-buildings"></i></div>
+            <div class="stat-label">Warehouse Stock</div>
+            <div class="stat-value">₦8.2M</div>
+            <div class="stat-change up"><i class="bi bi-box-seam"></i> 47 product lines</div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-4">
+          <div class="stat-card">
+            <div class="stat-icon teal"><i class="bi bi-shop"></i></div>
+            <div class="stat-label">Showroom Stock</div>
+            <div class="stat-value">₦3.1M</div>
+            <div class="stat-change up"><i class="bi bi-display"></i> 23 items on display</div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-4">
+          <div class="stat-card">
+            <div class="stat-icon yellow"><i class="bi bi-file-earmark-bar-graph"></i></div>
+            <div class="stat-label">Est. Monthly Tax</div>
+            <div class="stat-value">₦186K</div>
+            <div class="stat-change down"><i class="bi bi-calendar3"></i> Due in 12 days</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Warning Cards ── -->
+      <div class="row g-3 mb-4">
+        <div class="col-12 col-md-6">
+          <div class="warn-card red">
+            <div class="warn-icon"><i class="bi bi-exclamation-triangle-fill"></i></div>
+            <div class="flex-grow-1 min-width-0">
+              <div class="fw-700 mb-1" style="font-size:.88rem;">Samsung 43" TV — only 2 units on display</div>
+              <div class="text-muted-ran mb-2" style="font-size:.78rem;">Showroom stock critically low. Move more units from the warehouse before it runs out.</div>
+              <button class="btn-ran btn-ran-danger btn-ran-sm" onclick="RANToast('Opening stock transfer panel...','info')">
+                <i class="bi bi-arrow-right-circle"></i> Move Stock
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="warn-card yellow">
+            <div class="warn-icon"><i class="bi bi-clock-history"></i></div>
+            <div class="flex-grow-1 min-width-0">
+              <div class="fw-700 mb-1" style="font-size:.88rem;">LG AC 1.5HP — 18 days without a sale</div>
+              <div class="text-muted-ran mb-2" style="font-size:.78rem;">Stagnant product. A price review or promotional placement could help clear this stock.</div>
+              <button class="btn-ran btn-ran-sm" style="background:var(--ran-warning-bg);color:#b45309;border:1.5px solid #fde68a;border-radius:20px;padding:.35rem .9rem;" onclick="RANToast('Opening price editor...','info')">
+                <i class="bi bi-tag"></i> Review Price
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Staff Performance + Health Score ── -->
+      <div class="row g-3">
+
+        <!-- Staff Performance: col-12 col-xl-8 -->
+        <div class="col-12 col-xl-8">
+          <div class="ran-card">
+            <div class="ran-card-header">
+              <h6><i class="bi bi-people me-2 text-primary-ran"></i>Staff Performance Today</h6>
+              <a href="employees.html" class="btn-ran btn-ran-ghost btn-ran-sm"><i class="bi bi-eye"></i> View All</a>
+            </div>
+            <div class="ran-card-body p-0">
+              <table class="ran-table w-100" id="staff-table" data-paginate="true">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Role</th>
+                    <th>Sales Today</th>
+                    <th>Monthly</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <div class="d-flex align-items-center gap-2">
+                        <div style="width:32px;height:32px;border-radius:50%;background:var(--ran-primary-bg);color:var(--ran-primary);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;flex-shrink:0;">CO</div>
+                        <span class="fw-600">Chidi Okafor</span>
+                      </div>
+                    </td>
+                    <td><span class="badge-ran badge-info">Cashier</span></td>
+                    <td class="fw-700" style="color:#059669;">₦520,000</td>
+                    <td>₦4.2M</td>
+                    <td><span class="badge-ran badge-success">Active</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="d-flex align-items-center gap-2">
+                        <div style="width:32px;height:32px;border-radius:50%;background:#ede9fe;color:#6d28d9;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;flex-shrink:0;">EA</div>
+                        <span class="fw-600">Emeka Anozie</span>
+                      </div>
+                    </td>
+                    <td><span class="badge-ran badge-warning">Storekeeper</span></td>
+                    <td class="text-muted-ran">—</td>
+                    <td>—</td>
+                    <td><span class="badge-ran badge-success">Active</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="d-flex align-items-center gap-2">
+                        <div style="width:32px;height:32px;border-radius:50%;background:#dbeafe;color:#1d4ed8;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;flex-shrink:0;">TF</div>
+                        <span class="fw-600">Tunde Fashola</span>
+                      </div>
+                    </td>
+                    <td><span class="badge-ran badge-purple">Sales Rep</span></td>
+                    <td class="fw-700" style="color:#059669;">₦95,000</td>
+                    <td>₦1.4M</td>
+                    <td><span class="badge-ran badge-success">Active</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="d-flex align-items-center gap-2">
+                        <div style="width:32px;height:32px;border-radius:50%;background:#fce7f3;color:#be185d;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;flex-shrink:0;">NE</div>
+                        <span class="fw-600">Ngozi Eze</span>
+                      </div>
+                    </td>
+                    <td><span class="badge-ran badge-info">Cashier</span></td>
+                    <td class="fw-700" style="color:#059669;">₦310,000</td>
+                    <td>₦2.9M</td>
+                    <td><span class="badge-ran badge-success">Active</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="d-flex align-items-center gap-2">
+                        <div style="width:32px;height:32px;border-radius:50%;background:#ccfbf1;color:#0f766e;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;flex-shrink:0;">AB</div>
+                        <span class="fw-600">Amaka Bello</span>
+                      </div>
+                    </td>
+                    <td><span class="badge-ran badge-info">Cashier</span></td>
+                    <td class="fw-700" style="color:#059669;">₦415,000</td>
+                    <td>₦3.6M</td>
+                    <td><span class="badge-ran badge-warning">Break</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Business Health Score: col-12 col-xl-4 -->
+        <div class="col-12 col-xl-4">
+          <div class="ran-card h-100">
+            <div class="ran-card-header">
+              <h6><i class="bi bi-heart-pulse me-2 text-primary-ran"></i>Business Health Score</h6>
+            </div>
+            <div class="ran-card-body">
+              <div class="health-score-wrap">
+                <div class="health-score-inner">
+                  <div class="val">74</div>
+                  <div class="lbl">/100</div>
+                </div>
+              </div>
+              <p class="text-center text-muted-ran mb-4" style="font-size:.78rem;">Good — 3 areas need attention</p>
+
+              <div class="mb-3">
+                <div class="d-flex justify-content-between mb-1">
+                  <span style="font-size:.78rem;font-weight:600;">Sales Velocity</span>
+                  <span style="font-size:.78rem;color:var(--ran-primary);font-weight:700;">82%</span>
+                </div>
+                <div class="progress-ran"><div class="progress-ran-bar" style="width:82%"></div></div>
+              </div>
+              <div class="mb-3">
+                <div class="d-flex justify-content-between mb-1">
+                  <span style="font-size:.78rem;font-weight:600;">Stock Levels</span>
+                  <span style="font-size:.78rem;color:var(--ran-warning);font-weight:700;">61%</span>
+                </div>
+                <div class="progress-ran"><div class="progress-ran-bar warning" style="width:61%"></div></div>
+              </div>
+              <div class="mb-3">
+                <div class="d-flex justify-content-between mb-1">
+                  <span style="font-size:.78rem;font-weight:600;">Staff Efficiency</span>
+                  <span style="font-size:.78rem;color:var(--ran-primary);font-weight:700;">78%</span>
+                </div>
+                <div class="progress-ran"><div class="progress-ran-bar" style="width:78%"></div></div>
+              </div>
+              <div class="mb-3">
+                <div class="d-flex justify-content-between mb-1">
+                  <span style="font-size:.78rem;font-weight:600;">Profit Margin</span>
+                  <span style="font-size:.78rem;color:var(--ran-danger);font-weight:700;">55%</span>
+                </div>
+                <div class="progress-ran"><div class="progress-ran-bar danger" style="width:55%"></div></div>
+              </div>
+              <div class="mb-3">
+                <div class="d-flex justify-content-between mb-1">
+                  <span style="font-size:.78rem;font-weight:600;">Customer Returns</span>
+                  <span style="font-size:.78rem;color:var(--ran-primary);font-weight:700;">93%</span>
+                </div>
+                <div class="progress-ran"><div class="progress-ran-bar" style="width:93%"></div></div>
+              </div>
+
+              <div class="alert-ran alert-ran-info mt-3" style="border-radius:var(--ran-radius-sm);">
+                <i class="bi bi-robot"></i>
+                <div style="font-size:.77rem;"><strong>AI Tip:</strong> Your profit margin is below target. Review cost prices on LG and Samsung lines — market pricing has dropped 8% this quarter.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /row -->
+
+    </main>
+  </div>
+</div><!-- /ran-layout -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../../assets/js/ran.js"></script>
+</body>
+</html>

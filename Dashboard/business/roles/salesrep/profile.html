@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Profile &amp; Settings — RAN Business Suite</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <link href="../../../../assets/css/ran.css" rel="stylesheet"/>
+  <link href="../../../../assets/css/business.css" rel="stylesheet"/>
+  
+</head>
+<body>
+<div class="ran-layout">
+
+  <aside class="ran-sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="bi bi-grid-fill"></i></div>
+      <div class="brand-text">Record Am Now <small>Business Suite</small></div>
+    </div>
+    <div class="sidebar-role">Sales Rep</div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Sales</div>
+      <a href="salesrep.html" class="sidebar-link "><i class="bi bi-bar-chart-line"></i> Stock &amp; Sales</a>
+      <a href="price-lookup.html" class="sidebar-link "><i class="bi bi-tags"></i> Price Check</a>
+      <div class="sidebar-section-label">Catalog</div>
+      <a href="products.html" class="sidebar-link "><i class="bi bi-box-seam"></i> Products &amp; Prices</a>
+      <div class="sidebar-section-label">Account</div>
+      <a href="profile.html" class="sidebar-link active"><i class="bi bi-person-circle"></i> Profile</a>
+      <a href="../../../../auth/login.html" class="sidebar-link"><i class="bi bi-box-arrow-right"></i> Sign Out</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="avatar">TF</div>
+        <div class="user-info">
+          <div class="user-name">Tunde Fashola</div>
+          <div class="user-role">Sales Rep</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="ran-overlay"></div>
+
+  <div class="ran-main">
+    <header class="ran-header">
+      <button class="header-toggle"><i class="bi bi-list"></i></button>
+      <h1 class="header-title">Profile &amp; Settings</h1>
+      
+      <div class="header-actions ms-auto">
+        
+        <div class="header-avatar">TF</div>
+      </div>
+    </header>
+
+    <main class="ran-content">
+
+      <div class="d-flex align-items-start justify-content-between mb-4 flex-wrap gap-3">
+        <div>
+          <h2 class="mb-1 fw-700" style="font-size:1.4rem;">Profile &amp; Settings</h2>
+          <nav aria-label="breadcrumb"><ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="salesrep.html" class="text-primary-ran">Account</a></li>
+            <li class="breadcrumb-item active text-muted-ran">Profile</li>
+          </ol></nav>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-3 col-md-4">
+          <div class="ran-card mb-4">
+            <div class="profile-avatar-wrap">
+              <div class="profile-avatar">AM<div class="avatar-edit-btn" title="Change photo"><i class="bi bi-camera-fill"></i></div></div>
+              <div class="text-center">
+                <div class="profile-avatar-name">Ade Michael</div>
+                <div class="profile-avatar-role">Manager · Ikeja Electronics Hub</div>
+              </div>
+              <button class="btn-ran btn-ran-outline btn-ran-sm" onclick="RANToast('Photo upload coming soon','info')"><i class="bi bi-upload me-1"></i>Change Photo</button>
+            </div>
+          </div>
+          <div class="ran-card">
+            <div class="ran-card-header"><h6><i class="bi bi-info-circle me-2 text-primary-ran"></i>Quick Info</h6></div>
+            <div class="ran-card-body">
+              <div class="d-flex flex-column gap-3" style="font-size:.83rem;">
+                <div class="d-flex align-items-center gap-2"><i class="bi bi-envelope" style="color:var(--ran-primary);width:18px;"></i><span class="text-muted-ran">ade@example.com</span></div>
+                <div class="d-flex align-items-center gap-2"><i class="bi bi-telephone" style="color:var(--ran-primary);width:18px;"></i><span class="text-muted-ran">+234 803 xxx xxxx</span></div>
+                <div class="d-flex align-items-center gap-2"><i class="bi bi-building" style="color:var(--ran-primary);width:18px;"></i><span class="text-muted-ran">Ikeja Electronics Hub</span></div>
+                <div class="d-flex align-items-center gap-2"><i class="bi bi-geo-alt" style="color:var(--ran-primary);width:18px;"></i><span class="text-muted-ran">Lagos, Nigeria</span></div>
+                <div class="d-flex align-items-center gap-2"><i class="bi bi-calendar-check" style="color:var(--ran-primary);width:18px;"></i><span class="text-muted-ran">Member since Jan 2025</span></div>
+                <hr class="ran-divider my-1">
+                <div class="d-flex align-items-center justify-content-between"><span class="text-muted-ran">Plan</span><span class="plan-badge-pro">Business Pro</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-9 col-md-8">
+          <div class="ran-card">
+            <div class="profile-tabs-wrapper">
+              <ul class="nav profile-tabs mb-0 flex-nowrap px-3 pt-3" id="profileTabs" role="tablist">
+                <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#pane-personal" type="button" role="tab"><i class="bi bi-person-fill"></i> Personal Info</button></li>
+                <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#pane-business" type="button" role="tab"><i class="bi bi-building"></i> Business Info</button></li>
+                <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#pane-security" type="button" role="tab"><i class="bi bi-lock-fill"></i> Security</button></li>
+                <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#pane-notifications" type="button" role="tab"><i class="bi bi-bell-fill"></i> Notifications</button></li>
+              </ul>
+            </div>
+            <div class="tab-content">
+
+              <!-- Personal Info -->
+              <div class="tab-pane fade show active" id="pane-personal" role="tabpanel">
+                <div class="ran-card-body">
+                  <h5 class="fw-700 mb-1" style="font-size:1rem;">Personal Information</h5>
+                  <p class="text-muted-ran mb-4" style="font-size:.8rem;">Update your name, contact details and personal data.</p>
+                  <form id="form-personal" novalidate>
+                    <div class="row g-3">
+                      <div class="col-12"><label class="form-label-ran">Full Name</label><input type="text" class="form-control-ran" value="Ade Michael" required/></div>
+                      <div class="col-md-6"><label class="form-label-ran">Phone Number</label><div class="input-icon-wrap"><i class="bi bi-telephone input-icon"></i><input type="tel" class="form-control-ran" value="+234 803 xxx xxxx"/></div></div>
+                      <div class="col-md-6"><label class="form-label-ran">Email Address</label><div class="input-icon-wrap"><i class="bi bi-envelope input-icon"></i><input type="email" class="form-control-ran" value="ade@example.com"/></div><div class="form-hint"><i class="bi bi-lock me-1"></i>Contact support to change your login email.</div></div>
+                      <div class="col-md-6"><label class="form-label-ran">Date of Birth</label><input type="date" class="form-control-ran" value="1990-04-14"/></div>
+                      <div class="col-md-6"><label class="form-label-ran">Gender</label><select class="form-control-ran form-select-ran"><option>Select gender</option><option selected>Male</option><option>Female</option><option>Prefer not to say</option></select></div>
+                    </div>
+                    <div class="mt-4 pt-2 border-top" style="border-color:var(--ran-border)!important;"><button type="submit" class="btn-ran btn-ran-primary" onclick="savePersonal(event)"><i class="bi bi-check-lg me-1"></i>Save Personal Info</button></div>
+                  </form>
+                </div>
+              </div>
+
+              <!-- Business Info -->
+              <div class="tab-pane fade" id="pane-business" role="tabpanel">
+                <div class="ran-card-body">
+                  <div class="d-flex align-items-start justify-content-between mb-4 flex-wrap gap-2">
+                    <div><h5 class="fw-700 mb-1" style="font-size:1rem;">Business Information</h5><p class="text-muted-ran mb-0" style="font-size:.8rem;">Update your business profile, address and tax details.</p></div>
+                    <span class="badge bg-primary" style="background:var(--ran-info)!important;font-size:.75rem;padding:.4rem .85rem;border-radius:20px;font-weight:600;white-space:nowrap;"><i class="bi bi-buildings me-1"></i>Business Mode &mdash; Team of 7</span>
+                  </div>
+                  <form id="form-business" novalidate>
+                    <div class="row g-3">
+                      <div class="col-12"><label class="form-label-ran">Business Name</label><input type="text" class="form-control-ran" value="Ikeja Electronics Hub" required/></div>
+                      <div class="col-md-6"><label class="form-label-ran">Business Type</label><select class="form-control-ran form-select-ran"><option selected>Sole Proprietor</option><option>Partnership</option><option>Ltd Company</option></select></div>
+                      <div class="col-md-6"><label class="form-label-ran">Industry / Category</label><select class="form-control-ran form-select-ran"><option selected>Electronics &amp; Appliances</option><option>Retail / E-commerce</option><option>Food &amp; Beverage</option><option>Fashion &amp; Clothing</option><option>Pharmaceuticals</option><option>Automotive</option><option>Agriculture</option><option>Other</option></select></div>
+                      <div class="col-12"><label class="form-label-ran">Business Address</label><textarea class="form-control-ran" rows="2" style="resize:vertical;">14 Oba Akran Avenue, Ikeja, Lagos</textarea></div>
+                      <div class="col-md-6"><label class="form-label-ran">State</label><select class="form-control-ran form-select-ran"><option value="">Select state</option><option>Abia</option><option>Anambra</option><option>Delta</option><option>Edo</option><option>Enugu</option><option>FCT — Abuja</option><option>Imo</option><option>Kano</option><option selected>Lagos</option><option>Ogun</option><option>Oyo</option><option>Rivers</option></select></div>
+                      <div class="col-md-6"><label class="form-label-ran">Tax ID / TIN <span class="text-muted-ran fw-400" style="font-size:.73rem;">(optional)</span></label><input type="text" class="form-control-ran" placeholder="e.g. 1234567-0001"/><div class="form-hint">Your FIRS Tax Identification Number.</div></div>
+                    </div>
+                    <div class="mt-4 pt-2 border-top" style="border-color:var(--ran-border)!important;"><button type="submit" class="btn-ran btn-ran-primary" onclick="saveBusiness(event)"><i class="bi bi-check-lg me-1"></i>Save Business Info</button></div>
+                  </form>
+                </div>
+              </div>
+
+              <!-- Security -->
+              <div class="tab-pane fade" id="pane-security" role="tabpanel">
+                <div class="ran-card-body">
+                  <h5 class="fw-700 mb-1" style="font-size:1rem;">Change Password</h5>
+                  <p class="text-muted-ran mb-4" style="font-size:.8rem;">Choose a strong password you don't use elsewhere.</p>
+                  <form id="form-password" novalidate>
+                    <div class="row g-3">
+                      <div class="col-md-6"><label class="form-label-ran">Current Password</label><div class="input-icon-wrap right"><input type="password" class="form-control-ran" id="currentPassword" placeholder="Enter current password"/><i class="bi bi-eye input-icon input-icon-right" id="toggleCurrentPw" style="cursor:pointer;" onclick="togglePw('currentPassword','toggleCurrentPw')"></i></div></div>
+                      <div class="col-md-6"></div>
+                      <div class="col-md-6"><label class="form-label-ran">New Password</label><div class="input-icon-wrap right"><input type="password" class="form-control-ran" id="newPassword" placeholder="Minimum 8 characters" oninput="checkStrength(this.value)"/><i class="bi bi-eye input-icon input-icon-right" id="toggleNewPw" style="cursor:pointer;" onclick="togglePw('newPassword','toggleNewPw')"></i></div><div class="strength-bar-wrap"><div class="strength-seg" id="seg1"></div><div class="strength-seg" id="seg2"></div><div class="strength-seg" id="seg3"></div><div class="strength-seg" id="seg4"></div></div><div class="strength-label text-muted-ran" id="strengthLabel">Enter a password</div></div>
+                      <div class="col-md-6"><label class="form-label-ran">Confirm New Password</label><div class="input-icon-wrap right"><input type="password" class="form-control-ran" id="confirmPassword" placeholder="Re-enter new password"/><i class="bi bi-eye input-icon input-icon-right" id="toggleConfirmPw" style="cursor:pointer;" onclick="togglePw('confirmPassword','toggleConfirmPw')"></i></div></div>
+                    </div>
+                    <div class="mt-4"><button type="submit" class="btn-ran btn-ran-primary" onclick="updatePassword(event)"><i class="bi bi-key me-1"></i>Update Password</button></div>
+                  </form>
+
+                  <hr class="ran-divider" style="margin:2rem 0;">
+                  <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4">
+                    <div><h5 class="fw-700 mb-1" style="font-size:1rem;">Two-Factor Authentication</h5><p class="text-muted-ran mb-0" style="font-size:.8rem;">Receive an SMS verification code every time you log in.</p></div>
+                    <div class="d-flex align-items-center gap-2"><span class="text-muted-ran" style="font-size:.82rem;" id="tfa-status-label">Disabled</span><div class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox" role="switch" id="tfaToggle" onchange="toggleTFA(this)" style="width:2.4em;height:1.3em;cursor:pointer;"></div></div>
+                  </div>
+
+                  <hr class="ran-divider" style="margin:2rem 0;">
+                  <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+                    <div><h5 class="fw-700 mb-1" style="font-size:1rem;">Active Sessions</h5><p class="text-muted-ran mb-0" style="font-size:.8rem;">Devices currently signed in.</p></div>
+                    <button class="btn-ran btn-ran-danger btn-ran-sm" onclick="RANConfirm('Sign out all devices except this one?',()=>RANToast('All other sessions revoked','success'))"><i class="bi bi-shield-x me-1"></i>Sign Out All Devices</button>
+                  </div>
+                  <div class="ran-card" style="border:1px solid var(--ran-border);box-shadow:none;">
+                    <div class="session-row"><div class="session-device-icon"><i class="bi bi-laptop"></i></div><div class="session-info"><div class="session-device-name">Chrome on Windows 11 <span class="session-current">This device</span></div><div class="session-meta"><i class="bi bi-geo-alt me-1"></i>Lagos, Nigeria &nbsp;&middot;&nbsp; Active now</div></div><button class="btn-ran btn-ran-ghost btn-ran-sm" disabled style="opacity:.4;cursor:not-allowed;">Revoke</button></div>
+                    <div class="session-row"><div class="session-device-icon"><i class="bi bi-phone"></i></div><div class="session-info"><div class="session-device-name">Safari on iPhone 15</div><div class="session-meta"><i class="bi bi-geo-alt me-1"></i>Ikeja, Lagos &nbsp;&middot;&nbsp; 2 hours ago</div></div><button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="revokeSession(this,'iPhone 15')">Revoke</button></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Notifications -->
+              <div class="tab-pane fade" id="pane-notifications" role="tabpanel">
+                <div class="ran-card-body">
+                  <h5 class="fw-700 mb-1" style="font-size:1rem;">Notification Preferences</h5>
+                  <p class="text-muted-ran mb-4" style="font-size:.8rem;">Choose how and when RAN notifies you about your business.</p>
+
+                  <div class="mb-4">
+                    <div class="d-flex align-items-center gap-2 mb-3"><i class="bi bi-whatsapp" style="color:#25d366;font-size:1.1rem;"></i><span class="fw-700" style="font-size:.85rem;">WhatsApp Notifications</span></div>
+                    <div class="notif-toggle-row"><div class="notif-toggle-info"><div class="notif-label">WhatsApp Daily Report</div><div class="notif-desc">Receive a daily business summary on WhatsApp every morning at 7 AM.</div></div><div class="form-check form-switch mb-0 ms-3"><input class="form-check-input" type="checkbox" role="switch" checked style="width:2.4em;height:1.3em;cursor:pointer;"></div></div>
+                    <div class="notif-toggle-row"><div class="notif-toggle-info"><div class="notif-label">WhatsApp Stock Alerts</div><div class="notif-desc">Get alerted on WhatsApp when any product hits its reorder level.</div></div><div class="form-check form-switch mb-0 ms-3"><input class="form-check-input" type="checkbox" role="switch" checked style="width:2.4em;height:1.3em;cursor:pointer;"></div></div>
+                  </div>
+
+                  <div class="mb-4">
+                    <div class="d-flex align-items-center gap-2 mb-3"><i class="bi bi-envelope-fill" style="color:var(--ran-info);font-size:1.1rem;"></i><span class="fw-700" style="font-size:.85rem;">Email Notifications</span></div>
+                    <div class="notif-toggle-row"><div class="notif-toggle-info"><div class="notif-label">Low Stock Alerts (Email)</div><div class="notif-desc">Receive email alerts when products fall below minimum stock levels.</div></div><div class="form-check form-switch mb-0 ms-3"><input class="form-check-input" type="checkbox" role="switch" checked style="width:2.4em;height:1.3em;cursor:pointer;"></div></div>
+                    <div class="notif-toggle-row"><div class="notif-toggle-info"><div class="notif-label">Tax Reminder (Monthly)</div><div class="notif-desc">Monthly email reminders about upcoming tax filing deadlines.</div></div><div class="form-check form-switch mb-0 ms-3"><input class="form-check-input" type="checkbox" role="switch" checked style="width:2.4em;height:1.3em;cursor:pointer;"></div></div>
+                    <div class="notif-toggle-row"><div class="notif-toggle-info"><div class="notif-label">Staff Activity Alerts</div><div class="notif-desc">Get notified of important staff actions like large discounts or refunds.</div></div><div class="form-check form-switch mb-0 ms-3"><input class="form-check-input" type="checkbox" role="switch" checked style="width:2.4em;height:1.3em;cursor:pointer;"></div></div>
+                    <div class="notif-toggle-row"><div class="notif-toggle-info"><div class="notif-label">Market Intelligence Reports</div><div class="notif-desc">Weekly AI-powered market insights for your product categories.</div></div><div class="form-check form-switch mb-0 ms-3"><input class="form-check-input" type="checkbox" role="switch" checked style="width:2.4em;height:1.3em;cursor:pointer;"></div></div>
+                  </div>
+
+                  <div class="pt-2 border-top" style="border-color:var(--ran-border)!important;"><button class="btn-ran btn-ran-primary" onclick="RANToast('Notification preferences saved','success','Saved')"><i class="bi bi-check-lg me-1"></i>Save Preferences</button></div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../../../../assets/js/ran.js"></script>
+<script>
+  function togglePw(inputId, iconId) {
+    const input = document.getElementById(inputId);
+    const icon = document.getElementById(iconId);
+    if (input.type === 'password') { input.type = 'text'; icon.classList.replace('bi-eye','bi-eye-slash'); }
+    else { input.type = 'password'; icon.classList.replace('bi-eye-slash','bi-eye'); }
+  }
+  function checkStrength(val) {
+    const segs = [document.getElementById('seg1'),document.getElementById('seg2'),document.getElementById('seg3'),document.getElementById('seg4')];
+    const label = document.getElementById('strengthLabel');
+    segs.forEach(s => s.className = 'strength-seg');
+    if (!val) { label.textContent = 'Enter a password'; label.style.color = 'var(--ran-text-muted)'; return; }
+    let score = 0;
+    if (val.length >= 8) score++;
+    if (/[A-Z]/.test(val)) score++;
+    if (/[0-9]/.test(val)) score++;
+    if (/[^A-Za-z0-9]/.test(val)) score++;
+    const levels = ['weak','fair','good','strong'];
+    const labels = ['Too weak','Fair','Good','Strong'];
+    const colors = ['var(--ran-danger)','var(--ran-warning)','var(--ran-accent)','var(--ran-primary)'];
+    for (let i = 0; i < score; i++) segs[i].classList.add(levels[score-1]);
+    label.textContent = labels[score-1] || 'Enter a password';
+    label.style.color = colors[score-1] || 'var(--ran-text-muted)';
+  }
+  function toggleTFA(cb) {
+    const lbl = document.getElementById('tfa-status-label');
+    if (cb.checked) { lbl.textContent='Enabled'; lbl.style.color='var(--ran-primary)'; RANToast('2FA enabled via SMS','success','2FA On'); }
+    else { lbl.textContent='Disabled'; lbl.style.color='var(--ran-text-muted)'; RANToast('2FA disabled','warning','2FA Off'); }
+  }
+  function revokeSession(btn, device) {
+    RANConfirm('Revoke session for ' + device + '?', () => {
+      btn.closest('.session-row').style.opacity='.4'; btn.disabled=true; btn.textContent='Revoked';
+      RANToast(device + ' session revoked','success','Session Revoked');
+    });
+  }
+  function savePersonal(e) { e.preventDefault(); RANToast('Personal information saved','success','Saved'); }
+  function saveBusiness(e) { e.preventDefault(); RANToast('Business information updated','success','Saved'); }
+  function updatePassword(e) {
+    e.preventDefault();
+    const np = document.getElementById('newPassword').value;
+    const cp = document.getElementById('confirmPassword').value;
+    if (!np || !cp) { RANToast('Please fill in all password fields','warning','Incomplete'); return; }
+    if (np !== cp) { RANToast('Passwords do not match','error','Mismatch'); return; }
+    RANToast('Password updated successfully.','success','Password Changed');
+    document.getElementById('form-password').reset();
+    ['seg1','seg2','seg3','seg4'].forEach(id => document.getElementById(id).className='strength-seg');
+    document.getElementById('strengthLabel').textContent='Enter a password';
+  }
+</script>
+</body>
+</html>

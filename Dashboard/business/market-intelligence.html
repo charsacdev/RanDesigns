@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Market Intelligence — RAN Business</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <link href="../../assets/css/ran.css" rel="stylesheet"/>
+  <link href="../../assets/css/business.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="ran-layout">
+
+  <aside class="ran-sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="bi bi-grid-fill"></i></div>
+      <div class="brand-text">Record Am Now <small>Business Suite</small></div>
+    </div>
+    <div class="sidebar-role">Manager</div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Overview</div>
+      <a href="manager.html" class="sidebar-link"><i class="bi bi-speedometer2"></i> Dashboard</a>
+      <div class="sidebar-section-label">Inventory</div>
+      <a href="add-product.html" class="sidebar-link"><i class="bi bi-plus-circle"></i> Add Product</a>
+      <a href="products.html" class="sidebar-link"><i class="bi bi-box-seam"></i> Products &amp; Prices</a>
+      <a href="inventory.html" class="sidebar-link"><i class="bi bi-arrow-left-right"></i> Inventory Journey</a>
+      <a href="orders.html" class="sidebar-link"><i class="bi bi-truck"></i> Purchase Orders</a>
+      <div class="sidebar-section-label">Sales</div>
+      <a href="sales.html" class="sidebar-link"><i class="bi bi-receipt"></i> Sales History</a>
+      <div class="sidebar-section-label">Team</div>
+      <a href="employees.html" class="sidebar-link"><i class="bi bi-people"></i> Team</a>
+      <div class="sidebar-section-label">Finance</div>
+      <a href="expenses.html" class="sidebar-link"><i class="bi bi-wallet2"></i> Expenses</a>
+      <a href="losses.html" class="sidebar-link"><i class="bi bi-exclamation-triangle"></i> Losses</a>
+      <a href="tax-report.html" class="sidebar-link"><i class="bi bi-file-earmark-text"></i> Tax Report</a>
+      <div class="sidebar-section-label">Intelligence</div>
+      <a href="market-intelligence.html" class="sidebar-link active"><i class="bi bi-graph-up-arrow"></i> Market Intel <span class="badge-nav">Pro</span></a>
+      <div class="sidebar-section-label">Account</div>
+      <a href="profile.html" class="sidebar-link"><i class="bi bi-person-circle"></i> Profile</a>
+      <a href="billing.html" class="sidebar-link"><i class="bi bi-credit-card"></i> Billing</a>
+      <a href="../../auth/login.html" class="sidebar-link"><i class="bi bi-box-arrow-right"></i> Sign Out</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="avatar">AM</div>
+        <div class="user-info"><div class="user-name">Ade Michael</div><div class="user-role">Manager</div></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="ran-overlay"></div>
+
+  <div class="ran-main">
+    <header class="ran-header">
+      <button class="header-toggle"><i class="bi bi-list"></i></button>
+      <h1 class="header-title">Market Intelligence</h1>
+      
+      <div class="header-actions ms-auto">
+        
+        <div class="header-avatar">AM</div>
+      </div>
+    </header>
+
+    <main class="ran-content">
+
+      <!-- Pro Banner -->
+      <div class="pro-banner">
+        <div class="pro-banner-icon"><i class="bi bi-patch-check-fill"></i></div>
+        <div style="flex:1;">
+          <div class="fw-700" style="font-size:1rem;">Business Pro — Market Intelligence Active</div>
+          <div style="font-size:.83rem;opacity:.85;">Real-time competitor pricing, AI-driven recommendations, and WhatsApp delivery alerts are live on your account.</div>
+        </div>
+        <a href="billing.html" class="btn-ran btn-ran-sm" style="background:rgba(255,255,255,.2);color:#fff;border:1.5px solid rgba(255,255,255,.4);">Manage Plan</a>
+      </div>
+
+      <!-- Page Header -->
+      <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-4">
+        <div>
+          <h2 class="mb-1 fw-700" style="font-size:1.35rem;">Market Intelligence</h2>
+          <p class="text-muted-ran mb-0" style="font-size:.84rem;"><i class="bi bi-graph-up-arrow me-1"></i>Ikeja Electronics market — data updated daily</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <select class="form-control-ran form-select-ran" style="max-width:160px;">
+            <option>This Month</option>
+            <option>Last Month</option>
+            <option>Last 3 Months</option>
+            <option>This Year</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Market Position + Market Share Table -->
+      <div class="row g-4 mb-4">
+        <div class="col-12 col-lg-4">
+          <div class="ran-card h-100">
+            <div class="ran-card-header">
+              <h6><i class="bi bi-bar-chart-fill me-2 text-primary-ran"></i>Your Market Position</h6>
+              <span class="badge-ran badge-success">Rank #2</span>
+            </div>
+            <div class="ran-card-body text-center">
+              <div class="market-position-big mb-1">17.9%</div>
+              <div style="font-size:.85rem;color:var(--ran-text-muted);margin-bottom:1rem;">Estimated Ikeja market share for Electronics &amp; Appliances (June 2026)</div>
+              <div class="alert-ran alert-ran-success mb-3" style="text-align:left;">
+                <i class="bi bi-arrow-up-circle-fill"></i>
+                <div><strong>+2.3% vs last month.</strong> You gained ground on competitors who raised prices during the fuel price hike.</div>
+              </div>
+              <div class="row g-2">
+                <div class="col-4">
+                  <div style="background:var(--ran-primary-bg);border-radius:var(--ran-radius-sm);padding:.75rem .5rem;text-align:center;">
+                    <div class="fw-700 text-primary-ran" style="font-size:1.1rem;">₦12.4M</div>
+                    <div style="font-size:.68rem;color:var(--ran-text-muted);">Your Sales</div>
+                  </div>
+                </div>
+                <div class="col-4">
+                  <div style="background:#dbeafe;border-radius:var(--ran-radius-sm);padding:.75rem .5rem;text-align:center;">
+                    <div class="fw-700" style="font-size:1.1rem;color:#1d4ed8;">₦69.3M</div>
+                    <div style="font-size:.68rem;color:var(--ran-text-muted);">Market Total</div>
+                  </div>
+                </div>
+                <div class="col-4">
+                  <div style="background:#dcfce7;border-radius:var(--ran-radius-sm);padding:.75rem .5rem;text-align:center;">
+                    <div class="fw-700" style="font-size:1.1rem;color:#15803d;">#2</div>
+                    <div style="font-size:.68rem;color:var(--ran-text-muted);">Position</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-8">
+          <div class="ran-card h-100" style="overflow:hidden; min-width:0;">
+            <div class="ran-card-header">
+              <h6><i class="bi bi-table me-2 text-primary-ran"></i>Market Share by Product</h6>
+              <span class="text-muted-ran" style="font-size:.8rem;">Ikeja area, June 2026</span>
+            </div>
+            <div class="table-responsive">
+              <div style="min-width:700px;">
+                <!-- Search toolbar -->
+                <div class="rs-toolbar">
+                  <div class="rs-search">
+                    <i class="bi bi-search"></i>
+                    <input type="text" id="market-search-input" placeholder="Search market share…" autocomplete="off" />
+                  </div>
+                  <div id="market-count" class="rs-count">Showing <span id="market-showing">0</span> of <span id="market-total">0</span> entries</div>
+                </div>
+                <table class="rs-table" id="market-table">
+                  <thead>
+                    <tr>
+                      <th>Product</th>
+                      <th>Market Total</th>
+                      <th>Your Sales</th>
+                      <th>Your Share %</th>
+                      <th>Trend</th>
+                      <th>Position</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="fw-600">Samsung TVs (43"–65")</td>
+                      <td>₦18.2M</td>
+                      <td class="fw-700">₦4.8M</td>
+                      <td class="fw-700 text-primary-ran">26.4%</td>
+                      <td><span class="trend-up"><i class="bi bi-arrow-up-right"></i> +4.1%</span></td>
+                      <td><span class="badge-ran badge-success">#1</span></td>
+                    </tr>
+                    <tr>
+                      <td class="fw-600">Refrigerators (All)</td>
+                      <td>₦15.4M</td>
+                      <td class="fw-700">₦3.5M</td>
+                      <td class="fw-700 text-primary-ran">22.7%</td>
+                      <td><span class="trend-up"><i class="bi bi-arrow-up-right"></i> +1.8%</span></td>
+                      <td><span class="badge-ran badge-success">#1</span></td>
+                    </tr>
+                    <tr>
+                      <td class="fw-600">Air Conditioners</td>
+                      <td>₦22.1M</td>
+                      <td class="fw-700">₦2.7M</td>
+                      <td class="fw-700" style="color:#a16207;">12.2%</td>
+                      <td><span class="trend-down"><i class="bi bi-arrow-down-right"></i> -0.9%</span></td>
+                      <td><span class="badge-ran badge-warning">#3</span></td>
+                    </tr>
+                    <tr>
+                      <td class="fw-600">Washing Machines</td>
+                      <td>₦8.6M</td>
+                      <td class="fw-700">₦1.9M</td>
+                      <td class="fw-700 text-primary-ran">22.1%</td>
+                      <td><span class="trend-up"><i class="bi bi-arrow-up-right"></i> +3.2%</span></td>
+                      <td><span class="badge-ran badge-success">#2</span></td>
+                    </tr>
+                    <tr>
+                      <td class="fw-600">Small Appliances</td>
+                      <td>₦3.8M</td>
+                      <td class="fw-700">₦0.62M</td>
+                      <td class="fw-700" style="color:var(--ran-text-muted);">16.3%</td>
+                      <td><span class="trend-flat"><i class="bi bi-dash"></i> 0.0%</span></td>
+                      <td><span class="badge-ran badge-info">#2</span></td>
+                    </tr>
+                    <tr>
+                      <td class="fw-600">Fans &amp; Cooling</td>
+                      <td>₦1.2M</td>
+                      <td class="fw-700">₦0.31M</td>
+                      <td class="fw-700 text-primary-ran">25.8%</td>
+                      <td><span class="trend-up"><i class="bi bi-arrow-up-right"></i> +6.0%</span></td>
+                      <td><span class="badge-ran badge-success">#1</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+                <!-- Pagination footer -->
+                <div class="rs-footer">
+                  <div class="rs-info" id="market-info">Showing 1–10 of 10</div>
+                  <div class="rs-pages" id="market-pages"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Recommendations -->
+      <div class="mb-2">
+        <h5 class="fw-700" style="font-size:1rem;"><i class="bi bi-stars me-2 text-primary-ran"></i>AI Recommendations</h5>
+        <p class="text-muted-ran" style="font-size:.83rem;">Based on competitor pricing and your sales patterns for June 2026</p>
+      </div>
+      <div class="row g-3 mb-4">
+        <div class="col-12 col-md-4">
+          <div class="reco-card reco-green">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <div style="width:36px;height:36px;background:#dcfce7;border-radius:var(--ran-radius-sm);display:flex;align-items:center;justify-content:center;"><i class="bi bi-tag-fill" style="color:#059669;font-size:1rem;"></i></div>
+              <div class="fw-700" style="font-size:.9rem;">Raise AC Prices by 8%</div>
+            </div>
+            <p style="font-size:.82rem;color:var(--ran-text-muted);margin-bottom:1rem;">Competitors in your area increased AC prices by 10–15% due to forex pressure. Your prices are currently the lowest — you can capture more margin without losing customers.</p>
+            <button class="btn-ran btn-ran-primary btn-ran-sm" onclick="RANToast('Opening Price Board for ACs...','info')"><i class="bi bi-tag me-1"></i>Update AC Prices</button>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="reco-card reco-blue">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <div style="width:36px;height:36px;background:#dbeafe;border-radius:var(--ran-radius-sm);display:flex;align-items:center;justify-content:center;"><i class="bi bi-box-seam-fill" style="color:#1d4ed8;font-size:1rem;"></i></div>
+              <div class="fw-700" style="font-size:.9rem;">Restock Standing Fans Urgently</div>
+            </div>
+            <p style="font-size:.82rem;color:var(--ran-text-muted);margin-bottom:1rem;">Fan demand is up 45% year-on-year as summer approaches. You currently have only 4 on display. Competitors have 20–30 units. Order now to avoid stockout.</p>
+            <button class="btn-ran btn-ran-outline btn-ran-sm" onclick="RANToast('Opening New Order form...','info')"><i class="bi bi-truck me-1"></i>Create Fan Order</button>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="reco-card reco-orange">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <div style="width:36px;height:36px;background:#ffedd5;border-radius:var(--ran-radius-sm);display:flex;align-items:center;justify-content:center;"><i class="bi bi-graph-down-arrow" style="color:#c2410c;font-size:1rem;"></i></div>
+              <div class="fw-700" style="font-size:.9rem;">Dead Stock: LG AC 1.5HP</div>
+            </div>
+            <p style="font-size:.82rem;color:var(--ran-text-muted);margin-bottom:1rem;">LG AC 1.5HP has 0 sales in 18 days, tying up ₦840,000 in capital. Competitors are offering 5% bundles with fans. Consider a combo promotion to move stock.</p>
+            <button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="RANToast('Viewing dead stock details...','info')"><i class="bi bi-bar-chart me-1"></i>View Analysis</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Price Comparison Table -->
+      <div class="ran-card mb-4" style="overflow:hidden; min-width:0;">
+        <div class="ran-card-header">
+          <h6><i class="bi bi-currency-exchange me-2 text-primary-ran"></i>Price Comparison — Your Store vs Market</h6>
+          <span class="text-muted-ran" style="font-size:.8rem;">Data sourced from 12 nearby competitors</span>
+        </div>
+        <div class="table-responsive">
+          <div style="min-width:700px;">
+            <!-- Search toolbar -->
+            <div class="rs-toolbar">
+              <div class="rs-search">
+                <i class="bi bi-search"></i>
+                <input type="text" id="price-comp-search-input" placeholder="Search comparison…" autocomplete="off" />
+              </div>
+              <div id="price-comp-count" class="rs-count">Showing <span id="price-comp-showing">0</span> of <span id="price-comp-total">0</span> entries</div>
+            </div>
+            <table class="rs-table" id="price-comp-table">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Market Low</th>
+                  <th>Market High</th>
+                  <th>Your Price</th>
+                  <th>Position</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="fw-600">Samsung 43" Full HD TV</td>
+                  <td>₦178,000</td>
+                  <td>₦210,000</td>
+                  <td class="fw-700 text-primary-ran">₦185,000</td>
+                  <td><span class="badge-ran badge-success">Competitive</span></td>
+                </tr>
+                <tr>
+                  <td class="fw-600">Samsung 65" 4K TV</td>
+                  <td>₦498,000</td>
+                  <td>₦560,000</td>
+                  <td class="fw-700 text-primary-ran">₦520,000</td>
+                  <td><span class="badge-ran badge-success">Mid-range</span></td>
+                </tr>
+                <tr>
+                  <td class="fw-600">LG Fridge 360L</td>
+                  <td>₦305,000</td>
+                  <td>₦345,000</td>
+                  <td class="fw-700 text-primary-ran">₦320,000</td>
+                  <td><span class="badge-ran badge-success">Competitive</span></td>
+                </tr>
+                <tr>
+                  <td class="fw-600">Haier 1.5HP Split AC</td>
+                  <td>₦290,000</td>
+                  <td>₦330,000</td>
+                  <td class="fw-700" style="color:#059669;">₦275,000</td>
+                  <td><span class="badge-ran badge-info">Below Market — raise by 8%</span></td>
+                </tr>
+                <tr>
+                  <td class="fw-600">Binatone Blender 2L</td>
+                  <td>₦11,000</td>
+                  <td>₦15,000</td>
+                  <td class="fw-700 text-primary-ran">₦12,500</td>
+                  <td><span class="badge-ran badge-success">Competitive</span></td>
+                </tr>
+                <tr>
+                  <td class="fw-600">Qasa Rechargeable Fan</td>
+                  <td>₦15,000</td>
+                  <td>₦21,000</td>
+                  <td class="fw-700 text-primary-ran">₦17,000</td>
+                  <td><span class="badge-ran badge-success">Competitive</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <!-- Pagination footer -->
+            <div class="rs-footer">
+              <div class="rs-info" id="price-comp-info">Showing 1–10 of 10</div>
+              <div class="rs-pages" id="price-comp-pages"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WhatsApp Delivery Card -->
+      <div class="whatsapp-card">
+        <div class="row align-items-center g-3">
+          <div class="col-12 col-md-8">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <i class="bi bi-whatsapp" style="font-size:2rem;"></i>
+              <div>
+                <div class="fw-700" style="font-size:1rem;">WhatsApp Market Reports</div>
+                <div style="font-size:.83rem;opacity:.9;">Receive your weekly market intelligence summary, price alerts, and AI recommendations directly on WhatsApp every Monday morning.</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-4 text-md-end">
+            <button class="btn-ran btn-ran-sm" style="background:#fff;color:#128c7e;font-weight:700;" onclick="RANToast('WhatsApp delivery configured for +234 802 345 6789','success')">
+              <i class="bi bi-whatsapp me-1"></i>Enable WhatsApp Delivery
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../../assets/js/ran.js"></script>
+<script>
+  // Market Intelligence local search and pagination IIFE
+  (function () {
+    const PER_PAGE = 10;
+
+    function setupTable(tableId, searchInputId, infoId, pagesId, showingId, totalId) {
+      const table = document.getElementById(tableId);
+      if (!table) return;
+      const tbody = table.querySelector('tbody');
+      const input = document.getElementById(searchInputId);
+      const info = document.getElementById(infoId);
+      const pages = document.getElementById(pagesId);
+      const showingEl = document.getElementById(showingId);
+      const totalEl = document.getElementById(totalId);
+
+      let allRows = [], filtered = [], page = 1;
+
+      function render() {
+        const total = filtered.length;
+        const totalPages = Math.max(1, Math.ceil(total / PER_PAGE));
+        page = Math.min(page, totalPages);
+        const lo = (page - 1) * PER_PAGE, hi = Math.min(lo + PER_PAGE, total);
+
+        allRows.forEach(r => r.style.display = 'none');
+
+        if (total === 0) {
+          if (!tbody.querySelector('.rs-empty-row')) {
+            const e = document.createElement('tr');
+            e.className = 'rs-empty-row';
+            const colCount = table.querySelectorAll('thead th').length;
+            e.innerHTML = `<td colspan="${colCount}" class="rs-empty">No matching records found.</td>`;
+            tbody.appendChild(e);
+          }
+        } else {
+          tbody.querySelector('.rs-empty-row')?.remove();
+          filtered.slice(lo, hi).forEach(r => r.style.display = '');
+        }
+
+        if (showingEl) showingEl.textContent = hi - lo;
+        if (totalEl) totalEl.textContent = total;
+        if (info) info.textContent = total ? `Showing ${lo + 1}–${hi} of ${total}` : 'No results';
+
+        if (pages) {
+          pages.innerHTML = '';
+          const btn = (lbl, p, dis, active) => {
+            const b = document.createElement('button');
+            b.innerHTML = lbl; b.disabled = dis;
+            if (active) b.classList.add('on');
+            b.addEventListener('click', () => { page = p; render(); });
+            pages.appendChild(b);
+          };
+
+          btn('‹', page - 1, page === 1, false);
+
+          let lo2 = Math.max(1, page - 2), hi2 = Math.min(totalPages, lo2 + 4);
+          if (hi2 - lo2 < 4) lo2 = Math.max(1, hi2 - 4);
+          for (let i = lo2; i <= hi2; i++) btn(i, i, false, i === page);
+
+          btn('›', page + 1, page === totalPages, false);
+        }
+      }
+
+      allRows = Array.from(tbody.querySelectorAll('tr'));
+      filtered = [...allRows];
+
+      if (input) {
+        input.addEventListener('input', function () {
+          const q = this.value.toLowerCase().trim();
+          filtered = q ? allRows.filter(r => r.textContent.toLowerCase().includes(q)) : [...allRows];
+          page = 1;
+          render();
+        });
+      }
+
+      render();
+    }
+
+    setupTable('market-table', 'market-search-input', 'market-info', 'market-pages', 'market-showing', 'market-total');
+    setupTable('price-comp-table', 'price-comp-search-input', 'price-comp-info', 'price-comp-pages', 'price-comp-showing', 'price-comp-total');
+  })();
+</script>
+</body>
+</html>

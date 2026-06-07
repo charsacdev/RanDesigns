@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Partners — RAN Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <link href="../assets/css/ran.css" rel="stylesheet"/>
+  <link href="../assets/css/admin.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="ran-layout admin-layout">
+  <aside class="ran-sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="bi bi-shield-fill-check"></i></div>
+      <div class="brand-text">RAN Admin <small>Platform Management</small></div>
+    </div>
+    <div class="sidebar-role" style="background:rgba(96,165,250,.15);color:#93c5fd;">Super Admin</div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Overview</div>
+      <a href="dashboard.html" class="sidebar-link"><i class="bi bi-speedometer2"></i> Dashboard</a>
+      <div class="sidebar-section-label">Management</div>
+      <a href="businesses.html" class="sidebar-link"><i class="bi bi-building"></i> Businesses <span class="badge-nav">1,248</span></a>
+      <a href="partners.html" class="sidebar-link active"><i class="bi bi-people"></i> Partners <span class="badge-nav">412</span></a>
+      <div class="sidebar-section-label">Revenue</div>
+      <a href="subscriptions.html" class="sidebar-link"><i class="bi bi-credit-card"></i> Subscriptions</a>
+      <div class="sidebar-section-label">Insights</div>
+      <a href="analytics.html" class="sidebar-link"><i class="bi bi-graph-up-arrow"></i> Analytics</a>
+      <div class="sidebar-section-label">System</div>
+      <a href="settings.html" class="sidebar-link"><i class="bi bi-gear"></i> Settings</a>
+      <a href="login.html" class="sidebar-link"><i class="bi bi-box-arrow-right"></i> Sign Out</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="avatar" style="background:rgba(96,165,250,.2);">SA</div>
+        <div class="user-info">
+          <div class="user-name">Super Admin</div>
+          <div class="user-role">admin@ran.ng</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="ran-overlay"></div>
+
+  <div class="ran-main">
+    <header class="ran-header">
+      <button class="header-toggle"><i class="bi bi-list"></i></button>
+      <h1 class="header-title ms-2">Partners</h1>
+      <div class="header-actions ms-auto">
+        <button class="header-btn me-2" title="Refresh" onclick="window.location.reload()"><i class="bi bi-arrow-clockwise"></i></button>
+        <div class="header-avatar" style="background:#1e3a5f;">SA</div>
+        <span class="fw-semibold d-none d-sm-inline" style="font-size: .85rem; color: var(--ran-text);">Super Admin</span>
+      </div>
+    </header>
+
+    <main class="ran-content">
+
+      <!-- Page Header -->
+      <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-4">
+        <div>
+          <h2 style="font-size:1.35rem;margin-bottom:.2rem;">Growth Partners Directory</h2>
+          <p class="text-muted mb-0" style="font-size:.82rem;">Onboard, train, and review field partners managing localized merchant adoption</p>
+        </div>
+        <div class="d-flex gap-2">
+          <button class="btn-ran btn-ran-outline btn-ran-sm" onclick="RANToast('CSV export started.','success')">
+            <i class="bi bi-download me-1"></i>Export
+          </button>
+          <button class="btn-ran btn-ran-sm btn-ran-primary px-3" data-bs-toggle="modal" data-bs-target="#onboardPartnerModal">
+            <i class="bi bi-person-plus-fill me-1"></i>Onboard Partner
+          </button>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="row g-3 mb-4">
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="stat-card">
+            <div class="stat-icon blue"><i class="bi bi-people-fill"></i></div>
+            <div class="stat-label">Total Partners</div>
+            <div class="stat-value" id="statTotalPartners">412</div>
+            <div class="stat-change up"><i class="bi bi-patch-check-fill"></i> Certified advisors</div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="stat-card">
+            <div class="stat-icon green"><i class="bi bi-shop"></i></div>
+            <div class="stat-label">Active Advisors</div>
+            <div class="stat-value" id="statActivePartners">284</div>
+            <div class="stat-change up"><i class="bi bi-arrow-up-short"></i> Managing merchants</div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="stat-card">
+            <div class="stat-icon purple"><i class="bi bi-mortarboard-fill"></i></div>
+            <div class="stat-label">Trainees</div>
+            <div class="stat-value" id="statTrainees">98</div>
+            <div class="stat-change up"><i class="bi bi-clock"></i> In certification</div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="stat-card">
+            <div class="stat-icon teal"><i class="bi bi-cash-coin"></i></div>
+            <div class="stat-label">Total Payouts</div>
+            <div class="stat-value" id="statTotalCommissions">₦4.2M</div>
+            <div class="stat-change up"><i class="bi bi-calendar-check"></i> Paid this month</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="ran-card mb-3">
+        <div class="ran-card-body">
+          <div class="filter-bar">
+            <div style="position:relative;flex:1;min-width:200px;">
+              <i class="bi bi-search" style="position:absolute;left:.75rem;top:50%;transform:translateY(-50%);color:var(--ran-text-muted);font-size:.85rem;pointer-events:none;"></i>
+              <input type="text" id="partnerSearchInput" placeholder="Search partners by name, email or phone..." style="padding-left:2.2rem;width:100%;"/>
+            </div>
+            <select id="partnerRoleSelect">
+              <option value="">All Roles</option>
+              <option value="Growth Partner">Growth Partner</option>
+              <option value="Regional Manager">Regional Manager</option>
+              <option value="Trainee Partner">Trainee Partner</option>
+            </select>
+            <select id="partnerStatusSelect">
+              <option value="">All Statuses</option>
+              <option value="Active">Active</option>
+              <option value="Trainee">Trainee</option>
+              <option value="Suspended">Suspended</option>
+            </select>
+            <select id="partnerPerformanceSelect">
+              <option value="">All Performers</option>
+              <option value="top">Top Performers (15+ Shops)</option>
+              <option value="regular">Regular Performers</option>
+            </select>
+            <select id="partnerStateSelect" onchange="populateLgas(this.value, 'partnerLgaSelect')">
+              <option value="">All States</option>
+              <option value="Lagos">Lagos</option>
+              <option value="Abuja">Abuja FCT</option>
+              <option value="Kano">Kano</option>
+              <option value="Rivers">Rivers</option>
+              <option value="Oyo">Oyo</option>
+              <option value="Enugu">Enugu</option>
+              <option value="Abia">Abia</option>
+              <option value="Delta">Delta</option>
+              <option value="Kaduna">Kaduna</option>
+            </select>
+            <select id="partnerLgaSelect">
+              <option value="">All LGAs</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Partners Table -->
+      <div class="ran-card" style="overflow:hidden; min-width:0;">
+        <div class="table-responsive">
+          <div style="min-width:950px;">
+            <table id="partners-table" class="rs-table w-100">
+              <thead>
+                <tr>
+                  <th>Partner</th>
+                  <th>Location</th>
+                  <th>Businesses</th>
+                  <th>Total Revenue</th>
+                  <th>Split Rate</th>
+                  <th>Advisor Earnings</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="partners-tbody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <!-- Pagination Footer -->
+        <div class="ran-card-footer d-flex align-items-center justify-content-between flex-wrap gap-2" id="partnerPaginationFooter">
+          <div style="font-size:.78rem;color:var(--ran-text-muted);" id="partnerPaginationInfo">Showing 1 to 10 of 10 entries</div>
+          <div class="d-flex gap-1" id="partnerPaginationBtns"></div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- Onboard Partner Modal -->
+<div class="modal fade" id="onboardPartnerModal" tabindex="-1" aria-labelledby="onboardPartnerModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="onboardPartnerModalLabel"><i class="bi bi-person-plus-fill me-2 text-primary"></i>Onboard Certified Partner</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form id="onboardPartnerForm">
+        <div class="modal-body">
+          <div class="row g-3">
+            <!-- Section 1: Basic Information -->
+            <div class="col-12">
+              <span class="text-uppercase text-xs fw-bold tracking-wider text-muted" style="font-size: 0.68rem; letter-spacing: 0.5px;"><i class="bi bi-person-circle me-1 text-primary"></i>Personal Details</span>
+              <hr class="mt-1 mb-2" style="border-top: 1px solid var(--ran-border); opacity: 0.4;"/>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Partner Full Name</label>
+              <input type="text" id="newPartnerName" class="form-control" placeholder="e.g. John Obinna" required/>
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label">Email Address</label>
+              <input type="email" id="newPartnerEmail" class="form-control" placeholder="john.o@ran.ng" required/>
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label">Mobile Phone</label>
+              <input type="tel" id="newPartnerPhone" class="form-control" placeholder="e.g. +234 803 123 4567" required/>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Assigned Role</label>
+              <select id="newPartnerRole" class="form-select" required>
+                <option value="Growth Partner" selected>Growth Partner</option>
+                <option value="Regional Manager">Regional Manager</option>
+                <option value="Trainee Partner">Trainee Partner</option>
+              </select>
+            </div>
+
+            <!-- Section 2: Territory Assignment -->
+            <div class="col-12 mt-3">
+              <span class="text-uppercase text-xs fw-bold tracking-wider text-muted" style="font-size: 0.68rem; letter-spacing: 0.5px;"><i class="bi bi-geo-alt-fill me-1 text-primary"></i>Territory Assignment</span>
+              <hr class="mt-1 mb-2" style="border-top: 1px solid var(--ran-border); opacity: 0.4;"/>
+            </div>
+            <div class="col-6">
+              <label class="form-label">Assigned State</label>
+              <select id="newPartnerState" class="form-select" required onchange="populateLgas(this.value, 'newPartnerLga')">
+                <option value="" disabled selected>Select State</option>
+                <option value="Lagos">Lagos</option>
+                <option value="Abuja">Abuja FCT</option>
+                <option value="Kano">Kano</option>
+                <option value="Rivers">Rivers</option>
+                <option value="Oyo">Oyo</option>
+              </select>
+            </div>
+            <div class="col-6">
+              <label class="form-label">Assigned LGA</label>
+              <select id="newPartnerLga" class="form-select" required>
+                <option value="" disabled selected>Select LGA</option>
+              </select>
+            </div>
+
+            <!-- Section 3: Payout Details -->
+            <div class="col-12 mt-3">
+              <span class="text-uppercase text-xs fw-bold tracking-wider text-muted" style="font-size: 0.68rem; letter-spacing: 0.5px;"><i class="bi bi-bank me-1 text-primary"></i>Payout Bank Parameters</span>
+              <hr class="mt-1 mb-2" style="border-top: 1px solid var(--ran-border); opacity: 0.4;"/>
+            </div>
+            <div class="col-6">
+              <label class="form-label">Bank Name</label>
+              <select id="newPartnerBank" class="form-select" required>
+                <option value="GTBank">GTBank</option>
+                <option value="Zenith Bank">Zenith Bank</option>
+                <option value="Access Bank">Access Bank</option>
+                <option value="UBA">UBA</option>
+                <option value="Kuda Bank">Kuda Bank</option>
+                <option value="OPay">OPay</option>
+              </select>
+            </div>
+            <div class="col-6">
+              <label class="form-label">NUBAN Account Number</label>
+              <input type="text" id="newPartnerAccount" class="form-control" placeholder="10 digits" maxlength="10" required/>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-ran btn-ran-ghost" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn-ran btn-ran-primary"><i class="bi bi-check-circle me-1"></i>Complete Onboarding</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Partner Detail View Modal -->
+<div class="modal fade" id="viewPartnerModal" tabindex="-1" aria-labelledby="viewPartnerModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="viewPartnerModalLabel"><i class="bi bi-people-fill me-2" style="color:#10b981;"></i>Partner Profile Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-3">
+          <div class="col-12 col-md-4">
+            <div class="ran-card text-center h-100">
+              <div class="ran-card-body p-3">
+                <div class="user-avatar-sm mx-auto mb-3" style="width:64px;height:64px;font-size:1.4rem;background:#10b981;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;" id="modalAvatar">CO</div>
+                <h6 style="margin-bottom:.15rem;" id="modalName">Chukwuemeka Obi</h6>
+                <div style="font-size:.75rem;color:var(--ran-text-muted);margin-bottom:.75rem;" id="modalEmail">c.obi@ran.ng</div>
+                <span class="badge-ran badge-success" style="font-size:.72rem;" id="modalRole">Growth Partner</span>
+                <hr class="ran-divider"/>
+                <div class="d-flex justify-content-between mb-2"><span style="font-size:.78rem;color:var(--ran-text-muted);">Territory</span><strong style="font-size:.78rem;" id="modalLocation">Ikeja, Lagos</strong></div>
+                <div class="d-flex justify-content-between mb-2"><span style="font-size:.78rem;color:var(--ran-text-muted);">Joined Date</span><strong style="font-size:.78rem;" id="modalJoined">Jan 2026</strong></div>
+                <div class="d-flex justify-content-between"><span style="font-size:.78rem;color:var(--ran-text-muted);">Status</span><span class="badge-ran badge-success" id="modalStatus">Active</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-8">
+            <!-- Rearranged Financial Overview Card -->
+            <div class="ran-card mb-3">
+              <div class="ran-card-body p-3">
+                <h6 class="mb-3" style="font-size:.85rem;font-weight:700;"><i class="bi bi-wallet2 me-1 text-primary"></i>Financial & Payout Settings</h6>
+                <div class="row g-3">
+                  <!-- Row of 4 Stats Columns -->
+                  <div class="col-6 col-sm-3 text-center border-end">
+                    <div style="font-size:.68rem;color:var(--ran-text-muted);">Shops</div>
+                    <strong style="font-size:1rem;color:var(--ran-dark);" id="modalShopsCount">24</strong>
+                  </div>
+                  <div class="col-6 col-sm-3 text-center border-end">
+                    <div style="font-size:.68rem;color:var(--ran-text-muted);">Total Revenue</div>
+                    <strong style="font-size:1rem;color:var(--ran-primary);" id="modalTotalRevenue">₦316,667</strong>
+                  </div>
+                  <div class="col-6 col-sm-3 text-center border-end">
+                    <div style="font-size:.68rem;color:var(--ran-text-muted);">Split Rate</div>
+                    <strong style="font-size:1rem;color:#d97706;" id="modalSplitRate">30%</strong>
+                  </div>
+                  <div class="col-6 col-sm-3 text-center">
+                    <div style="font-size:.68rem;color:var(--ran-text-muted);">Monthly Earnings</div>
+                    <strong style="font-size:1rem;color:#10b981;" id="modalCommission">₦95,000</strong>
+                  </div>
+                  
+                  <!-- Payout Bank Settings Bottom Card -->
+                  <div class="col-12 mt-3 pt-2 border-top">
+                    <div class="row g-2">
+                      <div class="col-md-4">
+                        <div style="font-size:.7rem;color:var(--ran-text-muted);">Payout Bank</div>
+                        <strong style="font-size:.78rem;" id="modalBank">GTBank (0123456789)</strong>
+                      </div>
+                      <div class="col-md-4">
+                        <div style="font-size:.7rem;color:var(--ran-text-muted);">Account Name</div>
+                        <strong style="font-size:.78rem;" id="modalAccountName">Chukwuemeka Obi</strong>
+                      </div>
+                      <div class="col-md-4">
+                        <div style="font-size:.7rem;color:var(--ran-text-muted);">Mobile Phone</div>
+                        <strong style="font-size:.78rem;" id="modalPhone">+234 803 712 9841</strong>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Merchant Roster under Partner with Search and Pagination -->
+            <div class="ran-card">
+              <div class="ran-card-header d-flex align-items-center justify-content-between p-2">
+                <h6 class="mb-0" style="font-size:.82rem;font-weight:700;"><i class="bi bi-shop me-1 text-success"></i>Onboarded Shops in Territory</h6>
+                <div style="width: 160px;">
+                  <input type="text" id="modalShopSearch" placeholder="Search shops..." class="form-control form-control-sm" style="font-size:.72rem; padding:.2rem .4rem; border-radius:6px;"/>
+                </div>
+              </div>
+              <div class="table-responsive" style="max-height:180px; overflow-y:auto;">
+                <table class="table table-sm style-table mb-0" style="font-size:.78rem;">
+                  <thead>
+                    <tr>
+                      <th>Shop Name</th>
+                      <th>Category</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="modalMerchantRoster">
+                    <!-- Javascript loaded -->
+                  </tbody>
+                </table>
+              </div>
+              <!-- Small pagination footer inside modal card -->
+              <div class="d-flex align-items-center justify-content-between p-2 border-top" style="background:rgba(0,0,0,0.01);">
+                <div style="font-size:.7rem;color:var(--ran-text-muted);" id="modalShopPageInfo">Showing 1 to 3 of 3 entries</div>
+                <div class="d-flex gap-1" id="modalShopPageBtns">
+                  <!-- pagination buttons generated dynamically -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-ran btn-ran-warning btn-ran-sm text-dark" id="modalPromoteBtn"><i class="bi bi-award-fill me-1"></i>Promote Advisor</button>
+        <button type="button" class="btn-ran btn-ran-danger btn-ran-sm" id="modalSuspendBtn">Suspend Partner</button>
+        <button type="button" class="btn-ran btn-ran-ghost" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Promote Partner Modal -->
+<div class="modal fade" id="promotePartnerModal" tabindex="-1" aria-labelledby="promotePartnerModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header" style="background:rgba(245,158,11,0.05);">
+        <h5 class="modal-title" id="promotePartnerModalLabel"><i class="bi bi-award-fill me-2 text-warning"></i>Promote Partner &amp; Adjust Split</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form id="promotePartnerForm">
+        <div class="modal-body">
+          <input type="hidden" id="promotePartnerId"/>
+          <div class="mb-3">
+            <label class="form-label">Partner Name</label>
+            <input type="text" id="promotePartnerName" class="form-control" readonly style="background:#f8fafc;"/>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Current Role</label>
+            <input type="text" id="promoteCurrentRole" class="form-control" readonly style="background:#f8fafc;"/>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">New Target Role</label>
+            <select id="promoteNewRole" class="form-select" required>
+              <option value="Growth Partner">Growth Partner</option>
+              <option value="Regional Manager">Regional Manager</option>
+              <option value="Trainee Partner">Trainee Partner</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Earning Split Rate (%)</label>
+            <input type="number" id="promoteNewSplit" min="0" max="100" class="form-control" placeholder="e.g. 30" required/>
+            <div class="form-text">Standard split is 30% of monthly merchant subscription revenue.</div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-ran btn-ran-ghost" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn-ran btn-ran-primary" style="background:#d97706; border-color:#d97706;"><i class="bi bi-check-circle me-1"></i>Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Suspend Partner Confirmation Modal -->
+<div class="modal fade" id="suspendConfirmModal" tabindex="-1" aria-labelledby="suspendConfirmModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" style="max-width: 400px;">
+    <div class="modal-content">
+      <div class="modal-header" style="background:rgba(239,68,68,0.05);">
+        <h5 class="modal-title text-danger" id="suspendConfirmModalLabel"><i class="bi bi-exclamation-triangle-fill me-2"></i>Confirm Suspension</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body text-center py-4">
+        <input type="hidden" id="suspendConfirmPartnerId"/>
+        <p class="mb-3" style="font-size: .88rem; line-height: 1.5;">
+          Are you sure you want to suspend <strong id="suspendConfirmPartnerName">Partner</strong>?<br>
+          <span class="text-danger" style="font-size: .78rem;"><i class="bi bi-info-circle me-1"></i>This will temporarily block their portal access and freeze commission payouts.</span>
+        </p>
+      </div>
+      <div class="modal-footer justify-content-center">
+        <button type="button" class="btn-ran btn-ran-ghost btn-ran-sm px-3" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn-ran btn-ran-danger btn-ran-sm px-3" id="suspendConfirmBtn">Suspend Partner</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/ran.js"></script>
+<script>
+(function() {
+  const lgasByState = {
+    'Lagos': ['Ikeja', 'Alimosho', 'Surulere', 'Eti-Osa', 'Kosofe', 'Mushin', 'Ojo', 'Apapa'],
+    'Abuja': ['AMAC', 'Bwari', 'Gwagwalada', 'Kuje'],
+    'Kano': ['Nassarawa', 'Fagge', 'Gwale', 'Kano Municipal'],
+    'Rivers': ['Port Harcourt', 'Obio-Akpor', 'Eleme'],
+    'Oyo': ['Ibadan North', 'Ibadan South', 'Akinyele'],
+    'Enugu': ['Enugu North', 'Enugu South', 'Nsukka'],
+    'Abia': ['Aba North', 'Aba South', 'Umuahia North'],
+    'Delta': ['Warri South', 'Oshimili North', 'Uvwie'],
+    'Kaduna': ['Kaduna North', 'Kaduna South', 'Chikun']
+  };
+
+  window.populateLgas = function(state, selectId) {
+    const lgaSelect = document.getElementById(selectId);
+    lgaSelect.innerHTML = '<option value="" disabled selected>Select LGA</option>';
+    if (state && lgasByState[state]) {
+      lgasByState[state].forEach(lga => {
+        const opt = document.createElement('option');
+        opt.value = lga;
+        opt.textContent = lga;
+        lgaSelect.appendChild(opt);
+      });
+    }
+  };
+
+  // Mock data representing Certified Partners
+  const partners = [
+    { id: 1, name: 'Chukwuemeka Obi', email: 'c.obi@ran.ng', role: 'Growth Partner', state: 'Lagos', lga: 'Ikeja', onboarded: 24, commission: 95000, splitRate: 30, totalRevenue: 316667, status: 'Active', phone: '+234 803 712 9841', bank: 'GTBank', account: '0123456789', joined: 'Jan 2026', color: '#1e3a5f', avatarText: 'CO', shops: [
+      { name: 'Ikeja Electronics Hub', category: 'Electronics', paid: true },
+      { name: 'Obinna Provisions Shop', category: 'Provisions', paid: true },
+      { name: 'Konga Retail Point', category: 'Retail', paid: false },
+      { name: 'Alaba Wholesale Hub', category: 'Wholesale', paid: true },
+      { name: 'Surulere Boutique', category: 'Apparel', paid: true },
+      { name: 'Ikeja Gas Station', category: 'Services', paid: false }
+    ] },
+    { id: 2, name: 'Chioma Nwosu', email: 'chioma@ran.ng', role: 'Growth Partner', state: 'Lagos', lga: 'Surulere', onboarded: 18, commission: 54000, splitRate: 30, totalRevenue: 180000, status: 'Active', phone: '+234 816 234 5678', bank: 'Zenith Bank', account: '2019483751', joined: 'Feb 2026', color: '#059669', avatarText: 'CN', shops: [
+      { name: 'Mama Chioma Provisions', category: 'Provisions', paid: true },
+      { name: 'Surulere Boutique', category: 'Apparel', paid: true },
+      { name: 'Chioma Hair Salon', category: 'Services', paid: false },
+      { name: 'Surulere Food Mart', category: 'Provisions', paid: true }
+    ] },
+    { id: 3, name: 'Ade Michael Okafor', email: 'ade.m@ran.ng', role: 'Regional Manager', state: 'Lagos', lga: 'Eti-Osa', onboarded: 52, commission: 250000, splitRate: 35, totalRevenue: 714286, status: 'Active', phone: '+234 803 456 7890', bank: 'Access Bank', account: '1029384756', joined: 'Jan 2026', color: '#7c3aed', avatarText: 'AM', joined: 'Jan 2026', shops: [
+      { name: 'Lekki Event Rentals', category: 'Services', paid: true },
+      { name: 'Ade Michael Ventures', category: 'Provisions', paid: true },
+      { name: 'Victoria Island Salon', category: 'Services', paid: true },
+      { name: 'Lekki Pharmacy', category: 'Pharmacy', paid: false },
+      { name: 'Lagos Wholesale Hub', category: 'Wholesale', paid: true }
+    ] },
+    { id: 4, name: 'Fatima Al-Hassan', email: 'fatima@ran.ng', role: 'Growth Partner', state: 'Abuja', lga: 'AMAC', onboarded: 15, commission: 32000, splitRate: 30, totalRevenue: 106667, status: 'Active', phone: '+234 813 901 2345', bank: 'UBA', account: '2039483742', joined: 'Apr 2026', color: '#db2777', avatarText: 'FA', shops: [
+      { name: 'Wuse Beauty Studio', category: 'Services', paid: true },
+      { name: 'Abuja Skincare Studio', category: 'Pharmacy', paid: false },
+      { name: 'Garki Mini Mart', category: 'Provisions', paid: true }
+    ] },
+    { id: 5, name: 'Musa Garba', email: 'musa.g@ran.ng', role: 'Trainee Partner', state: 'Abuja', lga: 'Bwari', onboarded: 3, commission: 8000, splitRate: 25, totalRevenue: 32000, status: 'Trainee', phone: '+234 701 234 5678', bank: 'Kuda Bank', account: '3029482741', joined: 'May 2026', color: '#0369a1', avatarText: 'MG', shops: [
+      { name: 'Bwari Provisions Kiosk', category: 'Provisions', paid: true }
+    ] },
+    { id: 6, name: 'Tonye Briggs', email: 'tonye@ran.ng', role: 'Growth Partner', state: 'Rivers', lga: 'Port Harcourt', onboarded: 29, commission: 72000, splitRate: 30, totalRevenue: 240000, status: 'Active', phone: '+234 809 345 6789', bank: 'OPay', account: '7029483721', joined: 'Feb 2026', color: '#d97706', avatarText: 'TB', shops: [
+      { name: 'PH Fuel Mart', category: 'Retail', paid: true },
+      { name: 'Briggs Supermarket', category: 'Provisions', paid: true }
+    ] },
+    { id: 7, name: 'Yemi Badmus', email: 'yemi.b@ran.ng', role: 'Growth Partner', state: 'Lagos', lga: 'Alimosho', onboarded: 41, commission: 110000, splitRate: 30, totalRevenue: 366667, status: 'Active', phone: '+234 818 456 7891', bank: 'GTBank', account: '0239483726', joined: 'Jan 2026', color: '#be185d', avatarText: 'YB', shops: [
+      { name: 'Alimosho Provision Store', category: 'Provisions', paid: true }
+    ] },
+    { id: 8, name: 'Ngozi Suleiman', email: 'ngozi.s@ran.ng', role: 'Growth Partner', state: 'Enugu', lga: 'Enugu North', onboarded: 8, commission: 18000, splitRate: 30, totalRevenue: 60000, status: 'Suspended', phone: '+234 703 567 8902', bank: 'Zenith Bank', account: '1029384732', joined: 'Mar 2026', color: '#1d4ed8', avatarText: 'NS', shops: [
+      { name: 'Enugu Book World', category: 'Retail', paid: false }
+    ] }
+  ];
+
+  let activePartnerId = null;
+  let currentPage = 1;
+  const itemsPerPage = 5;
+
+  // Selectors
+  const searchInput = document.getElementById('partnerSearchInput');
+  const roleSelect = document.getElementById('partnerRoleSelect');
+  const statusSelect = document.getElementById('partnerStatusSelect');
+  const performanceSelect = document.getElementById('partnerPerformanceSelect');
+  const stateSelect = document.getElementById('partnerStateSelect');
+  const lgaSelect = document.getElementById('partnerLgaSelect');
+
+  const statTotal = document.getElementById('statTotalPartners');
+  const statActive = document.getElementById('statActivePartners');
+  const statTrainees = document.getElementById('statTrainees');
+
+  function filterAndRender() {
+    const query = searchInput.value.toLowerCase().trim();
+    const roleVal = roleSelect.value;
+    const statusVal = statusSelect.value;
+    const performanceVal = performanceSelect.value;
+    const stateVal = stateSelect.value;
+    const lgaVal = lgaSelect.value;
+
+    const filtered = partners.filter(p => {
+      const matchesSearch = !query || 
+                            p.name.toLowerCase().includes(query) || 
+                            p.email.toLowerCase().includes(query) ||
+                            p.phone.includes(query);
+      const matchesRole = !roleVal || p.role === roleVal;
+      const matchesStatus = !statusVal || p.status === statusVal;
+      const matchesState = !stateVal || p.state === stateVal;
+      const matchesLga = !lgaVal || p.lga === lgaVal;
+      
+      let matchesPerformance = true;
+      if (performanceVal === 'top') {
+        matchesPerformance = p.onboarded >= 15;
+      } else if (performanceVal === 'regular') {
+        matchesPerformance = p.onboarded < 15;
+      }
+
+      return matchesSearch && matchesRole && matchesStatus && matchesState && matchesLga && matchesPerformance;
+    });
+
+    updateMetrics(filtered);
+
+    // Pagination Calculation
+    const totalPages = Math.ceil(filtered.length / itemsPerPage);
+    if (currentPage > totalPages) currentPage = totalPages;
+    if (currentPage < 1) currentPage = 1;
+
+    const start = (currentPage - 1) * itemsPerPage;
+    const end = start + itemsPerPage;
+    const pageItems = filtered.slice(start, end);
+
+    renderTable(pageItems);
+    renderPagination(filtered.length, totalPages);
+  }
+
+  function updateMetrics(items) {
+    statTotal.textContent = items.length;
+    statActive.textContent = items.filter(p => p.status === 'Active').length;
+    statTrainees.textContent = items.filter(p => p.status === 'Trainee').length;
+  }
+
+  function renderTable(items) {
+    const tbody = document.getElementById('partners-tbody');
+    tbody.innerHTML = '';
+
+    if (items.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="8" class="text-center py-4 text-muted">No partners found matching filters.</td></tr>';
+      return;
+    }
+
+    items.forEach(p => {
+      const roleBadge = p.role === 'Regional Manager' ? `<span class="badge-ran badge-purple" style="font-size:.7rem;">Manager</span>` :
+                        p.role === 'Growth Partner' ? `<span class="badge-ran badge-success" style="font-size:.7rem;">Advisor</span>` :
+                        `<span class="badge-ran badge-info" style="font-size:.7rem;">Trainee</span>`;
+
+      const statusBadge = p.status === 'Active' ? `<span class="badge-ran badge-success">Active</span>` :
+                          p.status === 'Trainee' ? `<span class="badge-ran badge-info">Trainee</span>` :
+                          `<span class="badge-ran badge-danger">Suspended</span>`;
+
+      const topBadge = p.onboarded >= 15 ? `<span class="badge-ran badge-warning text-dark ms-1" style="font-size:.62rem; font-weight:700;"><i class="bi bi-star-fill text-warning me-1"></i>Top</span>` : '';
+
+      const actionBtn = p.status === 'Suspended' ?
+        `<button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="toggleStatus(${p.id})" title="Restore"><i class="bi bi-arrow-clockwise"></i></button>` :
+        `<button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="toggleStatus(${p.id})" title="Suspend"><i class="bi bi-slash-circle"></i></button>`;
+
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>
+          <div class="d-flex align-items-center gap-2">
+            <div class="user-avatar-sm" style="background:${p.color};">${p.avatarText}</div>
+            <div>
+              <div class="d-flex align-items-center">
+                <span style="font-weight:600;white-space:nowrap;">${p.name}</span>
+                ${topBadge}
+              </div>
+              <div style="font-size:.72rem;color:var(--ran-text-muted);">${p.email}</div>
+            </div>
+          </div>
+        </td>
+        <td>${p.lga}, ${p.state}</td>
+        <td><span class="badge-ran badge-info" style="font-size:.75rem;">${p.onboarded} Shops</span></td>
+        <td class="fw-bold text-dark">₦${Math.round(p.totalRevenue).toLocaleString()}</td>
+        <td class="fw-semibold text-muted">${p.splitRate}%</td>
+        <td class="fw-bold text-success">₦${p.commission.toLocaleString()}</td>
+        <td>${statusBadge}</td>
+        <td>
+          <div class="d-flex gap-1">
+            <button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="viewDetails(${p.id})" title="View Details"><i class="bi bi-eye"></i></button>
+            <button class="btn-ran btn-ran-ghost btn-ran-sm text-warning" onclick="openPromoteModal(${p.id})" title="Promote"><i class="bi bi-award"></i></button>
+            ${actionBtn}
+          </div>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function renderPagination(totalCount, totalPages) {
+    const infoDiv = document.getElementById('partnerPaginationInfo');
+    const btnsDiv = document.getElementById('partnerPaginationBtns');
+    btnsDiv.innerHTML = '';
+
+    if (totalCount === 0) {
+      infoDiv.textContent = "Showing 0 to 0 of 0 entries";
+      return;
+    }
+
+    const start = (currentPage - 1) * itemsPerPage;
+    const end = Math.min(start + itemsPerPage, totalCount);
+    infoDiv.textContent = `Showing ${start + 1} to ${end} of ${totalCount} entries`;
+
+    // Previous button
+    const prevBtn = document.createElement('button');
+    prevBtn.className = `btn-ran btn-ran-ghost btn-ran-sm px-2 py-1 ${currentPage === 1 ? 'disabled' : ''}`;
+    prevBtn.innerHTML = '<i class="bi bi-chevron-left"></i>';
+    prevBtn.style.minWidth = '32px';
+    if (currentPage > 1) {
+      prevBtn.onclick = () => {
+        currentPage--;
+        filterAndRender();
+      };
+    }
+    btnsDiv.appendChild(prevBtn);
+
+    // Page numbers
+    for (let i = 1; i <= totalPages; i++) {
+      const pageBtn = document.createElement('button');
+      pageBtn.className = `btn-ran btn-ran-sm px-3 py-1 ${currentPage === i ? 'btn-ran-primary text-white' : 'btn-ran-ghost'}`;
+      pageBtn.textContent = i;
+      pageBtn.style.minWidth = '32px';
+      pageBtn.onclick = () => {
+        currentPage = i;
+        filterAndRender();
+      };
+      btnsDiv.appendChild(pageBtn);
+    }
+
+    // Next button
+    const nextBtn = document.createElement('button');
+    nextBtn.className = `btn-ran btn-ran-ghost btn-ran-sm px-2 py-1 ${currentPage === totalPages ? 'disabled' : ''}`;
+    nextBtn.innerHTML = '<i class="bi bi-chevron-right"></i>';
+    nextBtn.style.minWidth = '32px';
+    if (currentPage < totalPages) {
+      nextBtn.onclick = () => {
+        currentPage++;
+        filterAndRender();
+      };
+    }
+    btnsDiv.appendChild(nextBtn);
+  }
+
+  let modalShopCurrentPage = 1;
+  let modalShopSearchQuery = "";
+  const itemsPerModalPage = 3;
+
+  function renderModalShops(p) {
+    const rosterBody = document.getElementById('modalMerchantRoster');
+    rosterBody.innerHTML = '';
+    
+    const query = modalShopSearchQuery.toLowerCase().trim();
+    const filteredShops = p.shops.filter(s => 
+      s.name.toLowerCase().includes(query) || 
+      s.category.toLowerCase().includes(query)
+    );
+    
+    const totalCount = filteredShops.length;
+    const totalPages = Math.ceil(totalCount / itemsPerModalPage);
+    
+    if (modalShopCurrentPage > totalPages) modalShopCurrentPage = totalPages;
+    if (modalShopCurrentPage < 1) modalShopCurrentPage = 1;
+    
+    const start = (modalShopCurrentPage - 1) * itemsPerModalPage;
+    const end = Math.min(start + itemsPerModalPage, totalCount);
+    
+    // Update footer info text
+    const infoDiv = document.getElementById('modalShopPageInfo');
+    if (totalCount === 0) {
+      infoDiv.textContent = "Showing 0 to 0 of 0 entries";
+      rosterBody.innerHTML = '<tr><td colspan="3" class="text-center py-3 text-muted">No shops found matching search.</td></tr>';
+      document.getElementById('modalShopPageBtns').innerHTML = '';
+      return;
+    }
+    
+    infoDiv.textContent = `Showing ${start + 1} to ${end} of ${totalCount} entries`;
+    
+    // Slice and render
+    const pageShops = filteredShops.slice(start, end);
+    pageShops.forEach(s => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><strong>${s.name}</strong></td>
+        <td>${s.category}</td>
+        <td>${s.paid ? '<span class="badge-ran badge-success" style="font-size:.65rem;">Paid</span>' : '<span class="badge-ran badge-warning" style="font-size:.65rem;">Unpaid</span>'}</td>
+      `;
+      rosterBody.appendChild(tr);
+    });
+    
+    // Render mini pagination buttons
+    const btnsDiv = document.getElementById('modalShopPageBtns');
+    btnsDiv.innerHTML = '';
+    
+    // Previous button
+    const prevBtn = document.createElement('button');
+    prevBtn.className = `btn-ran btn-ran-ghost btn-ran-sm px-2 py-0 ${modalShopCurrentPage === 1 ? 'disabled' : ''}`;
+    prevBtn.innerHTML = '<i class="bi bi-chevron-left" style="font-size:.7rem;"></i>';
+    if (modalShopCurrentPage > 1) {
+      prevBtn.onclick = () => {
+        modalShopCurrentPage--;
+        renderModalShops(p);
+      };
+    }
+    btnsDiv.appendChild(prevBtn);
+    
+    // Next button
+    const nextBtn = document.createElement('button');
+    nextBtn.className = `btn-ran btn-ran-ghost btn-ran-sm px-2 py-0 ${modalShopCurrentPage === totalPages ? 'disabled' : ''}`;
+    nextBtn.innerHTML = '<i class="bi bi-chevron-right" style="font-size:.7rem;"></i>';
+    if (modalShopCurrentPage < totalPages) {
+      nextBtn.onclick = () => {
+        modalShopCurrentPage++;
+        renderModalShops(p);
+      };
+    }
+    btnsDiv.appendChild(nextBtn);
+  }
+
+  window.viewDetails = function(id) {
+    const p = partners.find(x => x.id === id);
+    if (!p) return;
+
+    activePartnerId = id;
+    modalShopCurrentPage = 1;
+    modalShopSearchQuery = "";
+    document.getElementById('modalShopSearch').value = "";
+
+    document.getElementById('modalAvatar').textContent = p.avatarText;
+    document.getElementById('modalAvatar').style.background = p.color;
+    document.getElementById('modalName').textContent = p.name;
+    document.getElementById('modalEmail').textContent = p.email;
+    document.getElementById('modalRole').textContent = p.role;
+    document.getElementById('modalLocation').textContent = `${p.lga}, ${p.state}`;
+    document.getElementById('modalJoined').textContent = p.joined;
+    
+    const statusSpan = document.getElementById('modalStatus');
+    statusSpan.textContent = p.status;
+    statusSpan.className = `badge-ran ${p.status === 'Active' ? 'badge-success' : p.status === 'Trainee' ? 'badge-info' : 'badge-danger'}`;
+
+    document.getElementById('modalBank').textContent = `${p.bank} (${p.account})`;
+    document.getElementById('modalAccountName').textContent = p.name;
+    document.getElementById('modalShopsCount').textContent = `${p.onboarded}`;
+    document.getElementById('modalTotalRevenue').textContent = `₦${Math.round(p.totalRevenue).toLocaleString()}`;
+    document.getElementById('modalSplitRate').textContent = `${p.splitRate}%`;
+    document.getElementById('modalCommission').textContent = `₦${p.commission.toLocaleString()}`;
+    document.getElementById('modalPhone').textContent = p.phone;
+
+    // Load and paginated/search shops
+    renderModalShops(p);
+
+    // Bind search event directly
+    document.getElementById('modalShopSearch').oninput = function() {
+      modalShopSearchQuery = this.value;
+      modalShopCurrentPage = 1;
+      renderModalShops(p);
+    };
+
+    const suspendBtn = document.getElementById('modalSuspendBtn');
+    if (p.status === 'Suspended') {
+      suspendBtn.textContent = 'Activate Partner';
+      suspendBtn.className = 'btn-ran btn-ran-primary btn-ran-sm';
+    } else {
+      suspendBtn.textContent = 'Suspend Partner';
+      suspendBtn.className = 'btn-ran btn-ran-danger btn-ran-sm';
+    }
+
+    const modal = bootstrap.Modal.getOrCreateInstance(document.getElementById('viewPartnerModal'));
+    modal.show();
+  };
+
+  // Promote Button Trigger from View Modal
+  document.getElementById('modalPromoteBtn').onclick = function() {
+    if (activePartnerId !== null) {
+      // Hide detail modal
+      bootstrap.Modal.getOrCreateInstance(document.getElementById('viewPartnerModal')).hide();
+      
+      // Delay slightly to allow backdrop animation transition
+      setTimeout(() => {
+        openPromoteModal(activePartnerId);
+      }, 350);
+    }
+  };
+
+  // Open Promotion form
+  window.openPromoteModal = function(id) {
+    const p = partners.find(x => x.id === id);
+    if (!p) return;
+
+    document.getElementById('promotePartnerId').value = p.id;
+    document.getElementById('promotePartnerName').value = p.name;
+    document.getElementById('promoteCurrentRole').value = p.role;
+    document.getElementById('promoteNewRole').value = p.role;
+    document.getElementById('promoteNewSplit').value = p.splitRate;
+
+    const modal = bootstrap.Modal.getOrCreateInstance(document.getElementById('promotePartnerModal'));
+    modal.show();
+  };
+
+  // Submit Promotion Form
+  document.getElementById('promotePartnerForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const id = parseInt(document.getElementById('promotePartnerId').value);
+    const newRole = document.getElementById('promoteNewRole').value;
+    const newSplit = parseInt(document.getElementById('promoteNewSplit').value);
+
+    const p = partners.find(x => x.id === id);
+    if (p) {
+      const oldRole = p.role;
+      p.role = newRole;
+      p.splitRate = newSplit;
+      
+      // If promoted from trainee to Growth/Manager, activate status
+      if (oldRole === 'Trainee Partner' && newRole !== 'Trainee Partner') {
+        p.status = 'Active';
+      }
+      
+      // Recalculate monthly commission based on new split rate
+      if (p.totalRevenue > 0) {
+        p.commission = Math.round(p.totalRevenue * (newSplit / 100));
+      }
+
+      RANToast(`${p.name} promoted to ${newRole} (${newSplit}% split)!`, 'success', 'Partner Promoted');
+      filterAndRender();
+    }
+
+    bootstrap.Modal.getOrCreateInstance(document.getElementById('promotePartnerModal')).hide();
+  });
+
+  window.toggleStatus = function(id) {
+    const p = partners.find(x => x.id === id);
+    if (!p) return;
+
+    if (p.status === 'Suspended') {
+      p.status = 'Active';
+      RANToast(`${p.name} activated.`, 'success');
+      filterAndRender();
+      bootstrap.Modal.getOrCreateInstance(document.getElementById('viewPartnerModal')).hide();
+    } else {
+      // Open suspend confirmation modal
+      // Hide details modal if open
+      bootstrap.Modal.getOrCreateInstance(document.getElementById('viewPartnerModal')).hide();
+
+      document.getElementById('suspendConfirmPartnerId').value = p.id;
+      document.getElementById('suspendConfirmPartnerName').textContent = p.name;
+
+      setTimeout(() => {
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('suspendConfirmModal')).show();
+      }, 350);
+    }
+  };
+
+  document.getElementById('modalSuspendBtn').onclick = function() {
+    if (activePartnerId !== null) {
+      window.toggleStatus(activePartnerId);
+    }
+  };
+
+  // Suspend Payout Confirmation Button Trigger
+  document.getElementById('suspendConfirmBtn').onclick = function() {
+    const id = parseInt(document.getElementById('suspendConfirmPartnerId').value);
+    const p = partners.find(x => x.id === id);
+    if (p) {
+      p.status = 'Suspended';
+      RANToast(`${p.name} suspended.`, 'warning');
+      filterAndRender();
+    }
+    bootstrap.Modal.getOrCreateInstance(document.getElementById('suspendConfirmModal')).hide();
+  };
+
+  // Onboard form submit
+  document.getElementById('onboardPartnerForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('newPartnerName').value;
+    const email = document.getElementById('newPartnerEmail').value;
+    const phone = document.getElementById('newPartnerPhone').value;
+    const role = document.getElementById('newPartnerRole').value;
+    const state = document.getElementById('newPartnerState').value;
+    const lga = document.getElementById('newPartnerLga').value;
+    const bank = document.getElementById('newPartnerBank').value;
+    const account = document.getElementById('newPartnerAccount').value;
+
+    const initials = name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+
+    const newPartner = {
+      id: partners.length + 1,
+      name: name,
+      email: email,
+      role: role,
+      state: state,
+      lga: lga,
+      onboarded: 0,
+      commission: 0,
+      splitRate: 30,
+      totalRevenue: 0,
+      status: 'Trainee',
+      phone: phone,
+      bank: bank,
+      account: account,
+      joined: 'Jun 2026',
+      color: '#10b981',
+      avatarText: initials,
+      shops: []
+    };
+
+    partners.push(newPartner);
+    RANToast(`${name} onboarded successfully! Status set to Trainee.`, 'success');
+    filterAndRender();
+    this.reset();
+    bootstrap.Modal.getOrCreateInstance(document.getElementById('onboardPartnerModal')).hide();
+  });
+
+  // Event Listeners
+  function handleFilterChange() {
+    currentPage = 1;
+    filterAndRender();
+  }
+
+  searchInput.addEventListener('input', handleFilterChange);
+  roleSelect.addEventListener('change', handleFilterChange);
+  statusSelect.addEventListener('change', handleFilterChange);
+  performanceSelect.addEventListener('change', handleFilterChange);
+  stateSelect.addEventListener('change', () => {
+    populateLgas(stateSelect.value, 'partnerLgaSelect');
+    handleFilterChange();
+  });
+  lgaSelect.addEventListener('change', handleFilterChange);
+
+  filterAndRender();
+})();
+</script>
+</body>
+</html>

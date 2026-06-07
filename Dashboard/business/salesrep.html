@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sales Rep — RAN</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <link href="../../assets/css/ran.css" rel="stylesheet"/>
+  <link href="../../assets/css/business.css" rel="stylesheet"/>
+  
+</head>
+<body>
+<div class="ran-layout">
+
+  <!-- ═══ SIDEBAR ═══ -->
+  <aside class="ran-sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="bi bi-grid-fill"></i></div>
+      <div class="brand-text">Record Am Now <small>Business Suite</small></div>
+    </div>
+    <div class="sidebar-role">Sales Rep</div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Sales</div>
+      <a href="salesrep.html" class="sidebar-link active"><i class="bi bi-bar-chart-line"></i> Stock &amp; Sales</a>
+      <a href="price-lookup.html" class="sidebar-link"><i class="bi bi-tags"></i> Price Check</a>
+      <div class="sidebar-section-label">Account</div>
+      <a href="profile.html" class="sidebar-link"><i class="bi bi-person-circle"></i> Profile</a>
+      <a href="../../auth/login.html" class="sidebar-link"><i class="bi bi-box-arrow-right"></i> Sign Out</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="avatar">TF</div>
+        <div class="user-info">
+          <div class="user-name">Tunde Fashola</div>
+          <div class="user-role">Sales Rep</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="ran-overlay"></div>
+
+  <!-- ═══ MAIN ═══ -->
+  <div class="ran-main">
+    <header class="ran-header">
+      <button class="header-toggle"><i class="bi bi-list"></i></button>
+      <h1 class="header-title">Stock &amp; Sales</h1>
+      <div class="header-actions ms-auto">
+        
+        <div class="header-avatar">TF</div>
+      </div>
+    </header>
+
+    <main class="ran-content">
+
+      <!-- Page Header -->
+      <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-4">
+        <div>
+          <h1 class="mb-1">Stock &amp; Sales</h1>
+          <p class="text-muted-ran mb-0" style="font-size:.85rem;">Your performance and live stock — updated in real time</p>
+        </div>
+      </div>
+
+      <!-- ── My Stats: col-12 col-sm-6 col-lg-3 = 2-per-row mobile, 4 on desktop ── -->
+      <div class="row g-3 mb-4">
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="stat-card">
+            <div class="stat-icon green"><i class="bi bi-cash"></i></div>
+            <div class="stat-label">Today Sales</div>
+            <div class="stat-value">₦95K</div>
+            <div class="stat-change up"><i class="bi bi-arrow-up-short"></i> 1 sale recorded</div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="stat-card">
+            <div class="stat-icon blue"><i class="bi bi-receipt-cutoff"></i></div>
+            <div class="stat-label">Transactions</div>
+            <div class="stat-value">3</div>
+            <div class="stat-change up"><i class="bi bi-arrow-up-short"></i> Today</div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="stat-card">
+            <div class="stat-icon teal"><i class="bi bi-graph-up-arrow"></i></div>
+            <div class="stat-label">Month Total</div>
+            <div class="stat-value">₦1.4M</div>
+            <div class="stat-change up"><i class="bi bi-arrow-up-short"></i> +18% vs last month</div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="stat-card">
+            <div class="stat-icon purple"><i class="bi bi-trophy"></i></div>
+            <div class="stat-label">Team Rank</div>
+            <div class="stat-value">#2</div>
+            <div class="stat-change up"><i class="bi bi-star-fill"></i> Out of 3 reps</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Available Stock Now ── -->
+      <div class="mb-2">
+        <h2 class="fw-700 mb-1" style="font-size:1.15rem;">Available Stock Right Now</h2>
+        <p class="text-muted-ran mb-3" style="font-size:.84rem;">
+          <i class="bi bi-broadcast me-1 text-success"></i>
+          Check here before quoting a customer — updated in real time
+        </p>
+      </div>
+
+      <div class="ran-card mb-4">
+        <div class="ran-card-body p-0">
+          <table class="ran-table w-100" id="stock-avail-table" data-paginate="true">
+            <thead>
+              <tr>
+                <th>Product Name</th>
+                <th>On Display</th>
+                <th>Selling Price</th>
+                <th>Can Sell?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-600">Samsung 43" TV</td>
+                <td>2</td>
+                <td class="fw-700" style="color:var(--ran-primary);">₦195,000</td>
+                <td><span class="badge-ran badge-success">Yes</span></td>
+              </tr>
+              <tr>
+                <td class="fw-600">LG Fridge 350L</td>
+                <td>3</td>
+                <td class="fw-700" style="color:var(--ran-primary);">₦320,000</td>
+                <td><span class="badge-ran badge-success">Yes</span></td>
+              </tr>
+              <tr>
+                <td class="fw-600">Haier AC 1.5HP</td>
+                <td>1</td>
+                <td class="fw-700" style="color:var(--ran-primary);">₦280,000</td>
+                <td><span class="badge-ran badge-success">Yes</span></td>
+              </tr>
+              <tr>
+                <td class="fw-600">Sony 32" TV</td>
+                <td>6</td>
+                <td class="fw-700" style="color:var(--ran-primary);">₦95,000</td>
+                <td><span class="badge-ran badge-success">Yes</span></td>
+              </tr>
+              <tr>
+                <td class="fw-600">Nexus Blender Pro</td>
+                <td>8</td>
+                <td class="fw-700" style="color:var(--ran-primary);">₦35,000</td>
+                <td><span class="badge-ran badge-success">Yes</span></td>
+              </tr>
+              <tr>
+                <td class="fw-600">Samsung Fridge 500L</td>
+                <td>1</td>
+                <td class="fw-700" style="color:var(--ran-primary);">₦450,000</td>
+                <td><span class="badge-ran badge-success">Yes</span></td>
+              </tr>
+              <tr>
+                <td class="fw-600">LG AC 1.5HP</td>
+                <td>0</td>
+                <td class="fw-700" style="color:var(--ran-text-muted);">₦260,000</td>
+                <td><span class="badge-ran badge-danger">No</span></td>
+              </tr>
+              <tr>
+                <td class="fw-600">Hisense 55" TV</td>
+                <td>0</td>
+                <td class="fw-700" style="color:var(--ran-text-muted);">₦380,000</td>
+                <td><span class="badge-ran badge-danger">No</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ── Record a Sale (Collapsible) ── -->
+      <div class="mb-4">
+        <button class="record-sale-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#recordSaleCollapse" aria-expanded="false" aria-controls="recordSaleCollapse">
+          <span><i class="bi bi-plus-circle me-2"></i>Record a Sale</span>
+          <i class="bi bi-chevron-down chevron"></i>
+        </button>
+        <div class="collapse" id="recordSaleCollapse">
+          <div class="record-sale-body">
+            <p class="text-muted-ran mb-3" style="font-size:.83rem;">Search for a product, add it to the cart, then submit the sale to your manager for approval.</p>
+
+            <!-- Product Search -->
+            <div class="row g-3 mb-3">
+              <div class="col-12 col-sm-6">
+                <label class="form-label-ran" for="saleSearch">Search Product</label>
+                <div class="input-icon-wrap">
+                  <i class="bi bi-search input-icon"></i>
+                  <input type="text" class="form-control-ran" id="saleSearch" placeholder="Type product name..."/>
+                </div>
+              </div>
+              <div class="col-12 col-sm-6">
+                <label class="form-label-ran" for="saleCustomer">Customer Name <span class="text-muted-ran fw-400">(optional)</span></label>
+                <input type="text" class="form-control-ran" id="saleCustomer" placeholder="e.g. Mrs. Adaeze Obi"/>
+              </div>
+            </div>
+
+            <!-- Quick add buttons -->
+            <div class="d-flex flex-wrap gap-2 mb-3">
+              <button class="btn-ran btn-ran-outline btn-ran-sm" onclick="addSaleItem('Samsung 43&quot; TV', 195000)"><i class="bi bi-plus"></i> Samsung 43" TV</button>
+              <button class="btn-ran btn-ran-outline btn-ran-sm" onclick="addSaleItem('LG Fridge 350L', 320000)"><i class="bi bi-plus"></i> LG Fridge</button>
+              <button class="btn-ran btn-ran-outline btn-ran-sm" onclick="addSaleItem('Haier AC 1.5HP', 280000)"><i class="bi bi-plus"></i> Haier AC</button>
+              <button class="btn-ran btn-ran-outline btn-ran-sm" onclick="addSaleItem('Sony 32&quot; TV', 95000)"><i class="bi bi-plus"></i> Sony 32" TV</button>
+              <button class="btn-ran btn-ran-outline btn-ran-sm" onclick="addSaleItem('Nexus Blender', 35000)"><i class="bi bi-plus"></i> Nexus Blender</button>
+            </div>
+
+            <!-- Mini Cart -->
+            <div id="sale-cart-items" class="mb-3" style="min-height:60px;">
+              <div class="text-muted-ran text-center py-3" style="font-size:.82rem;">
+                <i class="bi bi-cart3 d-block mb-1" style="font-size:1.5rem;"></i>No items added yet
+              </div>
+            </div>
+
+            <!-- Total + Submit -->
+            <div class="d-flex justify-content-between align-items-center py-2 border-top mb-3">
+              <span class="fw-700" style="font-size:.9rem;">Total</span>
+              <span class="fw-800" style="font-size:1.2rem;color:var(--ran-primary);" id="sale-cart-total">₦0</span>
+            </div>
+
+            <button class="btn-ran btn-ran-primary btn-ran-lg btn-ran-full" onclick="submitSaleRecord()">
+              <i class="bi bi-send-check"></i> Submit Sale Record
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div><!-- /ran-layout -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../../assets/js/ran.js"></script>
+<script>
+  let saleItems = [];
+
+  function addSaleItem(name, price) {
+    const ex = saleItems.find(i => i.name === name);
+    if (ex) { ex.qty++; }
+    else { saleItems.push({ name, price, qty: 1 }); }
+    renderSaleCart();
+    RANToast(name + ' added', 'success');
+  }
+
+  function removeSaleItem(idx) {
+    saleItems.splice(idx, 1);
+    renderSaleCart();
+  }
+
+  function renderSaleCart() {
+    const container = document.getElementById('sale-cart-items');
+    const totalEl = document.getElementById('sale-cart-total');
+    if (!saleItems.length) {
+      container.innerHTML = '<div class="text-muted-ran text-center py-3" style="font-size:.82rem;"><i class="bi bi-cart3 d-block mb-1" style="font-size:1.5rem;"></i>No items added yet</div>';
+      if (totalEl) totalEl.textContent = '₦0';
+      return;
+    }
+    container.innerHTML = saleItems.map((item, i) => `
+      <div class="sale-product-item">
+        <div>
+          <div class="sale-product-name">${item.name}</div>
+          <div style="font-size:.72rem;color:var(--ran-text-muted);">₦${Number(item.price).toLocaleString('en-NG')} × ${item.qty}</div>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <span class="sale-product-price">₦${Number(item.price * item.qty).toLocaleString('en-NG')}</span>
+          <button onclick="removeSaleItem(${i})" style="background:none;border:none;color:var(--ran-danger);cursor:pointer;padding:.2rem;"><i class="bi bi-x-circle"></i></button>
+        </div>
+      </div>
+    `).join('');
+    const grand = saleItems.reduce((s, i) => s + i.price * i.qty, 0);
+    if (totalEl) totalEl.textContent = '₦' + Number(grand).toLocaleString('en-NG');
+  }
+
+  function submitSaleRecord() {
+    if (!saleItems.length) { RANToast('Add at least one item to record a sale.', 'warning'); return; }
+    saleItems = [];
+    renderSaleCart();
+    // Close collapse
+    const collapseEl = document.getElementById('recordSaleCollapse');
+    if (collapseEl) bootstrap.Collapse.getInstance(collapseEl)?.hide();
+    RANToast('Sale submitted for approval!', 'success');
+  }
+</script>
+</body>
+</html>

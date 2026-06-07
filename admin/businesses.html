@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Businesses — RAN Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <link href="../assets/css/ran.css" rel="stylesheet"/>
+  <link href="../assets/css/admin.css" rel="stylesheet"/>
+  
+</head>
+<body>
+<div class="ran-layout admin-layout">
+  <aside class="ran-sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="bi bi-shield-fill-check"></i></div>
+      <div class="brand-text">RAN Admin <small>Platform Management</small></div>
+    </div>
+    <div class="sidebar-role" style="background:rgba(96,165,250,.15);color:#93c5fd;">Super Admin</div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Overview</div>
+      <a href="dashboard.html" class="sidebar-link"><i class="bi bi-speedometer2"></i> Dashboard</a>
+      <div class="sidebar-section-label">Management</div>
+      <a href="businesses.html" class="sidebar-link active"><i class="bi bi-building"></i> Businesses <span class="badge-nav">1,248</span></a>
+      <a href="partners.html" class="sidebar-link"><i class="bi bi-people"></i> Partners <span class="badge-nav">412</span></a>
+      <div class="sidebar-section-label">Revenue</div>
+      <a href="subscriptions.html" class="sidebar-link"><i class="bi bi-credit-card"></i> Subscriptions</a>
+      <div class="sidebar-section-label">Insights</div>
+      <a href="analytics.html" class="sidebar-link"><i class="bi bi-graph-up-arrow"></i> Analytics</a>
+      <div class="sidebar-section-label">System</div>
+      <a href="settings.html" class="sidebar-link"><i class="bi bi-gear"></i> Settings</a>
+      <a href="login.html" class="sidebar-link"><i class="bi bi-box-arrow-right"></i> Sign Out</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="avatar" style="background:rgba(96,165,250,.2);">SA</div>
+        <div class="user-info">
+          <div class="user-name">Super Admin</div>
+          <div class="user-role">admin@ran.ng</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="ran-overlay"></div>
+
+  <div class="ran-main">
+    <header class="ran-header">
+      <button class="header-toggle"><i class="bi bi-list"></i></button>
+      <h1 class="header-title ms-2">Businesses</h1>
+      <div class="header-actions ms-auto">
+        <button class="header-btn me-2" title="Refresh" onclick="window.location.reload()"><i class="bi bi-arrow-clockwise"></i></button>
+        <div class="header-avatar" style="background:#1e3a5f;">SA</div>
+        <span class="fw-semibold d-none d-sm-inline" style="font-size: .85rem; color: var(--ran-text);">Super Admin</span>
+      </div>
+    </header>
+
+    <main class="ran-content">
+
+      <!-- Page Header -->
+      <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-4">
+        <div>
+          <h2 style="font-size:1.3rem;margin-bottom:.2rem;">All Businesses</h2>
+          <p class="text-muted mb-0" style="font-size:.82rem;">Manage all registered businesses on the RAN platform</p>
+        </div>
+        <button class="btn-ran btn-ran-ghost" onclick="RANToast('CSV export started.','success')">
+          <i class="bi bi-download me-1"></i>Export CSV
+        </button>
+      </div>
+
+      <!-- Stats -->
+      <div class="row g-3 mb-4">
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="stat-card">
+            <div class="stat-icon blue"><i class="bi bi-building"></i></div>
+            <div class="stat-label">Total Businesses</div>
+            <div class="stat-value" id="statTotalBusinesses">1,248</div>
+            <div class="stat-change up"><i class="bi bi-arrow-up-short"></i>Active listings</div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="stat-card">
+            <div class="stat-icon green"><i class="bi bi-person-workspace"></i></div>
+            <div class="stat-label">Solo Mode</div>
+            <div class="stat-value" id="statSoloMode">401</div>
+            <div class="stat-change up"><i class="bi bi-arrow-up-short"></i>Single operator</div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="stat-card">
+            <div class="stat-icon purple"><i class="bi bi-briefcase"></i></div>
+            <div class="stat-label">Business Mode</div>
+            <div class="stat-value" id="statBusinessMode">847</div>
+            <div class="stat-change up"><i class="bi bi-arrow-up-short"></i>Multi-user teams</div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="stat-card">
+            <div class="stat-icon orange"><i class="bi bi-stars"></i></div>
+            <div class="stat-label">Pro Subscribers</div>
+            <div class="stat-value" id="statProSubscribers">894</div>
+            <div class="stat-change up"><i class="bi bi-arrow-up-short"></i>Paid conversions</div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="stat-card">
+            <div class="stat-icon red"><i class="bi bi-slash-circle"></i></div>
+            <div class="stat-label">Suspended</div>
+            <div class="stat-value" id="statSuspended">12</div>
+            <div class="stat-change down" id="statSuspendedSub"><i class="bi bi-arrow-down-short"></i>Access revoked</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="ran-card mb-3">
+        <div class="ran-card-body">
+          <div class="filter-bar">
+            <div style="position:relative;flex:1;min-width:200px;">
+              <i class="bi bi-search" style="position:absolute;left:.75rem;top:50%;transform:translateY(-50%);color:var(--ran-text-muted);font-size:.85rem;pointer-events:none;"></i>
+              <input type="text" id="bizSearchInput" placeholder="Search businesses..." style="padding-left:2.2rem;width:100%;"/>
+            </div>
+            <select id="bizPlanSelect">
+              <option value="">All Plans</option>
+              <option value="Free">Free</option>
+              <option value="Pro">Pro</option>
+              <option value="Business">Business</option>
+              <option value="Enterprise">Enterprise</option>
+            </select>
+            <select id="bizModeSelect">
+              <option value="">All Modes</option>
+              <option value="Solo">Solo</option>
+              <option value="Business">Business</option>
+            </select>
+            <select id="bizStateSelect">
+              <option value="">All States</option>
+              <option value="Lagos">Lagos</option>
+              <option value="Abuja">Abuja FCT</option>
+              <option value="Kano">Kano</option>
+              <option value="Rivers">Rivers</option>
+              <option value="Oyo">Oyo</option>
+              <option value="Enugu">Enugu</option>
+              <option value="Abia">Abia</option>
+              <option value="Delta">Delta</option>
+              <option value="Kaduna">Kaduna</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Businesses Table -->
+      <div class="ran-card" style="overflow:hidden; min-width:0;">
+        <div class="table-responsive">
+          <div style="min-width:700px;">
+            <table id="businesses-table" class="rs-table w-100">
+              <thead>
+                <tr>
+                  <th>Business</th>
+                  <th>Owner</th>
+                  <th>Mode</th>
+                  <th>Plan</th>
+                  <th>Location</th>
+                  <th>Staff</th>
+                  <th>Revenue</th>
+                  <th>Joined</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="businesses-tbody">
+                <!-- Javascript populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <!-- Pagination Footer -->
+        <div class="ran-card-footer d-flex align-items-center justify-content-between flex-wrap gap-2" id="tablePaginationFooter">
+          <div style="font-size:.78rem;color:var(--ran-text-muted);" id="paginationInfo">Showing 1 to 10 of 10 entries</div>
+          <div class="d-flex gap-1" id="paginationBtns">
+            <!-- Buttons dynamically generated -->
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- View Business Modal -->
+<div class="modal fade" id="viewBizModal" tabindex="-1" aria-labelledby="viewBizModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-xl">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="viewBizModalLabel"><i class="bi bi-building me-2" style="color:#60a5fa;"></i>Business Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-3">
+          <div class="col-12 col-md-4">
+            <div class="ran-card h-100">
+              <div class="ran-card-body text-center">
+                <div class="biz-avatar mx-auto mb-3" id="modalBizAvatar" style="width:64px;height:64px;border-radius:12px;background:#1e3a5f;font-size:1.4rem;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;">IE</div>
+                <h6 id="modalBizName" style="margin-bottom:.25rem;">Ikeja Electronics Hub</h6>
+                <div id="modalBizSubtitle" style="font-size:.78rem;color:var(--ran-text-muted);margin-bottom:.75rem;">Electronics · Ikeja, Lagos</div>
+                <span class="plan-badge-pro" id="modalBizPlan" style="font-size:.78rem;">Pro Plan</span>
+                <hr class="ran-divider"/>
+                <div class="d-flex justify-content-between mb-2"><span style="font-size:.8rem;color:var(--ran-text-muted);">Mode</span><span class="badge-ran badge-purple" id="modalBizMode" style="font-size:.7rem;">Business</span></div>
+                <div class="d-flex justify-content-between mb-2"><span style="font-size:.8rem;color:var(--ran-text-muted);">Staff</span><strong id="modalBizStaff" style="font-size:.83rem;">7 members</strong></div>
+                <div class="d-flex justify-content-between mb-2"><span style="font-size:.8rem;color:var(--ran-text-muted);">Status</span><span class="badge-ran" id="modalBizStatusBadge">Active</span></div>
+                <div class="d-flex justify-content-between"><span style="font-size:.8rem;color:var(--ran-text-muted);">Joined</span><strong id="modalBizJoined" style="font-size:.83rem;">Jan 2026</strong></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-8">
+            <div class="row g-3">
+              <div class="col-6">
+                <div class="stat-card">
+                  <div class="stat-label">Total Revenue</div>
+                  <div class="stat-value" id="modalBizRevenue" style="font-size:1.2rem;">₦18.4M</div>
+                  <div class="stat-change up"><i class="bi bi-arrow-up-short"></i>+22% MoM</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="stat-card">
+                  <div class="stat-label">Transactions</div>
+                  <div class="stat-value" id="modalBizTxns" style="font-size:1.2rem;">2,841</div>
+                  <div class="stat-change up"><i class="bi bi-arrow-up-short"></i>+312 this month</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="stat-card">
+                  <div class="stat-label">Products Listed</div>
+                  <div class="stat-value" id="modalBizProducts" style="font-size:1.2rem;">487</div>
+                  <div class="stat-change up"><i class="bi bi-arrow-up-short"></i>+18 this month</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="stat-card">
+                  <div class="stat-label">Active Since</div>
+                  <div class="stat-value" id="modalBizActiveDays" style="font-size:1.2rem;">153</div>
+                  <div class="stat-change up">Days on platform</div>
+                </div>
+              </div>
+            </div>
+            <div class="ran-card mt-3">
+              <div class="ran-card-body">
+                <div class="row g-2">
+                  <div class="col-12 col-sm-6">
+                    <div style="font-size:.75rem;color:var(--ran-text-muted);">Owner</div>
+                    <div style="font-size:.84rem;font-weight:600;" id="modalBizOwner">Chukwuemeka Obi</div>
+                  </div>
+                  <div class="col-12 col-sm-6">
+                    <div style="font-size:.75rem;color:var(--ran-text-muted);">Phone</div>
+                    <div style="font-size:.84rem;font-weight:600;" id="modalBizPhone">+234 803 712 9841</div>
+                  </div>
+                  <div class="col-12 col-sm-6">
+                    <div style="font-size:.75rem;color:var(--ran-text-muted);">Email</div>
+                    <div style="font-size:.84rem;font-weight:600;" id="modalBizEmail">c.obi@ikejaelec.ng</div>
+                  </div>
+                  <div class="col-12 col-sm-6">
+                    <div style="font-size:.75rem;color:var(--ran-text-muted);">TIN</div>
+                    <div style="font-size:.84rem;font-weight:600;" id="modalBizTIN">0098127345</div>
+                  </div>
+                  <div class="col-12">
+                    <div style="font-size:.75rem;color:var(--ran-text-muted);">Address</div>
+                    <div style="font-size:.84rem;font-weight:600;" id="modalBizAddress">12 Obafemi Awolowo Way, Ikeja, Lagos</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-ran btn-ran-danger btn-ran-sm" id="modalSuspendBtn">
+          <i class="bi bi-slash-circle me-1"></i>Suspend
+        </button>
+        <button type="button" class="btn-ran btn-ran-ghost" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn-ran btn-ran-primary" onclick="RANToast('Edit option is locked for demo.','info')">
+          <i class="bi bi-pencil me-1"></i>Edit Business
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/ran.js"></script>
+<script>
+(function() {
+  // Mock Data Array for Businesses
+  const businesses = [
+    { id: 1, name: 'Ikeja Electronics Hub', category: 'Electronics', owner: 'Chukwuemeka Obi', mode: 'Business', plan: 'Pro', city: 'Ikeja, Lagos', state: 'Lagos', staff: 7, revenue: 18400000, joined: 'Jan 2026', status: 'Active', email: 'c.obi@ikejaelec.ng', phone: '+234 803 712 9841', tin: '0098127345', address: '12 Obafemi Awolowo Way, Ikeja, Lagos', txns: 2841, products: 487, activeDays: 153, color: '#1e3a5f', avatarText: 'IE' },
+    { id: 2, name: 'Mama Chioma Provisions', category: 'FMCG Retail', owner: 'Chioma Nwosu', mode: 'Solo', plan: 'Free', city: 'Aba, Abia', state: 'Abia', staff: 1, revenue: 3200000, joined: 'Feb 2026', status: 'Active', email: 'chioma@mamachioma.ng', phone: '+234 816 234 5678', tin: '0021345678', address: '45 Ariaria Market Road, Aba, Abia', txns: 541, products: 124, activeDays: 120, color: '#059669', avatarText: 'MC' },
+    { id: 3, name: 'Danmallam Tailors', category: 'Fashion', owner: 'Ibrahim Danmallam', mode: 'Solo', plan: 'Pro', city: 'Kano, Kano', state: 'Kano', staff: 2, revenue: 6700000, joined: 'Mar 2026', status: 'Active', email: 'ibrahim@danmallam.ng', phone: '+234 806 789 0123', tin: '0032456789', address: '12 Bello Road, Kano, Kano', txns: 948, products: 216, activeDays: 92, color: '#7c3aed', avatarText: 'DT' },
+    { id: 4, name: 'Sunny Agro Supplies', category: 'Agriculture', owner: 'Sunday Adeyemi', mode: 'Business', plan: 'Free', city: 'Ibadan, Oyo', state: 'Oyo', staff: 3, revenue: 5100000, joined: 'Mar 2026', status: 'Active', email: 'sunday@sunnyagro.ng', phone: '+234 803 456 7890', tin: '0043567890', address: '78 Agodi Gate, Ibadan, Oyo', txns: 780, products: 198, activeDays: 89, color: '#d97706', avatarText: 'SA' },
+    { id: 5, name: 'Abuja Skincare Studio', category: 'Health & Beauty', owner: 'Fatima Al-Hassan', mode: 'Solo', plan: 'Pro', city: 'Wuse, Abuja', state: 'Abuja', staff: 1, revenue: 4800000, joined: 'Apr 2026', status: 'Active', email: 'fatima@abujaski.ng', phone: '+234 813 901 2345', tin: '0054678901', address: '23 Aminu Kano Crescent, Wuse 2, Abuja', txns: 612, products: 154, activeDays: 68, color: '#db2777', avatarText: 'AS' },
+    { id: 6, name: 'Port Harcourt Fuel Mart', category: 'Energy / Petroleum', owner: 'Tonye Briggs', mode: 'Business', plan: 'Pro', city: 'PH, Rivers', state: 'Rivers', staff: 5, revenue: 22100000, joined: 'Apr 2026', status: 'Pending', email: 'tonye@phfuelmart.ng', phone: '+234 701 234 5678', tin: '0065789012', address: '15 Trans Amadi Layout, Port Harcourt, Rivers', txns: 3120, products: 512, activeDays: 65, color: '#0369a1', avatarText: 'PF' },
+    { id: 7, name: 'Lagos Event Rentals', category: 'Events / Services', owner: 'Adaeze Okonkwo', mode: 'Solo', plan: 'Free', city: 'Lekki, Lagos', state: 'Lagos', staff: 1, revenue: 2800000, joined: 'May 2026', status: 'Active', email: 'adaeze@lageventrentals.ng', phone: '+234 818 456 7891', tin: '0076890123', address: '89 Admiralty Way, Lekki Phase 1, Lagos', txns: 410, products: 87, activeDays: 38, color: '#0f766e', avatarText: 'LE' },
+    { id: 8, name: 'Enugu Book World', category: 'Stationery / Books', owner: 'Obiora Ezechukwu', mode: 'Business', plan: 'Pro', city: 'Enugu, Enugu', state: 'Enugu', staff: 4, revenue: 8300000, joined: 'May 2026', status: 'Active', email: 'obiora@enugubookworld.ng', phone: '+234 703 567 8902', tin: '0087901234', address: '56 Ogui Road, Enugu, Enugu', txns: 1240, products: 312, activeDays: 35, color: '#b45309', avatarText: 'EB' },
+    { id: 9, name: 'Northgate Kiosk Chain', category: 'Retail FMCG', owner: 'Musa Garba', mode: 'Business', plan: 'Pro', city: 'Kaduna, Kaduna', state: 'Kaduna', staff: 12, revenue: 31700000, joined: 'Nov 2025', status: 'Suspended', email: 'm.garba@northgate.ng', phone: '+234 811 234 5670', tin: '0098012345', address: '34 Yakubu Gowon Way, Kaduna, Kaduna', txns: 5800, products: 950, activeDays: 218, color: '#7f1d1d', avatarText: 'NK' },
+    { id: 10, name: 'Delta Motors Spare Parts', category: 'Automobile Parts', owner: 'Emeka Okafor', mode: 'Business', plan: 'Pro', city: 'Warri, Delta', state: 'Delta', staff: 6, revenue: 14500000, joined: 'Dec 2025', status: 'Active', email: 'emeka@deltamotors.ng', phone: '+234 805 678 9012', tin: '0012903847', address: '112 Effurun Roundabout, Warri, Delta', txns: 1845, products: 450, activeDays: 189, color: '#1d4ed8', avatarText: 'DM' }
+  ];
+
+  let activeBizId = null;
+  let currentPage = 1;
+  const itemsPerPage = 10;
+
+  // Cache selectors
+  const searchInput = document.getElementById('bizSearchInput');
+  const planSelect = document.getElementById('bizPlanSelect');
+  const modeSelect = document.getElementById('bizModeSelect');
+  const stateSelect = document.getElementById('bizStateSelect');
+
+  const statTotal = document.getElementById('statTotalBusinesses');
+  const statSolo = document.getElementById('statSoloMode');
+  const statBusiness = document.getElementById('statBusinessMode');
+  const statPro = document.getElementById('statProSubscribers');
+  const statSuspended = document.getElementById('statSuspended');
+
+  // Format currency helper
+  function formatNGN(val) {
+    if (val >= 1000000) return '₦' + (val / 1000000).toFixed(1) + 'M';
+    if (val >= 1000) return '₦' + (val / 1000).toFixed(0) + 'k';
+    return '₦' + val;
+  }
+
+  // Get total counts based on filtered items
+  function updateMetrics(items) {
+    // Note: To match platform totals we scale filtered counts relative to overall mock platform sizes
+    const baseTotal = 1248;
+    const baseSolo = 401;
+    const baseBusiness = 847;
+    const basePro = 894;
+    const baseSusp = 12;
+
+    const selectedState = stateSelect.value;
+    const selectedPlan = planSelect.value;
+    const selectedMode = modeSelect.value;
+
+    if (!selectedState && !selectedPlan && !selectedMode && !searchInput.value) {
+      // Default overall view
+      statTotal.textContent = baseTotal;
+      statSolo.textContent = baseSolo;
+      statBusiness.textContent = baseBusiness;
+      statPro.textContent = basePro;
+      statSuspended.textContent = baseSusp;
+      return;
+    }
+
+    // Calculate dynamic totals for the matching subset of active records
+    let totalCount = items.length;
+    let soloCount = items.filter(x => x.mode === 'Solo').length;
+    let businessCount = items.filter(x => x.mode === 'Business').length;
+    let proCount = items.filter(x => x.plan !== 'Free').length;
+    let suspCount = items.filter(x => x.status === 'Suspended').length;
+
+    // Apply scaling factor to simulate full database size
+    let factor = selectedState ? 1.5 : 5.0; // smaller scaling if filtered down by state
+    if (selectedState === 'Lagos') factor = 32.5; 
+    else if (selectedState === 'Abuja') factor = 13.4;
+    else if (selectedState === 'Kano') factor = 11.8;
+    else if (selectedState === 'Rivers') factor = 9.4;
+    else if (selectedState === 'Oyo') factor = 6.5;
+    else if (selectedState === 'Enugu') factor = 0.93; // exact scaling to match subset
+
+    statTotal.textContent = Math.round(totalCount * factor);
+    statSolo.textContent = Math.round(soloCount * factor);
+    statBusiness.textContent = Math.round(businessCount * factor);
+    statPro.textContent = Math.round(proCount * factor);
+    statSuspended.textContent = Math.round(suspCount * factor);
+  }
+
+  function filterAndRender() {
+    const query = searchInput.value.toLowerCase().trim();
+    const planVal = planSelect.value;
+    const modeVal = modeSelect.value;
+    const stateVal = stateSelect.value;
+
+    const filtered = businesses.filter(biz => {
+      // Search text matches business name, owner name, category
+      const matchesSearch = !query || 
+                            biz.name.toLowerCase().includes(query) || 
+                            biz.owner.toLowerCase().includes(query) || 
+                            biz.category.toLowerCase().includes(query);
+      
+      const matchesPlan = !planVal || biz.plan === planVal;
+      const matchesMode = !modeVal || biz.mode === modeVal;
+      const matchesState = !stateVal || biz.state === stateVal;
+
+      return matchesSearch && matchesPlan && matchesMode && matchesState;
+    });
+
+    updateMetrics(filtered);
+    renderTable(filtered);
+  }
+
+  function renderTable(items) {
+    const tbody = document.getElementById('businesses-tbody');
+    tbody.innerHTML = '';
+
+    if (items.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="10" class="text-center py-4 text-muted">No businesses found matching filters.</td></tr>';
+      updatePagination(0);
+      return;
+    }
+
+    const startIndex = (currentPage - 1) * itemsPerPage;
+    const endIndex = Math.min(startIndex + itemsPerPage, items.length);
+    const paginatedItems = items.slice(startIndex, endIndex);
+
+    paginatedItems.forEach(biz => {
+      const modeBadge = biz.mode === 'Solo' ? 
+        `<span class="badge-ran badge-info" style="font-size:.7rem;">Solo</span>` : 
+        `<span class="badge-ran badge-purple" style="font-size:.7rem;">Business</span>`;
+      
+      const planBadge = biz.plan === 'Free' ?
+        `<span class="plan-badge-free">Free</span>` :
+        `<span class="plan-badge-pro">${biz.plan}</span>`;
+
+      const statusBadge = biz.status === 'Active' ? `<span class="badge-ran badge-success">Active</span>` :
+                          biz.status === 'Pending' ? `<span class="badge-ran badge-warning">Pending</span>` :
+                          `<span class="badge-ran badge-danger">Suspended</span>`;
+
+      const actionBtn = biz.status === 'Suspended' ?
+        `<button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="toggleSuspend(${biz.id})" title="Unsuspend"><i class="bi bi-arrow-clockwise"></i></button>` :
+        `<button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="toggleSuspend(${biz.id})" title="Suspend"><i class="bi bi-slash-circle"></i></button>`;
+
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>
+          <div class="d-flex align-items-center gap-2">
+            <div class="biz-avatar" style="background:${biz.color};">${biz.avatarText}</div>
+            <div>
+              <div style="font-weight:600;white-space:nowrap;">${biz.name}</div>
+              <div style="font-size:.72rem;color:var(--ran-text-muted);">${biz.category}</div>
+            </div>
+          </div>
+        </td>
+        <td style="white-space:nowrap;">${biz.owner}</td>
+        <td>${modeBadge}</td>
+        <td>${planBadge}</td>
+        <td>${biz.city}</td>
+        <td>${biz.staff}</td>
+        <td style="white-space:nowrap;">${formatNGN(biz.revenue)}</td>
+        <td style="white-space:nowrap;">${biz.joined}</td>
+        <td>${statusBadge}</td>
+        <td>
+          <div class="d-flex gap-1">
+            <button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="viewDetails(${biz.id})" title="View"><i class="bi bi-eye"></i></button>
+            ${actionBtn}
+          </div>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    updatePagination(items.length, startIndex, endIndex);
+  }
+
+  function updatePagination(totalItems, start = 0, end = 0) {
+    const info = document.getElementById('paginationInfo');
+    const btns = document.getElementById('paginationBtns');
+    btns.innerHTML = '';
+
+    if (totalItems === 0) {
+      info.textContent = 'Showing 0 to 0 of 0 entries';
+      return;
+    }
+
+    info.textContent = `Showing ${start + 1} to ${end} of ${totalItems} entries`;
+
+    const totalPages = Math.ceil(totalItems / itemsPerPage);
+
+    // Prev btn
+    const prevBtn = document.createElement('button');
+    prevBtn.className = 'btn-ran btn-ran-ghost btn-ran-sm px-2';
+    prevBtn.innerHTML = '<i class="bi bi-chevron-left"></i>';
+    prevBtn.disabled = currentPage === 1;
+    prevBtn.onclick = () => { currentPage--; filterAndRender(); };
+    btns.appendChild(prevBtn);
+
+    // Page numbers
+    for (let i = 1; i <= totalPages; i++) {
+      const pageBtn = document.createElement('button');
+      pageBtn.className = `btn-ran btn-ran-sm px-3 ${i === currentPage ? 'btn-ran-primary' : 'btn-ran-ghost'}`;
+      pageBtn.textContent = i;
+      pageBtn.onclick = () => { currentPage = i; filterAndRender(); };
+      btns.appendChild(pageBtn);
+    }
+
+    // Next btn
+    const nextBtn = document.createElement('button');
+    nextBtn.className = 'btn-ran btn-ran-ghost btn-ran-sm px-2';
+    nextBtn.innerHTML = '<i class="bi bi-chevron-right"></i>';
+    nextBtn.disabled = currentPage === totalPages;
+    nextBtn.onclick = () => { currentPage++; filterAndRender(); };
+    btns.appendChild(nextBtn);
+  }
+
+  // Global functions exposed to window
+  window.viewDetails = function(id) {
+    const biz = businesses.find(b => b.id === id);
+    if (!biz) return;
+
+    activeBizId = id;
+    
+    document.getElementById('modalBizAvatar').textContent = biz.avatarText;
+    document.getElementById('modalBizAvatar').style.background = biz.color;
+    document.getElementById('modalBizName').textContent = biz.name;
+    document.getElementById('modalBizSubtitle').textContent = `${biz.category} · ${biz.city}`;
+    
+    const planSpan = document.getElementById('modalBizPlan');
+    planSpan.className = biz.plan === 'Free' ? 'plan-badge-free' : 'plan-badge-pro';
+    planSpan.textContent = `${biz.plan} Plan`;
+
+    const modeSpan = document.getElementById('modalBizMode');
+    modeSpan.className = biz.mode === 'Solo' ? 'badge-ran badge-info' : 'badge-ran badge-purple';
+    modeSpan.textContent = biz.mode;
+
+    document.getElementById('modalBizStaff').textContent = `${biz.staff} members`;
+    
+    const statusSpan = document.getElementById('modalBizStatusBadge');
+    statusSpan.className = `badge-ran ${biz.status === 'Active' ? 'badge-success' : biz.status === 'Pending' ? 'badge-warning' : 'badge-danger'}`;
+    statusSpan.textContent = biz.status;
+
+    document.getElementById('modalBizJoined').textContent = biz.joined;
+    document.getElementById('modalBizRevenue').textContent = formatNGN(biz.revenue);
+    document.getElementById('modalBizTxns').textContent = biz.txns.toLocaleString();
+    document.getElementById('modalBizProducts').textContent = biz.products.toLocaleString();
+    document.getElementById('modalBizActiveDays').textContent = biz.activeDays;
+
+    document.getElementById('modalBizOwner').textContent = biz.owner;
+    document.getElementById('modalBizPhone').textContent = biz.phone;
+    document.getElementById('modalBizEmail').textContent = biz.email;
+    document.getElementById('modalBizTIN').textContent = biz.tin;
+    document.getElementById('modalBizAddress').textContent = biz.address;
+
+    const suspendBtn = document.getElementById('modalSuspendBtn');
+    if (biz.status === 'Suspended') {
+      suspendBtn.innerHTML = '<i class="bi bi-arrow-clockwise me-1"></i>Unsuspend';
+      suspendBtn.className = 'btn-ran btn-ran-primary btn-ran-sm';
+    } else {
+      suspendBtn.innerHTML = '<i class="bi bi-slash-circle me-1"></i>Suspend';
+      suspendBtn.className = 'btn-ran btn-ran-danger btn-ran-sm';
+    }
+
+    const modalEl = document.getElementById('viewBizModal');
+    const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+    modal.show();
+  };
+
+  window.toggleSuspend = function(id) {
+    const biz = businesses.find(b => b.id === id);
+    if (!biz) return;
+
+    if (biz.status === 'Suspended') {
+      biz.status = 'Active';
+      RANToast(`${biz.name} has been unsuspended.`, 'success');
+    } else {
+      biz.status = 'Suspended';
+      RANToast(`${biz.name} has been suspended.`, 'warning');
+    }
+
+    filterAndRender();
+
+    // If modal is active and viewing this, refresh the modal view
+    const modalEl = document.getElementById('viewBizModal');
+    const modalInstance = bootstrap.Modal.getInstance(modalEl);
+    if (modalInstance && activeBizId === id) {
+      modalInstance.hide();
+    }
+  };
+
+  // Bind Suspend/Unsuspend button inside Modal
+  document.getElementById('modalSuspendBtn').onclick = function() {
+    if (activeBizId !== null) {
+      window.toggleSuspend(activeBizId);
+    }
+  };
+
+  // Bind event listeners
+  searchInput.addEventListener('input', () => { currentPage = 1; filterAndRender(); });
+  planSelect.addEventListener('change', () => { currentPage = 1; filterAndRender(); });
+  modeSelect.addEventListener('change', () => { currentPage = 1; filterAndRender(); });
+  stateSelect.addEventListener('change', () => { currentPage = 1; filterAndRender(); });
+
+  // Init render
+  filterAndRender();
+
+})();
+</script>
+</body>
+</html>

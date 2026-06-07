@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Add Product — RAN</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <link href="../../assets/css/ran.css" rel="stylesheet"/>
+  <link href="../../assets/css/solo.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="ran-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="ran-sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="bi bi-grid-fill"></i></div>
+      <div class="brand-text">Record Am Now <small>Solo Business</small></div>
+    </div>
+    <div class="sidebar-role">Solo Business</div>
+    <nav class="sidebar-nav">
+      <a href="index.html" class="sidebar-link"><i class="bi bi-speedometer2"></i> Dashboard</a>
+      <a href="add-product.html" class="sidebar-link active"><i class="bi bi-plus-circle"></i> Add Product</a>
+      <a href="products.html" class="sidebar-link"><i class="bi bi-box-seam"></i> My Products</a>
+      <a href="sales.html" class="sidebar-link"><i class="bi bi-receipt"></i> Sales</a>
+      <a href="expenses.html" class="sidebar-link"><i class="bi bi-wallet2"></i> Expenses</a>
+      <a href="losses.html" class="sidebar-link"><i class="bi bi-exclamation-triangle"></i> Losses</a>
+      <a href="tax-report.html" class="sidebar-link"><i class="bi bi-file-earmark-text"></i> Tax Report</a>
+      <div class="sidebar-section-label">Account</div>
+      <a href="profile.html" class="sidebar-link"><i class="bi bi-person-circle"></i> Profile</a>
+      <a href="billing.html" class="sidebar-link"><i class="bi bi-credit-card"></i> Billing</a>
+      <a href="../../auth/login.html" class="sidebar-link"><i class="bi bi-box-arrow-right"></i> Sign Out</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="avatar">AM</div>
+        <div class="user-info"><div class="user-name">Ade Michael</div><div class="user-role">Solo Business</div></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="ran-overlay"></div>
+
+  <div class="ran-main">
+    <header class="ran-header">
+      <button class="header-toggle"><i class="bi bi-list"></i></button>
+      <h1 class="header-title">Add Product</h1>
+      
+      <div class="header-actions ms-auto">
+        
+        <div class="header-avatar">AM</div>
+      </div>
+    </header>
+
+    <main class="ran-content">
+
+      <!-- Page intro -->
+      <div class="mb-4">
+        <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap mb-1">
+          <h2 class="fw-700 mb-0" style="font-size:1.25rem; color:#0a6640;">Add a New Product</h2>
+        </div>
+        <p class="text-muted mb-0" style="font-size:.85rem;">Use voice entry for speed, or fill the form manually. Both work! &mdash; <span style="background:#e6f3e6; color:#0a6640; font-size:.72rem; padding:.25em .7em; border-radius:6px; font-weight:600;"><i class="bi bi-mic-fill me-1"></i>Voice-Enabled</span></p>
+      </div>
+
+      <div class="row g-4">
+
+        <!-- LEFT: Voice Entry Panel -->
+        <div class="col-lg-5 order-1 order-lg-1">
+          <div class="voice-entry-card">
+            <h4><i class="bi bi-mic-fill me-2"></i>Voice Entry</h4>
+            <p>Speak your answers — RAN listens and fills the form for you automatically.</p>
+
+            <!-- Start button -->
+            <button class="btn-start-voice" id="start-voice-btn" type="button">
+              <i class="bi bi-play-circle-fill" style="font-size:1.2rem;"></i>
+              Start Voice Entry
+            </button>
+
+            <!-- Voice Guide Container -->
+            <div id="voice-guide-container" class="voice-guide vg-state-idle">
+              <!-- Progress bar -->
+              <div class="vg-progress-wrap">
+                <div class="vg-progress" role="progressbar" style="width:0%"></div>
+              </div>
+
+              <!-- Current field label -->
+              <div class="vg-field-name">Product Name</div>
+
+              <!-- Question display -->
+              <div class="vg-question">What is the name of this product?</div>
+
+              <!-- Microphone button + wave animation -->
+              <div class="vg-mic-area">
+                <button class="vg-mic-btn" type="button">
+                  <div class="vg-wave">
+                    <span></span><span></span><span></span><span></span>
+                  </div>
+                  <i class="bi bi-mic-fill"></i>
+                </button>
+                <div class="vg-status">Tap the mic to answer</div>
+              </div>
+
+              <!-- What was heard -->
+              <div class="vg-heard-wrap">
+                <div class="vg-heard-label">I heard:</div>
+                <div class="vg-heard"></div>
+              </div>
+
+              <!-- Confirm section -->
+              <div class="vg-confirm">
+                <div class="vg-confirm-text"></div>
+                <div class="vg-confirm-actions">
+                  <button class="vg-btn-yes btn-ran btn-ran-primary btn-ran-sm"><i class="bi bi-check-lg"></i> That's correct</button>
+                  <button class="vg-btn-no btn-ran btn-ran-ghost btn-ran-sm"><i class="bi bi-arrow-counterclockwise"></i> Try again</button>
+                </div>
+              </div>
+
+              <!-- Skip link -->
+              <div class="vg-skip-wrap">
+                <button class="vg-skip" type="button">Skip this field →</button>
+              </div>
+            </div>
+
+            <p class="vg-info-text">
+              <i class="bi bi-info-circle me-1"></i>
+              RAN will ask you about each field one by one.<br>Just speak your answer clearly.
+            </p>
+
+            <!-- Camera snap -->
+            <button class="camera-snap-btn" type="button" onclick="document.getElementById('prod-image-cam').click()">
+              📷 Snap Product Photo
+            </button>
+            <input type="file" id="prod-image-cam" accept="image/*" capture="camera" class="d-none"/>
+
+            <!-- Image preview (hidden until photo taken) -->
+            <div class="img-preview-wrap d-none" id="cam-preview-wrap">
+              <img id="cam-preview" src="" alt="Product photo preview"/>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- RIGHT: Manual Form -->
+        <div class="col-lg-7 order-2 order-lg-2">
+          <div class="form-card">
+
+            <p class="text-muted mb-3" style="font-size:.83rem; background:#f0faf4; border-left:3px solid #198754; padding:.65rem .9rem; border-radius:6px;">
+              <i class="bi bi-lightning-fill text-success me-1"></i>
+              <strong>Tip:</strong> Fields marked with <span style="color:#0a6640; font-weight:700;">✦</span> are required. All others are optional but help with profit tracking.
+            </p>
+
+            <form id="add-product-form" novalidate>
+
+              <!-- SECTION: Identity -->
+              <div class="form-section-title"><i class="bi bi-tag me-1"></i> Product Identity</div>
+              <div class="row g-3 mb-3">
+                <div class="col-md-8">
+                  <label class="form-label" for="prod-name">
+                    Product Name <span style="color:#0a6640;">✦</span>
+                  </label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="prod-name"
+                    placeholder="e.g. Indomie Super Pack, Samsung 43-inch TV"
+                    required
+                    autocomplete="off"
+                  />
+                  <div class="form-hint">Enter the full product name as you want it to appear on receipts.</div>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label" for="prod-sku">SKU / Product Code</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="prod-sku"
+                    placeholder="Auto-generated"
+                    autocomplete="off"
+                  />
+                  <div class="form-hint">Auto-generated from name, or type your own code.</div>
+                </div>
+              </div>
+
+              <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                  <label class="form-label" for="prod-category">
+                    Category <span style="color:#0a6640;">✦</span>
+                  </label>
+                  <select class="form-select" id="prod-category" required>
+                    <option value="" disabled selected>— Select category —</option>
+                    <option value="electronics">Electronics</option>
+                    <option value="appliances">Appliances</option>
+                    <option value="fmcg">FMCG</option>
+                    <option value="beverages">Beverages</option>
+                    <option value="fashion">Fashion</option>
+                    <option value="furniture">Furniture</option>
+                    <option value="groceries">Groceries</option>
+                    <option value="stationery">Stationery</option>
+                    <option value="other">Other</option>
+                  </select>
+                  <div class="form-hint">Choose the closest category for this product.</div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="prod-unit">Unit of Measure</label>
+                  <select class="form-select" id="prod-unit">
+                    <option value="pieces" selected>Pieces</option>
+                    <option value="carton">Carton</option>
+                    <option value="kg">Kg</option>
+                    <option value="litres">Litres</option>
+                    <option value="bags">Bags</option>
+                    <option value="metres">Metres</option>
+                  </select>
+                  <div class="form-hint">How is this product sold? (e.g. per piece, per kg)</div>
+                </div>
+              </div>
+
+              <!-- SECTION: Pricing -->
+              <div class="form-section-title"><i class="bi bi-currency-exchange me-1"></i> Pricing</div>
+              <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                  <label class="form-label" for="prod-price">
+                    Selling Price (₦) <span style="color:#0a6640;">✦</span>
+                  </label>
+                  <div class="input-group">
+                    <span class="input-group-text fw-600" style="background:#e6f3e6; border-color:#c4e0c4; color:#0a6640;">₦</span>
+                    <input
+                      type="number"
+                      class="form-control"
+                      id="prod-price"
+                      placeholder="0"
+                      step="1"
+                      min="0"
+                      required
+                    />
+                  </div>
+                  <div class="form-hint">The price your customers pay per unit.</div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="prod-cost">Cost Price (₦)</label>
+                  <div class="input-group">
+                    <span class="input-group-text fw-600" style="background:#e6f3e6; border-color:#c4e0c4; color:#0a6640;">₦</span>
+                    <input
+                      type="number"
+                      class="form-control"
+                      id="prod-cost"
+                      placeholder="0"
+                      step="1"
+                      min="0"
+                    />
+                  </div>
+                  <div class="form-hint">What you paid to buy or produce this. Used for profit tracking.</div>
+                </div>
+              </div>
+
+              <!-- Profit margin hint -->
+              <div id="profit-hint" class="d-none mb-4 p-3" style="background:#f0faf4; border-radius:10px; border:1px solid #c4e0c4;">
+                <div style="font-size:.8rem; color:#555; margin-bottom:.25rem;">Estimated Profit Margin</div>
+                <div id="profit-display" style="font-size:1.4rem; font-weight:700; color:#0a6640;">—</div>
+                <div style="font-size:.75rem; color:#888; margin-top:.2rem;">Based on selling price minus cost price.</div>
+              </div>
+
+              <!-- SECTION: Stock -->
+              <div class="form-section-title"><i class="bi bi-boxes me-1"></i> Stock</div>
+              <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                  <label class="form-label" for="prod-qty">
+                    Quantity in Stock <span style="color:#0a6640;">✦</span>
+                  </label>
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="prod-qty"
+                    placeholder="e.g. 50"
+                    min="0"
+                    step="1"
+                    required
+                  />
+                  <div class="form-hint">Total number of units you currently have available.</div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="prod-reorder">Reorder Level</label>
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="prod-reorder"
+                    placeholder="e.g. 10"
+                    min="0"
+                    step="1"
+                  />
+                  <div class="form-hint">RAN alerts you when stock drops below this number.</div>
+                </div>
+              </div>
+
+              <!-- SECTION: Supplier -->
+              <div class="form-section-title"><i class="bi bi-truck me-1"></i> Supplier Info</div>
+              <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                  <label class="form-label" for="prod-supplier">Supplier Name</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="prod-supplier"
+                    placeholder="e.g. Dangote Distributors Ltd"
+                    autocomplete="off"
+                  />
+                  <div class="form-hint">Who supplies this product to you?</div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="prod-supplier-phone">Supplier Phone</label>
+                  <input
+                    type="tel"
+                    class="form-control"
+                    id="prod-supplier-phone"
+                    placeholder="e.g. 08012345678"
+                  />
+                  <div class="form-hint">Optional — for quick re-order calls.</div>
+                </div>
+              </div>
+
+              <!-- SECTION: Description & Image -->
+              <div class="form-section-title"><i class="bi bi-card-text me-1"></i> Description & Photo</div>
+              <div class="mb-3">
+                <label class="form-label" for="prod-desc">Product Description</label>
+                <textarea
+                  class="form-control"
+                  id="prod-desc"
+                  rows="3"
+                  placeholder="Optional — add any extra details about this product, e.g. colour, size, spec…"
+                ></textarea>
+              </div>
+              <div class="mb-4">
+                <label class="form-label" for="prod-image">Product Image</label>
+                <input
+                  type="file"
+                  class="form-control"
+                  id="prod-image"
+                  accept="image/*"
+                />
+                <div class="form-hint">Upload a photo of the product. Supported: JPG, PNG, WEBP.</div>
+                <div class="img-preview-wrap d-none mt-2" id="form-preview-wrap">
+                  <img id="img-preview" src="" alt="Preview" class="rounded" style="max-height:160px; object-fit:cover;"/>
+                </div>
+              </div>
+
+              <!-- Actions -->
+              <div class="d-flex gap-3 flex-wrap">
+                <button type="submit" class="btn btn-success fw-700 flex-grow-1 py-3" style="background:#0a6640; border-color:#0a6640; border-radius:12px; font-size:1rem;">
+                  <i class="bi bi-check-circle-fill me-2"></i>Save Product
+                </button>
+                <button type="button" class="btn btn-outline-secondary py-3 px-4" style="border-radius:12px;" onclick="document.getElementById('add-product-form').reset(); document.getElementById('form-preview-wrap').classList.add('d-none'); document.getElementById('profit-hint').classList.add('d-none');">
+                  <i class="bi bi-x-circle me-1"></i>Clear Form
+                </button>
+              </div>
+
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recently Added Products -->
+      <div class="mt-5">
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <h5 class="fw-700 mb-0" style="color:#0a6640;"><i class="bi bi-clock-history me-1"></i> Recently Added Products</h5>
+          <a href="products.html" class="ms-auto text-success text-decoration-none fw-600" style="font-size:.85rem;">View all <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="ran-card" style="overflow:hidden; min-width:0;">
+          <div class="table-responsive">
+            <div style="min-width:700px;">
+              <!-- Search toolbar -->
+              <div class="rs-toolbar">
+                <div class="rs-search">
+                  <i class="bi bi-search"></i>
+                  <input type="text" id="recent-search-input" placeholder="Search recent products…" autocomplete="off" />
+                </div>
+                <div id="recent-count" class="rs-count">Showing <span id="recent-showing">0</span> of <span id="recent-total">0</span> entries</div>
+              </div>
+              <table class="rs-table" id="solo-recent-products-table">
+                <thead>
+                  <tr>
+                    <th class="ps-4">Product</th>
+                    <th>Category</th>
+                    <th>Stock</th>
+                    <th>Selling Price</th>
+                    <th>Added</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="ps-4">
+                      <div class="fw-600" style="font-size:.9rem;">Indomie Super Pack (Carton)</div>
+                      <div class="text-muted" style="font-size:.75rem;">SKU: RAN-INDO-42</div>
+                    </td>
+                    <td><span class="badge-ran badge-success">FMCG</span></td>
+                    <td><span class="fw-600">48</span> <span class="text-muted" style="font-size:.75rem;">cartons</span></td>
+                    <td class="fw-700 text-success">₦4,500</td>
+                    <td class="text-muted" style="font-size:.8rem;">Today, 9:12 AM</td>
+                    <td><a href="#" class="btn-ran btn-ran-ghost btn-ran-sm"><i class="bi bi-pencil"></i></a></td>
+                  </tr>
+                  <tr>
+                    <td class="ps-4">
+                      <div class="fw-600" style="font-size:.9rem;">Peak Milk 400g Tin</div>
+                      <div class="text-muted" style="font-size:.75rem;">SKU: RAN-PEAK-19</div>
+                    </td>
+                    <td><span class="badge-ran badge-success">FMCG</span></td>
+                    <td><span class="fw-600">120</span> <span class="text-muted" style="font-size:.75rem;">pieces</span></td>
+                    <td class="fw-700 text-success">₦1,800</td>
+                    <td class="text-muted" style="font-size:.8rem;">Today, 8:45 AM</td>
+                    <td><a href="#" class="btn-ran btn-ran-ghost btn-ran-sm"><i class="bi bi-pencil"></i></a></td>
+                  </tr>
+                  <tr>
+                    <td class="ps-4">
+                      <div class="fw-600" style="font-size:.9rem;">Tecno Spark 20 (Blue)</div>
+                      <div class="text-muted" style="font-size:.75rem;">SKU: RAN-TECNO-07</div>
+                    </td>
+                    <td><span class="badge-ran badge-info">Electronics</span></td>
+                    <td><span class="fw-600 text-danger">3</span> <span class="text-muted" style="font-size:.75rem;">pieces</span></td>
+                    <td class="fw-700 text-success">₦85,000</td>
+                    <td class="text-muted" style="font-size:.8rem;">Yesterday</td>
+                    <td><a href="#" class="btn-ran btn-ran-ghost btn-ran-sm"><i class="bi bi-pencil"></i></a></td>
+                  </tr>
+                  <tr>
+                    <td class="ps-4">
+                      <div class="fw-600" style="font-size:.9rem;">Malta Guinness (24-pack)</div>
+                      <div class="text-muted" style="font-size:.75rem;">SKU: RAN-MALT-33</div>
+                    </td>
+                    <td><span class="badge-ran badge-purple">Beverages</span></td>
+                    <td><span class="fw-600">36</span> <span class="text-muted" style="font-size:.75rem;">cartons</span></td>
+                    <td class="fw-700 text-success">₦3,200</td>
+                    <td class="text-muted" style="font-size:.8rem;">Yesterday</td>
+                    <td><a href="#" class="btn-ran btn-ran-ghost btn-ran-sm"><i class="bi bi-pencil"></i></a></td>
+                  </tr>
+                  <tr>
+                    <td class="ps-4">
+                      <div class="fw-600" style="font-size:.9rem;">Ankara Print Fabric (6 yards)</div>
+                      <div class="text-muted" style="font-size:.75rem;">SKU: RAN-ANKA-11</div>
+                    </td>
+                    <td><span class="badge-ran badge-orange">Fashion</span></td>
+                    <td><span class="fw-600">25</span> <span class="text-muted" style="font-size:.75rem;">pieces</span></td>
+                    <td class="fw-700 text-success">₦12,500</td>
+                    <td class="text-muted" style="font-size:.8rem;">2 days ago</td>
+                    <td><a href="#" class="btn-ran btn-ran-ghost btn-ran-sm"><i class="bi bi-pencil"></i></a></td>
+                  </tr>
+                </tbody>
+              </table>
+              <!-- Pagination footer -->
+              <div class="rs-footer">
+                <div class="rs-info" id="recent-info">Showing 1–10 of 10</div>
+                <div class="rs-pages" id="recent-pages"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../../assets/js/ran.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  // ── Auto-generate SKU from product name
+  document.querySelector('#prod-name')?.addEventListener('input', function () {
+    const sku = document.querySelector('#prod-sku');
+    if (sku && !sku.dataset.manual) {
+      const val = this.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+      sku.value = val ? 'RAN-' + val + '-' + Math.floor(Math.random() * 100) : '';
+    }
+  });
+  document.querySelector('#prod-sku')?.addEventListener('input', function () {
+    this.dataset.manual = 'true';
+  });
+
+  // ── Profit margin live calculation
+  function updateProfitHint() {
+    const price = parseFloat(document.querySelector('#prod-price')?.value) || 0;
+    const cost  = parseFloat(document.querySelector('#prod-cost')?.value)  || 0;
+    const hint  = document.querySelector('#profit-hint');
+    const disp  = document.querySelector('#profit-display');
+    if (price > 0 && cost > 0 && hint && disp) {
+      hint.classList.remove('d-none');
+      const margin = ((price - cost) / price * 100).toFixed(1);
+      const profit = (price - cost).toLocaleString('en-NG');
+      disp.textContent = margin + '% (₦' + profit + ' per unit)';
+      disp.style.color = parseFloat(margin) >= 0 ? '#0a6640' : '#dc3545';
+    } else if (hint) {
+      hint.classList.add('d-none');
+    }
+  }
+  document.querySelector('#prod-price')?.addEventListener('input', updateProfitHint);
+  document.querySelector('#prod-cost')?.addEventListener('input', updateProfitHint);
+
+  // ── Form image preview
+  document.querySelector('#prod-image')?.addEventListener('change', function () {
+    const file = this.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      const preview = document.querySelector('#img-preview');
+      if (preview) { preview.src = e.target.result; preview.parentElement.classList.remove('d-none'); }
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // ── Camera snap preview
+  document.querySelector('#prod-image-cam')?.addEventListener('change', function () {
+    const file = this.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      const wrap = document.querySelector('#cam-preview-wrap');
+      const img  = document.querySelector('#cam-preview');
+      if (wrap && img) { img.src = e.target.result; wrap.classList.remove('d-none'); }
+      // Also fill the form image preview
+      const formImg = document.querySelector('#img-preview');
+      if (formImg) { formImg.src = e.target.result; formImg.parentElement.classList.remove('d-none'); }
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // ── Voice guide init
+  const guide = (typeof VoiceGuide !== 'undefined') ? VoiceGuide.create('voice-guide-container') : null;
+  if (guide) {
+    guide.setFields([
+      { label: 'Product Name',  inputId: 'prod-name',     type: 'text',     prompt: 'What is the name of this product?' },
+      { label: 'Selling Price', inputId: 'prod-price',    type: 'price',    prompt: 'What is the selling price in Naira?' },
+      { label: 'Cost Price',    inputId: 'prod-cost',     type: 'price',    prompt: 'What is the buying price or cost price? Say skip if you are not sure.' },
+      { label: 'Quantity',      inputId: 'prod-qty',      type: 'number',   prompt: 'How many units do you currently have in stock?' },
+      { label: 'Category',      inputId: 'prod-category', type: 'category', prompt: 'What category? Say Electronics, Appliances, FMCG, Beverages, Fashion, or Other.' },
+      { label: 'Supplier',      inputId: 'prod-supplier', type: 'text',     prompt: 'Who is your supplier for this product? You can skip this.' },
+    ]);
+    if (typeof guide.onDone === 'function') {
+      guide.onDone(() => {
+        if (typeof RANToast !== 'undefined') RANToast('All fields filled! Review and save.', 'success', 'Voice Entry Complete');
+      });
+    }
+  }
+
+  document.querySelector('#start-voice-btn')?.addEventListener('click', function () {
+    if (guide) guide.start();
+    document.querySelector('#voice-guide-container')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  // ── Save product form
+  document.querySelector('#add-product-form')?.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!this.checkValidity()) { this.classList.add('was-validated'); return; }
+    if (typeof RANToast !== 'undefined') RANToast('Product saved successfully!', 'success', 'Product Added');
+    setTimeout(() => { window.location.href = 'products.html'; }, 1800);
+  });
+
+  // Recent Products search and pagination IIFE
+  (function () {
+    const PER_PAGE = 5;
+    const tbody = document.querySelector('#solo-recent-products-table tbody');
+    const input = document.getElementById('recent-search-input');
+    const info = document.getElementById('recent-info');
+    const pages = document.getElementById('recent-pages');
+    const showingEl = document.getElementById('recent-showing');
+    const totalEl = document.getElementById('recent-total');
+
+    let allRows = [], filtered = [], page = 1;
+
+    function init() {
+      allRows = Array.from(tbody.querySelectorAll('tr'));
+      filtered = [...allRows];
+      render();
+    }
+
+    function render() {
+      const total = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(total / PER_PAGE));
+      page = Math.min(page, totalPages);
+      const lo = (page - 1) * PER_PAGE, hi = Math.min(lo + PER_PAGE, total);
+
+      allRows.forEach(r => r.style.display = 'none');
+
+      if (total === 0) {
+        if (!tbody.querySelector('.rs-empty-row')) {
+          const e = document.createElement('tr');
+          e.className = 'rs-empty-row';
+          e.innerHTML = '<td colspan="6" class="rs-empty">No matching products found.</td>';
+          tbody.appendChild(e);
+        }
+      } else {
+        tbody.querySelector('.rs-empty-row')?.remove();
+        filtered.slice(lo, hi).forEach(r => r.style.display = '');
+      }
+
+      if (showingEl) showingEl.textContent = hi - lo;
+      if (totalEl) totalEl.textContent = total;
+      if (info) info.textContent = total ? `Showing ${lo + 1}–${hi} of ${total}` : 'No results';
+
+      if (pages) {
+        pages.innerHTML = '';
+        const btn = (lbl, p, dis, active) => {
+          const b = document.createElement('button');
+          b.innerHTML = lbl; b.disabled = dis;
+          if (active) b.classList.add('on');
+          b.addEventListener('click', () => { page = p; render(); });
+          pages.appendChild(b);
+        };
+
+        btn('‹', page - 1, page === 1, false);
+
+        let lo2 = Math.max(1, page - 2), hi2 = Math.min(totalPages, lo2 + 4);
+        if (hi2 - lo2 < 4) lo2 = Math.max(1, hi2 - 4);
+        for (let i = lo2; i <= hi2; i++) btn(i, i, false, i === page);
+
+        btn('›', page + 1, page === totalPages, false);
+      }
+    }
+
+    if (input) {
+      input.addEventListener('input', function () {
+        const q = this.value.toLowerCase().trim();
+        filtered = q ? allRows.filter(r => r.textContent.toLowerCase().includes(q)) : [...allRows];
+        page = 1;
+        render();
+      });
+    }
+
+    init();
+  })();
+
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tax Reports — RAN</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <link href="../../assets/css/ran.css" rel="stylesheet"/>
+  <link href="../../assets/css/business.css" rel="stylesheet"/>
+
+</head>
+<body>
+<div class="ran-layout">
+
+  <aside class="ran-sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="bi bi-grid-fill"></i></div>
+      <div class="brand-text">Record Am Now <small>Business Suite</small></div>
+    </div>
+    <div class="sidebar-role">Manager</div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Overview</div>
+      <a href="manager.html" class="sidebar-link"><i class="bi bi-speedometer2"></i> Dashboard</a>
+      <div class="sidebar-section-label">Inventory</div>
+      <a href="add-product.html" class="sidebar-link"><i class="bi bi-plus-circle"></i> Add Product</a>
+      <a href="products.html" class="sidebar-link"><i class="bi bi-box-seam"></i> Products &amp; Prices</a>
+      <a href="inventory.html" class="sidebar-link"><i class="bi bi-arrow-left-right"></i> Inventory Journey</a>
+      <a href="orders.html" class="sidebar-link"><i class="bi bi-truck"></i> Purchase Orders</a>
+      <div class="sidebar-section-label">Sales</div>
+      <a href="sales.html" class="sidebar-link"><i class="bi bi-receipt"></i> Sales History</a>
+      <div class="sidebar-section-label">Team</div>
+      <a href="employees.html" class="sidebar-link"><i class="bi bi-people"></i> Team</a>
+      <div class="sidebar-section-label">Finance</div>
+      <a href="expenses.html" class="sidebar-link"><i class="bi bi-wallet2"></i> Expenses</a>
+      <a href="losses.html" class="sidebar-link"><i class="bi bi-exclamation-triangle"></i> Losses</a>
+      <a href="tax-report.html" class="sidebar-link active"><i class="bi bi-file-earmark-text"></i> Tax Report</a>
+      <div class="sidebar-section-label">Intelligence</div>
+      <a href="market-intelligence.html" class="sidebar-link"><i class="bi bi-graph-up-arrow"></i> Market Intel <span class="badge-nav">Pro</span></a>
+      <div class="sidebar-section-label">Account</div>
+      <a href="profile.html" class="sidebar-link"><i class="bi bi-person-circle"></i> Profile</a>
+      <a href="billing.html" class="sidebar-link"><i class="bi bi-credit-card"></i> Billing</a>
+      <a href="../../auth/login.html" class="sidebar-link"><i class="bi bi-box-arrow-right"></i> Sign Out</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="avatar">AM</div>
+        <div class="user-info"><div class="user-name">Ade Michael</div><div class="user-role">Manager</div></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="ran-overlay"></div>
+
+  <div class="ran-main">
+    <header class="ran-header">
+      <button class="header-toggle"><i class="bi bi-list"></i></button>
+      <h1 class="header-title">Tax Reports</h1>
+      
+      <div class="header-actions ms-auto">
+        
+        <div class="header-avatar">AM</div>
+      </div>
+    </header>
+
+    <main class="ran-content">
+
+      <!-- Page Header Row -->
+      <div class="d-flex align-items-start justify-content-between mb-4 flex-wrap gap-3">
+        <div>
+          <h2 class="mb-1 fw-700" style="font-size:1.4rem;">Tax Reports</h2>
+          <nav aria-label="breadcrumb"><ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="manager.html" class="text-primary-ran">Finance</a></li>
+            <li class="breadcrumb-item active text-muted-ran">Tax Report</li>
+          </ol></nav>
+        </div>
+        <div class="d-flex gap-2 flex-wrap">
+          <button class="btn-ran btn-ran-ghost" onclick="RANToast('Generating PDF report...','info','Download Started')">
+            <i class="bi bi-download me-1"></i>Download PDF
+          </button>
+          <button class="btn-ran btn-ran-primary" data-bs-toggle="modal" data-bs-target="#genReportModal">
+            <i class="bi bi-file-earmark-plus me-1"></i>Generate Report
+          </button>
+        </div>
+      </div>
+
+      <!-- AI Tax Optimization Box -->
+      <div class="ran-card mb-4" style="border-left:4px solid var(--ran-primary);background:linear-gradient(135deg,var(--ran-primary-bg) 0%,#fff 80%);">
+        <div class="ran-card-body" style="padding:1.25rem 1.5rem;">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <div style="width:36px;height:36px;background:var(--ran-primary);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <i class="bi bi-stars" style="color:#fff;font-size:1rem;"></i>
+            </div>
+            <div>
+              <h6 class="mb-0 fw-700" style="font-size:.95rem;">AI Tax Optimization</h6>
+              <small class="text-muted-ran">3 recommendations found</small>
+            </div>
+            <span class="badge-ran badge-success ms-auto">3 Actions Available</span>
+          </div>
+          <div class="ai-reco-item">
+            <span class="ai-reco-icon"><i class="bi bi-check-circle-fill" style="color:var(--ran-primary);font-size:1rem;"></i></span>
+            <div class="flex-grow-1">
+              <strong>₦156,000</strong> in expenses are uncategorized — categorizing them could save <strong style="color:var(--ran-primary);">₦23,400</strong> in tax
+            </div>
+            <a href="expenses.html" class="text-primary-ran fw-600" style="font-size:.8rem;white-space:nowrap;">Review &rarr;</a>
+          </div>
+          <div class="ai-reco-item">
+            <span class="ai-reco-icon"><i class="bi bi-check-circle-fill" style="color:var(--ran-primary);font-size:1rem;"></i></span>
+            <div class="flex-grow-1">
+              <strong>2 loss incidents</strong> are undocumented — recording them could save <strong style="color:var(--ran-primary);">₦18,000</strong> in tax
+            </div>
+            <a href="losses.html" class="text-primary-ran fw-600" style="font-size:.8rem;white-space:nowrap;">Record Now &rarr;</a>
+          </div>
+          <div class="ai-reco-item">
+            <span class="ai-reco-icon"><i class="bi bi-exclamation-triangle-fill" style="color:var(--ran-warning);font-size:1rem;"></i></span>
+            <div class="flex-grow-1">
+              <span>&#9888;&#xFE0F; At current revenue pace, you'll enter the <strong>21% bracket</strong> in ~6 weeks — plan accordingly</span>
+            </div>
+            <a href="#brackets-section" class="text-primary-ran fw-600" style="font-size:.8rem;white-space:nowrap;">See Projection &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Period Selector (Bootstrap nav-pills, no custom JS needed) -->
+      <ul class="nav nav-pills mb-4 flex-wrap gap-1" id="periodTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <a class="nav-link active" id="thisMonth-tab" data-bs-toggle="pill" href="#thisMonth" role="tab" aria-controls="thisMonth" aria-selected="true">This Month</a>
+        </li>
+        <li class="nav-item" role="presentation">
+          <a class="nav-link" id="lastMonth-tab" data-bs-toggle="pill" href="#lastMonth" role="tab" aria-controls="lastMonth" aria-selected="false">Last Month</a>
+        </li>
+        <li class="nav-item" role="presentation">
+          <a class="nav-link" id="q2-tab" data-bs-toggle="pill" href="#q22026" role="tab" aria-controls="q22026" aria-selected="false">Q2 2026</a>
+        </li>
+        <li class="nav-item" role="presentation">
+          <a class="nav-link" id="custom-tab" data-bs-toggle="pill" href="#customRange" role="tab" aria-controls="customRange" aria-selected="false">Custom Range</a>
+        </li>
+      </ul>
+
+      <!-- Tab content for Custom Range date inputs -->
+      <div class="tab-content mb-4">
+        <div class="tab-pane fade" id="customRange" role="tabpanel" aria-labelledby="custom-tab">
+          <div class="ran-card mb-0">
+            <div class="ran-card-body">
+              <div class="row g-3 align-items-end">
+                <div class="col-12 col-sm-6 col-md-3">
+                  <label class="form-label-ran">From Date</label>
+                  <input type="date" class="form-control-ran" value="2026-05-01"/>
+                </div>
+                <div class="col-12 col-sm-6 col-md-3">
+                  <label class="form-label-ran">To Date</label>
+                  <input type="date" class="form-control-ran" value="2026-05-31"/>
+                </div>
+                <div class="col-12 col-md-2">
+                  <button class="btn-ran btn-ran-primary btn-ran-full" onclick="RANToast('Loading custom range report...','info')">
+                    <i class="bi bi-arrow-clockwise me-1"></i>Apply
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Content: Tax Calculation + Brackets -->
+      <div class="row g-4 mb-4">
+
+        <!-- P&L Waterfall -->
+        <div class="col-12 col-lg-6">
+          <div class="ran-card h-100">
+            <div class="ran-card-header">
+              <h6><i class="bi bi-calculator me-2 text-primary-ran"></i>Tax Calculation — June 2026</h6>
+              <span class="badge-ran badge-warning">In Progress</span>
+            </div>
+            <div class="ran-card-body">
+
+              <div class="tax-pl-row">
+                <span class="tax-pl-label">Total Revenue</span>
+                <span class="tax-pl-value">₦12,400,000</span>
+              </div>
+              <div class="tax-pl-row">
+                <span class="tax-pl-label">Less: Cost of Goods Sold</span>
+                <span class="tax-pl-value deduction">(₦6,800,000)</span>
+              </div>
+              <hr class="tax-pl-divider"/>
+              <div class="tax-pl-row" style="padding-bottom:.8rem;">
+                <span class="tax-pl-label fw-700" style="color:var(--ran-dark);">Gross Profit</span>
+                <span class="tax-pl-value subtotal">₦5,600,000</span>
+              </div>
+
+              <div class="tax-pl-row" style="padding-top:.7rem;">
+                <span class="tax-pl-label">Less: Operating Expenses</span>
+                <span class="tax-pl-value deduction">(₦840,000)</span>
+              </div>
+              <div class="tax-pl-row">
+                <span class="tax-pl-label">Less: Recorded Losses</span>
+                <span class="tax-pl-value deduction">(₦320,000)</span>
+              </div>
+              <hr class="tax-pl-divider"/>
+              <div class="tax-pl-row" style="padding-bottom:.8rem;">
+                <span class="tax-pl-label fw-700" style="color:var(--ran-dark);">Net Business Income</span>
+                <span class="tax-pl-value subtotal">₦4,440,000</span>
+              </div>
+
+              <div class="tax-pl-row" style="padding-top:.7rem;">
+                <span class="tax-pl-label">Less: PITA Deduction (threshold)</span>
+                <span class="tax-pl-value deduction">(₦800,000)</span>
+              </div>
+              <hr class="tax-pl-divider"/>
+              <div class="tax-pl-highlight">
+                <span class="tax-pl-label">Taxable Income</span>
+                <span class="tax-pl-value" style="font-size:1.05rem;font-weight:800;color:var(--ran-primary);">₦3,640,000</span>
+              </div>
+
+              <div class="tax-pl-row" style="padding-top:.7rem;">
+                <span class="tax-pl-label">Tax Rate (PITA — 18%)</span>
+                <span class="tax-pl-value fw-700">18%</span>
+              </div>
+              <hr class="tax-pl-divider"/>
+              <div class="tax-pl-row">
+                <span class="tax-pl-label fw-700" style="color:var(--ran-dark);font-size:.95rem;">TAX DUE</span>
+                <span class="tax-pl-value total-due">₦655,200</span>
+              </div>
+
+            </div>
+            <div class="ran-card-footer">
+              <div class="d-flex gap-2 flex-wrap">
+                <button class="btn-ran btn-ran-primary btn-ran-sm" onclick="RANToast('Generating PDF report...','info','Download Started')">
+                  <i class="bi bi-download me-1"></i>Download PDF Report
+                </button>
+                <button class="btn-ran btn-ran-outline btn-ran-sm" onclick="RANToast('Report emailed to your accountant successfully','success','Email Sent')">
+                  <i class="bi bi-envelope me-1"></i>Email to Accountant
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nigerian Tax Brackets Visual -->
+        <div class="col-12 col-lg-6" id="brackets-section">
+          <div class="ran-card h-100">
+            <div class="ran-card-header">
+              <h6><i class="bi bi-bar-chart-steps me-2 text-primary-ran"></i>PITA Progressive Tax Brackets — Where You Stand</h6>
+            </div>
+            <div class="ran-card-body">
+              <p class="text-muted-ran mb-4" style="font-size:.82rem;">
+                Your current taxable income: <strong style="color:var(--ran-primary);">₦3,640,000</strong> — currently in the <strong>18% bracket</strong>.
+              </p>
+
+              <!-- Bracket track with YOU ARE HERE -->
+              <div style="position:relative;padding-top:32px;margin-bottom:.75rem;">
+                <div class="bracket-track">
+                  <div class="bracket-seg" style="width:10%;background:#34d399;" title="₦0–₦800K: 0%">0%</div>
+                  <div class="bracket-seg" style="width:20%;background:#16a34a;" title="₦800K–₦3M: 15%">15%</div>
+                  <div class="bracket-seg current" style="width:25%;background:#0A6640;outline:3px solid var(--ran-dark);outline-offset:-2px;" title="₦3M–₦12M: 18% — You Are Here">18%</div>
+                  <div class="bracket-seg" style="width:25%;background:#f59e0b;opacity:.7;" title="₦12M–₦25M: 21%">21%</div>
+                  <div class="bracket-seg" style="width:20%;background:#ef4444;opacity:.65;" title="₦25M+: 23%">23%</div>
+                </div>
+              </div>
+
+              <!-- Bracket labels -->
+              <div class="d-flex justify-content-between mb-4" style="font-size:.65rem;color:var(--ran-text-muted);">
+                <span>₦0</span>
+                <span>₦800K</span>
+                <span>₦3M</span>
+                <span>₦12M</span>
+                <span>₦25M</span>
+                <span>₦25M+</span>
+              </div>
+
+              <!-- Bracket table -->
+              <div style="font-size:.82rem;">
+                <div class="d-flex justify-content-between py-2 border-bottom" style="font-weight:700;color:var(--ran-text-muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.5px;">
+                  <span style="flex:2;">Income Bracket</span>
+                  <span style="flex:1;text-align:center;">Rate</span>
+                  <span style="flex:1;text-align:right;">Status</span>
+                </div>
+                <div class="d-flex justify-content-between py-2 border-bottom" style="color:var(--ran-text-muted);">
+                  <span style="flex:2;">₦0 – ₦800,000</span>
+                  <span style="flex:1;text-align:center;color:#34d399;font-weight:700;">0%</span>
+                  <span style="flex:1;text-align:right;"><span class="badge-ran badge-success">Free Zone</span></span>
+                </div>
+                <div class="d-flex justify-content-between py-2 border-bottom" style="color:var(--ran-text-muted);">
+                  <span style="flex:2;">₦800K – ₦3,000,000</span>
+                  <span style="flex:1;text-align:center;color:#16a34a;font-weight:700;">15%</span>
+                  <span style="flex:1;text-align:right;"><span class="badge-ran badge-gray">Below You</span></span>
+                </div>
+                <div class="d-flex justify-content-between py-2 border-bottom fw-600" style="background:var(--ran-primary-bg);padding-left:.6rem;padding-right:.6rem;border-radius:6px;">
+                  <span style="flex:2;color:var(--ran-primary);">₦3M – ₦12,000,000</span>
+                  <span style="flex:1;text-align:center;color:var(--ran-primary);">18%</span>
+                  <span style="flex:1;text-align:right;"><span class="badge-ran badge-success">YOU ARE HERE</span></span>
+                </div>
+                <div class="d-flex justify-content-between py-2 border-bottom" style="color:var(--ran-text-muted);">
+                  <span style="flex:2;">₦12M – ₦25,000,000</span>
+                  <span style="flex:1;text-align:center;color:#f59e0b;font-weight:700;">21%</span>
+                  <span style="flex:1;text-align:right;"><span class="badge-ran badge-warning">₦8.36M away</span></span>
+                </div>
+                <div class="d-flex justify-content-between py-2" style="color:var(--ran-text-muted);">
+                  <span style="flex:2;">₦25,000,000+</span>
+                  <span style="flex:1;text-align:center;color:#ef4444;font-weight:700;">23%</span>
+                  <span style="flex:1;text-align:right;"><span class="badge-ran badge-danger">Top Rate</span></span>
+                </div>
+              </div>
+
+              <div class="alert-ran alert-ran-warning mt-3 mb-0" style="padding:.6rem .9rem;">
+                <i class="bi bi-exclamation-triangle-fill"></i>
+                <div style="font-size:.79rem;"><strong>Approaching next bracket:</strong> You are ₦8.36M away from the 21% threshold. At current pace you'll reach it in ~6 weeks — consider deferring income or categorizing unclaimed expenses.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Previous Reports Table -->
+      <div class="ran-card" style="overflow:hidden; min-width:0;">
+        <div class="ran-card-header">
+          <h6><i class="bi bi-clock-history me-2 text-primary-ran"></i>Previous Reports</h6>
+          <div id="tax-count" class="rs-count text-muted-ran" style="font-size:.8rem;">Showing <span id="tax-showing">0</span> of <span id="tax-total">0</span> entries</div>
+        </div>
+        <div class="table-responsive">
+          <div style="min-width:700px;">
+            <!-- Search toolbar -->
+            <div class="rs-toolbar">
+              <div class="rs-search">
+                <i class="bi bi-search"></i>
+                <input type="text" id="tax-search-input" placeholder="Search reports…" autocomplete="off" />
+              </div>
+            </div>
+            <table class="rs-table" id="tax-reports-table">
+            <thead>
+              <tr>
+                <th>Period</th>
+                <th>Revenue</th>
+                <th>Taxable Income</th>
+                <th>Tax Rate</th>
+                <th>Tax Due</th>
+                <th>Status</th>
+                <th>Download</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-600">Jun 2026 <span style="font-size:.72rem;color:var(--ran-text-muted);">(Current)</span></td>
+                <td>₦12,400,000</td>
+                <td>₦3,640,000</td>
+                <td>18%</td>
+                <td class="fw-700" style="color:var(--ran-danger);">₦655,200</td>
+                <td><span class="badge-ran status-current">Current</span></td>
+                <td><button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="RANToast('Generating report preview...','info')"><i class="bi bi-file-earmark-pdf me-1" style="color:var(--ran-danger);"></i>Preview</button></td>
+              </tr>
+              <tr>
+                <td class="fw-600">May 2026</td>
+                <td>₦10,800,000</td>
+                <td>₦3,220,000</td>
+                <td>18%</td>
+                <td class="fw-700">₦579,600</td>
+                <td><span class="badge-ran status-paid"><i class="bi bi-check-circle me-1"></i>Paid</span></td>
+                <td><button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="RANToast('Downloading May 2026 report...','success')"><i class="bi bi-download me-1"></i>PDF</button></td>
+              </tr>
+              <tr>
+                <td class="fw-600">Apr 2026</td>
+                <td>₦9,200,000</td>
+                <td>₦2,870,000</td>
+                <td>15%</td>
+                <td class="fw-700">₦430,500</td>
+                <td><span class="badge-ran status-paid"><i class="bi bi-check-circle me-1"></i>Paid</span></td>
+                <td><button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="RANToast('Downloading Apr 2026 report...','success')"><i class="bi bi-download me-1"></i>PDF</button></td>
+              </tr>
+              <tr>
+                <td class="fw-600">Mar 2026</td>
+                <td>₦8,750,000</td>
+                <td>₦2,610,000</td>
+                <td>15%</td>
+                <td class="fw-700">₦391,500</td>
+                <td><span class="badge-ran status-paid"><i class="bi bi-check-circle me-1"></i>Paid</span></td>
+                <td><button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="RANToast('Downloading Mar 2026 report...','success')"><i class="bi bi-download me-1"></i>PDF</button></td>
+              </tr>
+              <tr>
+                <td class="fw-600">Feb 2026</td>
+                <td>₦7,900,000</td>
+                <td>₦2,150,000</td>
+                <td>15%</td>
+                <td class="fw-700">₦322,500</td>
+                <td><span class="badge-ran status-paid"><i class="bi bi-check-circle me-1"></i>Paid</span></td>
+                <td><button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="RANToast('Downloading Feb 2026 report...','success')"><i class="bi bi-download me-1"></i>PDF</button></td>
+              </tr>
+              <tr>
+                <td class="fw-600">Q1 2026</td>
+                <td>₦24,600,000</td>
+                <td>₦7,480,000</td>
+                <td>15–18%</td>
+                <td class="fw-700">₦1,346,400</td>
+                <td><span class="badge-ran status-filed">Filed</span></td>
+                <td><button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="RANToast('Downloading Q1 2026 report...','success')"><i class="bi bi-download me-1"></i>PDF</button></td>
+              </tr>
+              <tr>
+                <td class="fw-600">Q4 2025</td>
+                <td>₦22,400,000</td>
+                <td>₦6,920,000</td>
+                <td>15–18%</td>
+                <td class="fw-700">₦1,245,600</td>
+                <td><span class="badge-ran status-filed">Filed</span></td>
+                <td><button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="RANToast('Downloading Q4 2025 report...','success')"><i class="bi bi-download me-1"></i>PDF</button></td>
+              </tr>
+              <tr>
+                <td class="fw-600">2025 Annual</td>
+                <td>₦88,500,000</td>
+                <td>₦26,200,000</td>
+                <td>15–21%</td>
+                <td class="fw-700">₦5,502,000</td>
+                <td><span class="badge-ran status-filed">Filed</span></td>
+                <td><button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="RANToast('Downloading 2025 Annual report...','success')"><i class="bi bi-download me-1"></i>PDF</button></td>
+              </tr>
+            </tbody>
+            </table>
+            <!-- Pagination footer -->
+            <div class="rs-footer">
+              <div class="rs-info" id="tax-info">Showing 1–10 of 10</div>
+              <div class="rs-pages" id="tax-pages"></div>
+            </div>
+          </div>
+        </div>
+        <div class="ran-card-footer">
+          <small class="text-muted-ran">
+            <i class="bi bi-shield-check me-1" style="color:var(--ran-primary);"></i>
+            All reports are generated based on your RAN records and Nigerian PITA tax schedules. Consult a certified tax professional before final filings with FIRS.
+          </small>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- Generate Report Modal -->
+<div class="modal fade" id="genReportModal" tabindex="-1" aria-labelledby="genReportModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" style="border-radius:var(--ran-radius-lg);border:none;box-shadow:var(--ran-shadow-lg);">
+      <div class="modal-header" style="background:var(--ran-primary);border-radius:var(--ran-radius-lg) var(--ran-radius-lg) 0 0;padding:1.25rem 1.5rem;">
+        <h5 class="modal-title text-white fw-700" id="genReportModalLabel"><i class="bi bi-file-earmark-plus me-2"></i>Generate Tax Report</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" style="padding:1.75rem;">
+        <form id="genReportForm" novalidate>
+          <div class="row g-3">
+            <div class="col-6">
+              <div class="form-group-ran">
+                <label class="form-label-ran" for="reportFrom">Date From <span style="color:var(--ran-danger);">*</span></label>
+                <input type="date" class="form-control-ran" id="reportFrom" value="2026-06-01" required/>
+                <div class="form-hint">Start of the reporting period.</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="form-group-ran">
+                <label class="form-label-ran" for="reportTo">Date To <span style="color:var(--ran-danger);">*</span></label>
+                <input type="date" class="form-control-ran" id="reportTo" value="2026-06-30" required/>
+                <div class="form-hint">End of the reporting period.</div>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="form-group-ran">
+                <label class="form-label-ran" for="businessType">Business Type</label>
+                <input type="text" class="form-control-ran" id="businessType" value="Sole Proprietor / SME" readonly style="background:var(--ran-bg);cursor:default;"/>
+                <div class="form-hint">Auto-filled from your business profile.</div>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="form-group-ran">
+                <label class="form-label-ran">Include in Report</label>
+                <div class="d-flex flex-column gap-2 mt-1">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="includeLosses" checked/>
+                    <label class="form-check-label" for="includeLosses" style="font-size:.85rem;">
+                      <i class="bi bi-exclamation-triangle me-1" style="color:var(--ran-danger);"></i>Include all recorded losses <span class="text-muted-ran">(reduces taxable income)</span>
+                    </label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="includeExpenses" checked/>
+                    <label class="form-check-label" for="includeExpenses" style="font-size:.85rem;">
+                      <i class="bi bi-wallet2 me-1" style="color:var(--ran-primary);"></i>Include all expense categories
+                    </label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="includeCOGS" checked/>
+                    <label class="form-check-label" for="includeCOGS" style="font-size:.85rem;">
+                      <i class="bi bi-box-seam me-1" style="color:var(--ran-text-muted);"></i>Include cost of goods sold (COGS)
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer" style="padding:1rem 1.5rem;gap:.75rem;">
+        <button class="btn-ran btn-ran-ghost" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn-ran btn-ran-primary" data-bs-dismiss="modal" onclick="RANToast('Report generated successfully! Downloading PDF...','success','Report Ready')">
+          <i class="bi bi-file-earmark-text me-1"></i>Generate Report
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../../assets/js/ran.js"></script>
+<script>
+  // Previous Reports Table search and pagination IIFE
+  (function () {
+    const PER_PAGE = 8;
+    const tbody = document.querySelector('#tax-reports-table tbody');
+    const input = document.getElementById('tax-search-input');
+    const info = document.getElementById('tax-info');
+    const pages = document.getElementById('tax-pages');
+    const showingEl = document.getElementById('tax-showing');
+    const totalEl = document.getElementById('tax-total');
+
+    let allRows = [], filtered = [], page = 1;
+
+    function init() {
+      allRows = Array.from(tbody.querySelectorAll('tr'));
+      filtered = [...allRows];
+
+      if (input) {
+        input.addEventListener('input', () => {
+          const q = input.value.toLowerCase().trim();
+          filtered = q ? allRows.filter(r => r.textContent.toLowerCase().includes(q)) : [...allRows];
+          page = 1;
+          render();
+        });
+      }
+
+      render();
+    }
+
+    function render() {
+      const total = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(total / PER_PAGE));
+      page = Math.min(page, totalPages);
+      const lo = (page - 1) * PER_PAGE, hi = Math.min(lo + PER_PAGE, total);
+
+      allRows.forEach(r => r.style.display = 'none');
+
+      if (total === 0) {
+        if (!tbody.querySelector('.rs-empty-row')) {
+          const e = document.createElement('tr');
+          e.className = 'rs-empty-row';
+          e.innerHTML = '<td colspan="7" class="rs-empty">No matching reports found.</td>';
+          tbody.appendChild(e);
+        }
+      } else {
+        tbody.querySelector('.rs-empty-row')?.remove();
+        filtered.slice(lo, hi).forEach(r => r.style.display = '');
+      }
+
+      if (showingEl) showingEl.textContent = hi - lo;
+      if (totalEl) totalEl.textContent = total;
+      if (info) info.textContent = total ? `Showing ${lo + 1}–${hi} of ${total}` : 'No results';
+
+      if (pages) {
+        pages.innerHTML = '';
+        const btn = (lbl, p, dis, active) => {
+          const b = document.createElement('button');
+          b.innerHTML = lbl; b.disabled = dis;
+          if (active) b.classList.add('on');
+          b.addEventListener('click', () => { page = p; render(); });
+          pages.appendChild(b);
+        };
+
+        btn('‹', page - 1, page === 1, false);
+
+        let lo2 = Math.max(1, page - 2), hi2 = Math.min(totalPages, lo2 + 4);
+        if (hi2 - lo2 < 4) lo2 = Math.max(1, hi2 - 4);
+        for (let i = lo2; i <= hi2; i++) btn(i, i, false, i === page);
+
+        btn('›', page + 1, page === totalPages, false);
+      }
+    }
+
+    init();
+  })();
+</script>
+</body>
+</html>

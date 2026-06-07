@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>New Sale — RAN Cashier</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <link href="../../assets/css/ran.css" rel="stylesheet"/>
+  <link href="../../assets/css/business.css" rel="stylesheet"/>
+  
+</head>
+<body>
+<div class="ran-layout">
+
+  <!-- ═══ SIDEBAR ═══ -->
+  <aside class="ran-sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="bi bi-grid-fill"></i></div>
+      <div class="brand-text">Record Am Now <small>Business Suite</small></div>
+    </div>
+    <div class="sidebar-role">Cashier</div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Sales</div>
+      <a href="cashier.html" class="sidebar-link active"><i class="bi bi-cart-plus"></i> New Sale</a>
+      <a href="price-lookup.html" class="sidebar-link"><i class="bi bi-tags"></i> Price Check</a>
+      <a href="my-sales.html" class="sidebar-link"><i class="bi bi-receipt"></i> My Sales</a>
+      <div class="sidebar-section-label">Account</div>
+      <a href="profile.html" class="sidebar-link"><i class="bi bi-person-circle"></i> Profile</a>
+      <a href="../../auth/login.html" class="sidebar-link"><i class="bi bi-box-arrow-right"></i> Sign Out</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="avatar">CO</div>
+        <div class="user-info">
+          <div class="user-name">Chidi Okafor</div>
+          <div class="user-role">Cashier</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="ran-overlay"></div>
+
+  <!-- ═══ MAIN ═══ -->
+  <div class="ran-main">
+    <header class="ran-header">
+      <button class="header-toggle"><i class="bi bi-list"></i></button>
+      <h1 class="header-title">New Sale</h1>
+      <div class="header-actions ms-auto">
+        <button class="header-btn position-relative" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" aria-label="Cart">
+          <i class="bi bi-cart3"></i>
+          <span id="cart-count" class="cart-count-badge position-absolute" style="top:2px;right:2px;display:none;">0</span>
+        </button>
+        <div class="header-avatar">CO</div>
+      </div>
+    </header>
+
+    <main class="ran-content">
+
+      <!-- ══ MOBILE: Tab Layout (< lg) ══ -->
+      <div class="d-lg-none">
+        <!-- Tab Nav -->
+        <ul class="nav nav-pills cashier-tabs mb-3 gap-2" id="cashierTab" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="products-tab" data-bs-toggle="pill" data-bs-target="#products-panel" type="button" role="tab">
+              <i class="bi bi-grid-3x3-gap me-1"></i>Products
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="cart-tab" data-bs-toggle="pill" data-bs-target="#cart-panel-mobile" type="button" role="tab">
+              <i class="bi bi-cart3 me-1"></i>Cart
+              <span id="cart-count-tab" class="ms-1 cart-count-badge" style="display:none;">0</span>
+            </button>
+          </li>
+        </ul>
+
+        <div class="tab-content">
+          <!-- Products Tab -->
+          <div class="tab-pane fade show active" id="products-panel" role="tabpanel">
+            <!-- Search -->
+            <div class="input-icon-wrap mb-3">
+              <i class="bi bi-search input-icon"></i>
+              <input type="text" class="form-control-ran" id="product-search-mobile" placeholder="Search product name or scan barcode..."/>
+            </div>
+            <!-- Product Grid: col-6 = 2 per row -->
+            <div class="row g-3" id="product-grid-mobile">
+              <div class="col-6">
+                <div class="product-card">
+                  <div class="prod-name">Samsung 43" TV</div>
+                  <div class="prod-price">₦195,000</div>
+                  <div class="prod-stock"><span class="badge-ran badge-success">4 in stock</span></div>
+                  <button class="btn-ran btn-ran-primary btn-add" onclick="RANCart.add({id:'p1',name:'Samsung 43&quot; TV',price:195000})">
+                    <i class="bi bi-plus-lg"></i> Add
+                  </button>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="product-card">
+                  <div class="prod-name">LG Fridge 350L</div>
+                  <div class="prod-price">₦320,000</div>
+                  <div class="prod-stock"><span class="badge-ran badge-warning">2 in stock</span></div>
+                  <button class="btn-ran btn-ran-primary btn-add" onclick="RANCart.add({id:'p2',name:'LG Fridge 350L',price:320000})">
+                    <i class="bi bi-plus-lg"></i> Add
+                  </button>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="product-card">
+                  <div class="prod-name">Haier AC 1.5HP</div>
+                  <div class="prod-price">₦280,000</div>
+                  <div class="prod-stock"><span class="badge-ran badge-success">3 in stock</span></div>
+                  <button class="btn-ran btn-ran-primary btn-add" onclick="RANCart.add({id:'p3',name:'Haier AC 1.5HP',price:280000})">
+                    <i class="bi bi-plus-lg"></i> Add
+                  </button>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="product-card">
+                  <div class="prod-name">Sony 32" TV</div>
+                  <div class="prod-price">₦95,000</div>
+                  <div class="prod-stock"><span class="badge-ran badge-success">6 in stock</span></div>
+                  <button class="btn-ran btn-ran-primary btn-add" onclick="RANCart.add({id:'p4',name:'Sony 32&quot; TV',price:95000})">
+                    <i class="bi bi-plus-lg"></i> Add
+                  </button>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="product-card">
+                  <div class="prod-name">Nexus Blender Pro</div>
+                  <div class="prod-price">₦35,000</div>
+                  <div class="prod-stock"><span class="badge-ran badge-success">8 in stock</span></div>
+                  <button class="btn-ran btn-ran-primary btn-add" onclick="RANCart.add({id:'p5',name:'Nexus Blender Pro',price:35000})">
+                    <i class="bi bi-plus-lg"></i> Add
+                  </button>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="product-card">
+                  <div class="prod-name">Samsung Fridge 500L</div>
+                  <div class="prod-price">₦450,000</div>
+                  <div class="prod-stock"><span class="badge-ran badge-danger">1 in stock</span></div>
+                  <button class="btn-ran btn-ran-primary btn-add" onclick="RANCart.add({id:'p6',name:'Samsung Fridge 500L',price:450000})">
+                    <i class="bi bi-plus-lg"></i> Add
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cart Tab (Mobile) -->
+          <div class="tab-pane fade" id="cart-panel-mobile" role="tabpanel">
+            <div class="cart-panel">
+              <div class="cart-panel-header">
+                <h6><i class="bi bi-cart3 me-2"></i>Cart Items</h6>
+              </div>
+              <div class="cart-panel-body" id="cart-items"></div>
+              <div class="cart-panel-footer">
+                <div class="cart-total-section">
+                  <span class="cart-total-label">Total</span>
+                  <span class="cart-total-amount" id="cart-total">₦0</span>
+                </div>
+                <button class="btn-ran btn-ran-primary btn-ran-lg btn-ran-full mt-2" data-bs-toggle="modal" data-bs-target="#receiptModal">
+                  <i class="bi bi-check2-circle"></i> Approve Payment
+                </button>
+                <button class="btn-ran btn-ran-ghost btn-ran-sm btn-ran-full mt-2" onclick="RANCart.clear()">
+                  <i class="bi bi-trash3"></i> Clear Cart
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div><!-- /mobile -->
+
+
+      <!-- ══ DESKTOP: Side-by-Side (≥ lg) ══ -->
+      <div class="d-none d-lg-block">
+        <div class="row g-4">
+          <!-- Left: Products -->
+          <div class="col-lg-7">
+            <div class="ran-card mb-3">
+              <div class="ran-card-body">
+                <div class="input-icon-wrap">
+                  <i class="bi bi-search input-icon"></i>
+                  <input type="text" class="form-control-ran" id="product-search-desktop" placeholder="Search product name or scan barcode..."/>
+                </div>
+              </div>
+            </div>
+            <div class="row g-3" id="product-grid-desktop">
+              <div class="col-12 col-sm-6 col-xl-4">
+                <div class="product-card">
+                  <div class="prod-name">Samsung 43" TV</div>
+                  <div class="prod-price">₦195,000</div>
+                  <div class="prod-stock"><span class="badge-ran badge-success">4 in stock</span></div>
+                  <button class="btn-ran btn-ran-primary btn-add" onclick="RANCart.add({id:'p1',name:'Samsung 43&quot; TV',price:195000})">
+                    <i class="bi bi-plus-lg"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+              <div class="col-12 col-sm-6 col-xl-4">
+                <div class="product-card">
+                  <div class="prod-name">LG Fridge 350L</div>
+                  <div class="prod-price">₦320,000</div>
+                  <div class="prod-stock"><span class="badge-ran badge-warning">2 in stock</span></div>
+                  <button class="btn-ran btn-ran-primary btn-add" onclick="RANCart.add({id:'p2',name:'LG Fridge 350L',price:320000})">
+                    <i class="bi bi-plus-lg"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+              <div class="col-12 col-sm-6 col-xl-4">
+                <div class="product-card">
+                  <div class="prod-name">Haier AC 1.5HP</div>
+                  <div class="prod-price">₦280,000</div>
+                  <div class="prod-stock"><span class="badge-ran badge-success">3 in stock</span></div>
+                  <button class="btn-ran btn-ran-primary btn-add" onclick="RANCart.add({id:'p3',name:'Haier AC 1.5HP',price:280000})">
+                    <i class="bi bi-plus-lg"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+              <div class="col-12 col-sm-6 col-xl-4">
+                <div class="product-card">
+                  <div class="prod-name">Sony 32" TV</div>
+                  <div class="prod-price">₦95,000</div>
+                  <div class="prod-stock"><span class="badge-ran badge-success">6 in stock</span></div>
+                  <button class="btn-ran btn-ran-primary btn-add" onclick="RANCart.add({id:'p4',name:'Sony 32&quot; TV',price:95000})">
+                    <i class="bi bi-plus-lg"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+              <div class="col-12 col-sm-6 col-xl-4">
+                <div class="product-card">
+                  <div class="prod-name">Nexus Blender Pro</div>
+                  <div class="prod-price">₦35,000</div>
+                  <div class="prod-stock"><span class="badge-ran badge-success">8 in stock</span></div>
+                  <button class="btn-ran btn-ran-primary btn-add" onclick="RANCart.add({id:'p5',name:'Nexus Blender Pro',price:35000})">
+                    <i class="bi bi-plus-lg"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+              <div class="col-12 col-sm-6 col-xl-4">
+                <div class="product-card">
+                  <div class="prod-name">Samsung Fridge 500L</div>
+                  <div class="prod-price">₦450,000</div>
+                  <div class="prod-stock"><span class="badge-ran badge-danger">1 in stock</span></div>
+                  <button class="btn-ran btn-ran-primary btn-add" onclick="RANCart.add({id:'p6',name:'Samsung Fridge 500L',price:450000})">
+                    <i class="bi bi-plus-lg"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Sticky Cart -->
+          <div class="col-lg-5">
+            <div class="cart-panel cart-sticky">
+              <div class="cart-panel-header">
+                <h6><i class="bi bi-cart3 me-2"></i>Cart Items</h6>
+                <span id="cart-count-desktop" class="cart-count-badge" style="display:none;">0</span>
+              </div>
+              <div class="cart-panel-body" id="cart-items" style="min-height:320px;max-height:420px;overflow-y:auto;"></div>
+              <div class="cart-panel-footer">
+                <div class="cart-total-section">
+                  <span class="cart-total-label">Total Amount</span>
+                  <span class="cart-total-amount" id="cart-total">₦0</span>
+                </div>
+                <button class="btn-ran btn-ran-primary btn-ran-lg btn-ran-full mt-2" data-bs-toggle="modal" data-bs-target="#receiptModal">
+                  <i class="bi bi-check2-circle"></i> Approve Payment
+                </button>
+                <button class="btn-ran btn-ran-ghost btn-ran-sm btn-ran-full mt-2" onclick="RANCart.clear()">
+                  <i class="bi bi-trash3"></i> Clear Cart
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div><!-- /desktop -->
+
+    </main>
+  </div>
+</div><!-- /ran-layout -->
+
+<!-- ══ Receipt Modal ══ -->
+<div class="modal fade" id="receiptModal" tabindex="-1" aria-labelledby="receiptModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header" style="background:var(--ran-primary);">
+        <h5 class="modal-title text-white fw-700" id="receiptModalLabel">
+          <i class="bi bi-check2-circle me-2"></i>Confirm &amp; Send Receipt
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="alert-ran alert-ran-success mb-4">
+          <i class="bi bi-check-circle-fill"></i>
+          <div><strong>Payment Approved!</strong> Total: <strong id="receipt-total">₦0</strong>. How would you like to send the receipt?</div>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-12 col-sm-6">
+            <label class="form-label-ran">Customer Name <span class="text-muted-ran fw-400">(optional)</span></label>
+            <input type="text" class="form-control-ran" placeholder="e.g. Mr. Bola Tinubu"/>
+          </div>
+          <div class="col-12 col-sm-6">
+            <label class="form-label-ran">Phone / WhatsApp</label>
+            <input type="tel" class="form-control-ran" placeholder="e.g. 0801 234 5678"/>
+            <span class="form-hint">Required for WhatsApp receipt</span>
+          </div>
+        </div>
+
+        <p class="fw-600 mb-3" style="font-size:.85rem;">Send Receipt Via:</p>
+        <div class="row g-3">
+          <div class="col-12 col-sm-4">
+            <label style="cursor:pointer;display:block;">
+              <input type="radio" name="receiptMethod" value="whatsapp" class="d-none" id="rcpt-wa"/>
+              <div class="mode-select-card" onclick="document.getElementById('rcpt-wa').checked=true;document.querySelectorAll('[data-receipt]').forEach(c=>c.classList.remove('selected'));this.classList.add('selected');" data-receipt>
+                <div class="mode-icon" style="color:#25D366;"><i class="bi bi-whatsapp"></i></div>
+                <h6>WhatsApp</h6>
+                <p>Send to customer's number</p>
+              </div>
+            </label>
+          </div>
+          <div class="col-12 col-sm-4">
+            <label style="cursor:pointer;display:block;">
+              <input type="radio" name="receiptMethod" value="email" class="d-none" id="rcpt-email"/>
+              <div class="mode-select-card" onclick="document.getElementById('rcpt-email').checked=true;document.querySelectorAll('[data-receipt]').forEach(c=>c.classList.remove('selected'));this.classList.add('selected');" data-receipt>
+                <div class="mode-icon" style="color:var(--ran-info);"><i class="bi bi-envelope-fill"></i></div>
+                <h6>Email</h6>
+                <p>Send to customer email</p>
+              </div>
+            </label>
+          </div>
+          <div class="col-12 col-sm-4">
+            <label style="cursor:pointer;display:block;">
+              <input type="radio" name="receiptMethod" value="skip" class="d-none" id="rcpt-skip"/>
+              <div class="mode-select-card" onclick="document.getElementById('rcpt-skip').checked=true;document.querySelectorAll('[data-receipt]').forEach(c=>c.classList.remove('selected'));this.classList.add('selected');" data-receipt>
+                <div class="mode-icon" style="color:var(--ran-text-muted);"><i class="bi bi-x-circle"></i></div>
+                <h6>Skip</h6>
+                <p>No receipt needed</p>
+              </div>
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-ran btn-ran-ghost" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn-ran btn-ran-primary" onclick="completeSale()">
+          <i class="bi bi-check-circle"></i> Complete Sale
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../../assets/js/ran.js"></script>
+<script>
+  // Sync cart count badges and receipt total
+  const _origRender = RANCart.render;
+  function syncBadges() {
+    const count = RANCart.getItems().reduce((s,i)=>s+i.qty,0);
+    ['cart-count','cart-count-tab','cart-count-desktop'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) { el.textContent = count; el.style.display = count ? '' : 'none'; }
+    });
+    const rtEl = document.getElementById('receipt-total');
+    if (rtEl) rtEl.textContent = '₦' + Number(RANCart.getTotal()).toLocaleString('en-NG');
+  }
+  // Patch add/dec/remove/clear to also run syncBadges
+  const origAdd = RANCart.add.bind(RANCart);
+  RANCart.add = function(p) { origAdd(p); syncBadges(); };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    RANCart.render(); syncBadges();
+
+    // Product search — simple filter on both grids
+    ['product-search-mobile','product-search-desktop'].forEach(id => {
+      const inp = document.getElementById(id);
+      if (!inp) return;
+      inp.addEventListener('input', function() {
+        const q = this.value.toLowerCase();
+        document.querySelectorAll('.product-card').forEach(card => {
+          const name = card.querySelector('.prod-name')?.textContent.toLowerCase() || '';
+          card.closest('[class*="col-"]').style.display = name.includes(q) ? '' : 'none';
+        });
+      });
+    });
+  });
+
+  function completeSale() {
+    if (!RANCart.getItems().length) {
+      RANToast('Cart is empty. Add items first.','warning'); return;
+    }
+    const method = document.querySelector('input[name="receiptMethod"]:checked')?.value || 'skip';
+    const msgs = { whatsapp:'Receipt sent via WhatsApp!', email:'Receipt sent via Email!', skip:'Sale recorded. No receipt sent.' };
+    bootstrap.Modal.getInstance(document.getElementById('receiptModal'))?.hide();
+    RANCart.clear();
+    syncBadges();
+    setTimeout(() => RANToast(msgs[method] || 'Sale completed!', 'success'), 300);
+  }
+</script>
+</body>
+</html>

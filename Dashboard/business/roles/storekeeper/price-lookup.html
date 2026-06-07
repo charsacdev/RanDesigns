@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Price Check — RAN</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <link href="../../../../assets/css/ran.css" rel="stylesheet"/>
+  <link href="../../../../assets/css/business.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="ran-layout">
+
+  <aside class="ran-sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="bi bi-grid-fill"></i></div>
+      <div class="brand-text">Record Am Now <small>Cashier Mode</small></div>
+    </div>
+    <div class="sidebar-role">Store Keeper</div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Inventory</div>
+      <a href="storekeeper.html" class="sidebar-link "><i class="bi bi-clipboard-data"></i> Stock &amp; Tasks</a>
+      <a href="add-product.html" class="sidebar-link "><i class="bi bi-plus-circle"></i> Add Product</a>
+      <a href="inventory.html" class="sidebar-link "><i class="bi bi-arrow-left-right"></i> Inventory Journey</a>
+      <a href="orders.html" class="sidebar-link "><i class="bi bi-truck"></i> Purchase Orders</a>
+      <a href="price-lookup.html" class="sidebar-link active"><i class="bi bi-tags"></i> Price Check</a>
+      <div class="sidebar-section-label">Account</div>
+      <a href="profile.html" class="sidebar-link "><i class="bi bi-person-circle"></i> Profile</a>
+      <a href="../../../../auth/login.html" class="sidebar-link"><i class="bi bi-box-arrow-right"></i> Sign Out</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="avatar">EK</div>
+        <div class="user-info">
+          <div class="user-name">Emeka Kelechi</div>
+          <div class="user-role">Store Keeper</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="ran-overlay"></div>
+
+  <div class="ran-main">
+    <header class="ran-header">
+      <button class="header-toggle"><i class="bi bi-list"></i></button>
+      <h1 class="header-title">Price Check</h1>
+      
+      <div class="header-actions ms-auto">
+        
+        <div class="header-avatar">EK</div>
+      </div>
+    </header>
+
+    <main class="ran-content">
+
+      <!-- Big Search Bar -->
+      <div class="price-search-wrap">
+        <h2 class="fw-800 mb-1" style="font-size:1.3rem;color:#fff;"><i class="bi bi-tag me-2"></i>Price Check</h2>
+        <p class="hint-text mb-3">Type a product name to instantly see the selling price and stock status. Use when a customer asks "how much?"</p>
+        <div class="price-search-input">
+          <input type="text" id="priceSearch" placeholder="Type product name... e.g. Samsung TV, Blender, Fan" oninput="filterPriceCards(this.value)" autocomplete="off"/>
+          <button class="camera-btn" title="Scan barcode or product label" onclick="RANToast('Camera scanner coming soon in the mobile app.','info','Scanner')">
+            <i class="bi bi-camera-fill"></i>
+          </button>
+          <button class="search-btn" onclick="filterPriceCards(document.getElementById('priceSearch').value)">
+            <i class="bi bi-search me-1"></i>Search
+          </button>
+        </div>
+      </div>
+
+      <!-- Pre-loaded product cards -->
+      <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
+        <h5 class="fw-700 mb-0" style="font-size:1rem;"><i class="bi bi-grid me-2 text-primary-ran"></i>All Products <span id="resultCount" class="text-muted-ran" style="font-weight:500;">(6 products)</span></h5>
+        <small class="text-muted-ran"><i class="bi bi-clock me-1"></i>Prices updated just now</small>
+      </div>
+
+      <div id="noResults" class="no-results" style="display:none;">
+        <i class="bi bi-search"></i>
+        <h5 class="fw-700" style="font-size:1rem;">Product Not Found</h5>
+        <p style="font-size:.85rem;">No product matching "<span id="searchTerm"></span>" was found in the system.</p>
+        <p style="font-size:.82rem;color:var(--ran-text-muted);">Ask your manager to add this product, or check the spelling.</p>
+      </div>
+
+      <div class="products-grid" id="priceGrid">
+
+        <div class="price-card" data-name="Samsung 43 TV television">
+          <div class="d-flex align-items-center gap-2">
+            <div class="price-card-icon"><i class="bi bi-tv"></i></div>
+            <div>
+              <div class="price-card-name">Samsung 43" TV</div>
+              <div class="price-card-category">Electronics · LED TV</div>
+            </div>
+          </div>
+          <div class="price-card-price">₦195,000</div>
+          <div class="d-flex align-items-center justify-content-between">
+            <span class="price-card-stock" style="color:var(--ran-primary);"><i class="bi bi-check-circle me-1"></i>8 units in showroom</span>
+            <span class="badge-ran badge-success">In Stock</span>
+          </div>
+          <button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="addToSale('Samsung 43&quot; TV', 195000)"><i class="bi bi-cart-plus me-1"></i>Add to Sale</button>
+        </div>
+
+        <div class="price-card" data-name="LG fridge refrigerator 200L">
+          <div class="d-flex align-items-center gap-2">
+            <div class="price-card-icon"><i class="bi bi-box"></i></div>
+            <div>
+              <div class="price-card-name">LG Fridge 200L</div>
+              <div class="price-card-category">Appliances · Refrigerator</div>
+            </div>
+          </div>
+          <div class="price-card-price">₦320,000</div>
+          <div class="d-flex align-items-center justify-content-between">
+            <span class="price-card-stock" style="color:var(--ran-primary);"><i class="bi bi-check-circle me-1"></i>5 units in showroom</span>
+            <span class="badge-ran badge-success">In Stock</span>
+          </div>
+          <button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="addToSale('LG Fridge 200L', 320000)"><i class="bi bi-cart-plus me-1"></i>Add to Sale</button>
+        </div>
+
+        <div class="price-card" data-name="Haier AC air conditioner 1.5HP">
+          <div class="d-flex align-items-center gap-2">
+            <div class="price-card-icon"><i class="bi bi-wind"></i></div>
+            <div>
+              <div class="price-card-name">Haier AC 1.5HP</div>
+              <div class="price-card-category">Appliances · Air Conditioner</div>
+            </div>
+          </div>
+          <div class="price-card-price">₦235,000</div>
+          <div class="d-flex align-items-center justify-content-between">
+            <span class="price-card-stock" style="color:var(--ran-warning);font-weight:700;"><i class="bi bi-exclamation-triangle me-1"></i>2 units left</span>
+            <span class="badge-ran badge-warning">Low Stock</span>
+          </div>
+          <button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="addToSale('Haier AC 1.5HP', 235000)"><i class="bi bi-cart-plus me-1"></i>Add to Sale</button>
+        </div>
+
+        <div class="price-card" data-name="Sony 32 TV television">
+          <div class="d-flex align-items-center gap-2">
+            <div class="price-card-icon"><i class="bi bi-tv"></i></div>
+            <div>
+              <div class="price-card-name">Sony 32" TV</div>
+              <div class="price-card-category">Electronics · LED TV</div>
+            </div>
+          </div>
+          <div class="price-card-price">₦92,000</div>
+          <div class="d-flex align-items-center justify-content-between">
+            <span class="price-card-stock" style="color:var(--ran-primary);"><i class="bi bi-check-circle me-1"></i>6 units in showroom</span>
+            <span class="badge-ran badge-success">In Stock</span>
+          </div>
+          <button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="addToSale('Sony 32&quot; TV', 92000)"><i class="bi bi-cart-plus me-1"></i>Add to Sale</button>
+        </div>
+
+        <div class="price-card" data-name="Nexus blender mixer kitchen">
+          <div class="d-flex align-items-center gap-2">
+            <div class="price-card-icon"><i class="bi bi-cup-hot"></i></div>
+            <div>
+              <div class="price-card-name">Nexus Blender</div>
+              <div class="price-card-category">Small Appliances · Kitchen</div>
+            </div>
+          </div>
+          <div class="price-card-price">₦15,000</div>
+          <div class="d-flex align-items-center justify-content-between">
+            <span class="price-card-stock" style="color:var(--ran-primary);"><i class="bi bi-check-circle me-1"></i>22 units in showroom</span>
+            <span class="badge-ran badge-success">In Stock</span>
+          </div>
+          <button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="addToSale('Nexus Blender', 15000)"><i class="bi bi-cart-plus me-1"></i>Add to Sale</button>
+        </div>
+
+        <div class="price-card" data-name="Standing fan 18 inch floor fan">
+          <div class="d-flex align-items-center gap-2">
+            <div class="price-card-icon"><i class="bi bi-fan"></i></div>
+            <div>
+              <div class="price-card-name">Standing Fan 18"</div>
+              <div class="price-card-category">Small Appliances · Cooling</div>
+            </div>
+          </div>
+          <div class="price-card-price">₦22,500</div>
+          <div class="d-flex align-items-center justify-content-between">
+            <span class="price-card-stock" style="color:var(--ran-primary);"><i class="bi bi-check-circle me-1"></i>14 units in showroom</span>
+            <span class="badge-ran badge-success">In Stock</span>
+          </div>
+          <button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="addToSale('Standing Fan 18&quot;', 22500)"><i class="bi bi-cart-plus me-1"></i>Add to Sale</button>
+        </div>
+
+        <div class="price-card" data-name="Samsung fridge 350L big refrigerator">
+          <div class="d-flex align-items-center gap-2">
+            <div class="price-card-icon"><i class="bi bi-box"></i></div>
+            <div>
+              <div class="price-card-name">Samsung Fridge 350L</div>
+              <div class="price-card-category">Appliances · Refrigerator</div>
+            </div>
+          </div>
+          <div class="price-card-price">₦450,000</div>
+          <div class="d-flex align-items-center justify-content-between">
+            <span class="price-card-stock" style="color:var(--ran-warning);font-weight:700;"><i class="bi bi-exclamation-triangle me-1"></i>3 units left</span>
+            <span class="badge-ran badge-warning">Low Stock</span>
+          </div>
+          <button class="btn-ran btn-ran-ghost btn-ran-sm" onclick="addToSale('Samsung Fridge 350L', 450000)"><i class="bi bi-cart-plus me-1"></i>Add to Sale</button>
+        </div>
+
+        <div class="price-card" data-name="Thermocool water dispenser hot cold">
+          <div class="d-flex align-items-center gap-2">
+            <div class="price-card-icon"><i class="bi bi-droplet"></i></div>
+            <div>
+              <div class="price-card-name">Thermocool Dispenser</div>
+              <div class="price-card-category">Appliances · Water Dispenser</div>
+            </div>
+          </div>
+          <div class="price-card-price">₦38,000</div>
+          <div class="d-flex align-items-center justify-content-between">
+            <span class="price-card-stock" style="color:var(--ran-danger);font-weight:700;"><i class="bi bi-x-circle me-1"></i>Out of stock</span>
+            <span class="badge-ran badge-danger">Out of Stock</span>
+          </div>
+          <button class="btn-ran btn-ran-ghost btn-ran-sm" style="opacity:.5;cursor:not-allowed;" disabled><i class="bi bi-x-circle me-1"></i>Not Available</button>
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../../../../assets/js/ran.js"></script>
+<script>
+  function filterPriceCards(query) {
+    const cards = document.querySelectorAll('#priceGrid .price-card');
+    const q = query.toLowerCase().trim();
+    let visible = 0;
+    cards.forEach(card => {
+      const keywords = card.dataset.name.toLowerCase();
+      const matches = !q || keywords.includes(q);
+      card.style.display = matches ? '' : 'none';
+      if (matches) visible++;
+    });
+    const noResults = document.getElementById('noResults');
+    const grid = document.getElementById('priceGrid');
+    const count = document.getElementById('resultCount');
+    const term = document.getElementById('searchTerm');
+    if (q && visible === 0) {
+      noResults.style.display = 'block';
+      grid.style.display = 'none';
+      term.textContent = query;
+    } else {
+      noResults.style.display = 'none';
+      grid.style.display = '';
+      count.textContent = '(' + visible + ' product' + (visible !== 1 ? 's' : '') + ')';
+    }
+  }
+
+  function addToSale(name, price) {
+    if (typeof RANCart !== 'undefined') {
+      RANCart.add(name, price);
+    }
+    RANToast(name + ' added! Go to New Sale to complete the transaction.', 'success', 'Added to Sale');
+  }
+</script>
+</body>
+</html>

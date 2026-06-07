@@ -1,0 +1,432 @@
+/* ══════════════════════════════════════════════
+   RAN PARTNER PORTAL SPECIFIC CSS
+   ══════════════════════════════════════════════ */
+
+.partner-layout {
+  min-height: 100vh;
+  background-color: var(--ran-bg);
+}
+
+.partner-layout .ran-sidebar {
+  background: #0f172a; /* Slate 900 for dark professional theme */
+}
+
+.partner-layout .sidebar-link.active {
+  background: rgba(16, 185, 129, 0.15); /* Emerald 500 tint */
+  color: #10b981;
+}
+
+.partner-layout .sidebar-link.active::before {
+  background: #10b981;
+}
+
+/* Location Header Badge */
+.location-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  color: #10b981;
+  padding: 0.35rem 0.85rem;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+/* Alert Churn Card */
+.churn-alert-card {
+  background: #fff;
+  border-radius: var(--ran-radius);
+  border-left: 4px solid var(--ran-danger);
+  padding: 1.25rem;
+  box-shadow: var(--ran-shadow);
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.churn-alert-card .alert-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--ran-danger-bg);
+  color: var(--ran-danger);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+/* Training Kit Grid */
+.training-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.training-card {
+  background: #fff;
+  border-radius: var(--ran-radius);
+  border: 1.5px solid var(--ran-border);
+  padding: 1.5rem;
+  transition: var(--ran-transition);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.training-card:hover {
+  border-color: #10b981;
+  box-shadow: var(--ran-shadow-md);
+  transform: translateY(-2px);
+}
+
+.training-card .card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(16, 185, 129, 0.08);
+  color: #10b981;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  margin-bottom: 1.1rem;
+}
+
+/* Earning Dashboard Blocks */
+.earnings-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 1.5rem;
+}
+
+@media (max-width: 991.98px) {
+  .earnings-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.earning-ledger-card {
+  background: #fff;
+  border-radius: var(--ran-radius);
+  border: 1px solid var(--ran-border);
+  box-shadow: var(--ran-shadow);
+}
+
+.payout-ledger-header {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--ran-border);
+  background: rgba(15, 23, 42, 0.02);
+}
+
+/* Interactive WhatsApp Button */
+.whatsapp-btn {
+  background: #25d366;
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 1rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  transition: var(--ran-transition);
+}
+
+.whatsapp-btn:hover {
+  background: #20ba59;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+}
+
+/* Commission Calculation widget */
+.commission-calc-box {
+  background: rgba(16, 185, 129, 0.04);
+  border: 1px dashed rgba(16, 185, 129, 0.3);
+  border-radius: var(--ran-radius-sm);
+  padding: 1rem;
+  margin-top: 1rem;
+}
+
+/* ── Global Input Overrides (Remove Focus Shadows) ── */
+.partner-layout .form-control:focus,
+.partner-layout .form-select:focus {
+  border-color: #10b981 !important;
+  box-shadow: none !important;
+}
+
+/* ── Password Toggle Wrapper ── */
+.password-input-wrapper {
+  position: relative;
+}
+.password-toggle-eye {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: var(--ran-text-muted);
+  font-size: 0.95rem;
+  transition: var(--ran-transition);
+}
+.password-toggle-eye:hover {
+  color: #10b981;
+}
+
+/* ── Settings Redesign Components ── */
+.profile-summary-card {
+  text-align: center;
+  background: #fff;
+  border-radius: var(--ran-radius);
+  border: 1.5px solid var(--ran-border);
+  padding: 2rem 1.5rem;
+  box-shadow: var(--ran-shadow);
+}
+.profile-summary-card .large-avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin: 0 auto 1rem;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+}
+.profile-summary-card h5 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+}
+.profile-summary-card .role-badge {
+  display: inline-block;
+  background: rgba(16, 185, 129, 0.1);
+  color: #059669;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  margin-bottom: 1rem;
+}
+.profile-summary-card .location-info {
+  font-size: 0.82rem;
+  color: var(--ran-text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.profile-section-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ran-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1.5px solid rgba(16, 185, 129, 0.2);
+  padding-bottom: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+/* ── Course Academy Modules ── */
+.course-progress-card {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #fff;
+  border-radius: var(--ran-radius);
+  padding: 1.5rem;
+  box-shadow: var(--ran-shadow);
+  margin-bottom: 1.5rem;
+}
+.course-progress-card h5 {
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 0.5rem;
+}
+.course-progress-bar-wrap {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 0.5rem 0;
+}
+.course-progress-bar {
+  height: 100%;
+  background: #10b981;
+  border-radius: 10px;
+  transition: width 0.3s ease;
+}
+
+.course-module-card {
+  background: #fff;
+  border: 1.5px solid var(--ran-border);
+  border-radius: var(--ran-radius);
+  box-shadow: var(--ran-shadow);
+  margin-bottom: 1rem;
+  overflow: hidden;
+  transition: var(--ran-transition);
+}
+.course-module-card:hover {
+  border-color: rgba(16, 185, 129, 0.4);
+  box-shadow: var(--ran-shadow-md);
+}
+.course-module-header {
+  padding: 1.1rem 1.5rem;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.course-module-header:hover {
+  background: rgba(16, 185, 129, 0.02);
+}
+.course-module-header .module-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #10b981;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+.course-module-header .module-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ran-dark);
+  margin: 0.1rem 0;
+}
+.course-module-body {
+  padding: 1.5rem;
+  border-top: 1px solid var(--ran-border);
+  background: var(--ran-primary-soft);
+  display: none; /* dynamically toggled */
+}
+.course-module-card.open .course-module-body {
+  display: block;
+}
+.course-module-card.open .chevron-icon {
+  transform: rotate(180deg);
+}
+.course-module-header .chevron-icon {
+  font-size: 1.1rem;
+  transition: transform 0.2s;
+}
+
+.learning-points-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.learning-points-list li {
+  position: relative;
+  padding-left: 1.5rem;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--ran-text);
+  margin-bottom: 0.75rem;
+}
+.learning-points-list li::before {
+  content: "✔";
+  position: absolute;
+  left: 0;
+  top: 0.1rem;
+  color: #10b981;
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+.learning-points-list li strong {
+  color: var(--ran-dark);
+}
+
+.academy-community-card {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #fff;
+  border-radius: var(--ran-radius);
+  padding: 2rem;
+  text-align: center;
+  box-shadow: var(--ran-shadow);
+}
+.academy-community-card h5 {
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+.academy-community-card p {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+.community-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #fff;
+  color: #059669;
+  border: none;
+  font-weight: 700;
+  padding: 0.6rem 1.25rem;
+  border-radius: 25px;
+  font-size: 0.85rem;
+  text-decoration: none;
+  transition: var(--ran-transition);
+}
+.community-btn:hover {
+  background: var(--ran-primary-soft);
+  color: #059669;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+.community-btn.tg {
+  background: #0088cc;
+  color: #fff;
+  border: 1.5px solid transparent;
+}
+.community-btn.tg:hover {
+  background: #0077b3;
+  box-shadow: 0 4px 12px rgba(0, 136, 204, 0.3);
+}
+
+/* ── Valuation Display Card ── */
+.valuation-card {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #fff;
+  border-radius: var(--ran-radius);
+  padding: 1.25rem;
+  box-shadow: var(--ran-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+.valuation-card .val-title {
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: rgba(255, 255, 255, 0.85);
+}
+.valuation-card .val-amount {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.1;
+  margin-top: 0.15rem;
+}
+.valuation-card .val-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+}
+

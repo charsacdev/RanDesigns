@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Billing — RAN</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <link href="../../assets/css/ran.css" rel="stylesheet"/>
+  <link href="../../assets/css/solo.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="ran-layout">
+  <aside class="ran-sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="bi bi-grid-fill"></i></div>
+      <div class="brand-text">Record Am Now <small>Solo Business</small></div>
+    </div>
+    <div class="sidebar-role">Solo Business</div>
+    <nav class="sidebar-nav">
+      <a href="index.html" class="sidebar-link"><i class="bi bi-speedometer2"></i> Dashboard</a>
+      <a href="add-product.html" class="sidebar-link"><i class="bi bi-plus-circle"></i> Add Product</a>
+      <a href="products.html" class="sidebar-link"><i class="bi bi-box-seam"></i> My Products</a>
+      <a href="sales.html" class="sidebar-link"><i class="bi bi-receipt"></i> Sales</a>
+      <a href="expenses.html" class="sidebar-link"><i class="bi bi-wallet2"></i> Expenses</a>
+      <a href="losses.html" class="sidebar-link"><i class="bi bi-exclamation-triangle"></i> Losses</a>
+      <a href="tax-report.html" class="sidebar-link"><i class="bi bi-file-earmark-text"></i> Tax Report</a>
+      <div class="sidebar-section-label">Account</div>
+      <a href="profile.html" class="sidebar-link"><i class="bi bi-person-circle"></i> Profile</a>
+      <a href="billing.html" class="sidebar-link active"><i class="bi bi-credit-card"></i> Billing</a>
+      <a href="../../auth/login.html" class="sidebar-link"><i class="bi bi-box-arrow-right"></i> Sign Out</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="avatar">AM</div>
+        <div class="user-info">
+          <div class="user-name">Ade Michael</div>
+          <div class="user-role">Solo Business</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="ran-overlay"></div>
+
+  <div class="ran-main">
+    <header class="ran-header">
+      <button class="header-toggle"><i class="bi bi-list"></i></button>
+      <h1 class="header-title">Billing</h1>
+      
+      <div class="header-actions ms-auto">
+        
+        <div class="header-avatar">AM</div>
+      </div>
+    </header>
+
+    <main class="ran-content">
+
+      <!-- Page Header -->
+      <div class="mb-4">
+        <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap mb-1">
+          <h2 class="mb-0" style="font-size:1.25rem;">Billing &amp; Plans</h2>
+        </div>
+        <p class="text-muted mb-0" style="font-size:.82rem;">Manage your subscription and payment history &mdash; <span class="badge-ran badge-gray" style="font-size:.72rem;">Free Plan</span></p>
+      </div>
+
+      <!-- Upgrade Hero -->
+      <div class="upgrade-hero mb-4">
+        <div class="row align-items-center g-3">
+          <div class="col-12 col-lg-8">
+            <div style="display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.15);padding:.3rem .875rem;border-radius:20px;font-size:.78rem;font-weight:600;margin-bottom:.875rem;">
+              <i class="bi bi-info-circle-fill"></i> You're on the Free Plan
+            </div>
+            <div class="hero-price mb-1">₦2,500 <small>/ month</small></div>
+            <div style="opacity:.85;font-size:.88rem;margin-bottom:1.25rem;">Unlock everything with Solo Pro and grow faster</div>
+            <ul class="upgrade-feature-list row g-0">
+              <li class="col-12 col-sm-6"><i class="bi bi-check-circle-fill"></i> Unlimited products &amp; sales records</li>
+              <li class="col-12 col-sm-6"><i class="bi bi-check-circle-fill"></i> WhatsApp daily business reports</li>
+              <li class="col-12 col-sm-6"><i class="bi bi-check-circle-fill"></i> AI tax insights &amp; optimization</li>
+              <li class="col-12 col-sm-6"><i class="bi bi-check-circle-fill"></i> Market price intelligence</li>
+              <li class="col-12 col-sm-6"><i class="bi bi-check-circle-fill"></i> Advanced analytics &amp; trends</li>
+              <li class="col-12 col-sm-6"><i class="bi bi-check-circle-fill"></i> Priority customer support</li>
+            </ul>
+          </div>
+          <div class="col-12 col-lg-4 d-flex flex-column gap-2 align-items-lg-end">
+            <button class="btn-upgrade" onclick="RANToast('Redirecting to payment...','info')">
+              <i class="bi bi-stars"></i> Upgrade to Solo Pro
+            </button>
+            <div style="font-size:.75rem;opacity:.7;text-align:center;">Cancel anytime · No hidden fees</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <!-- Current Usage -->
+        <div class="col-12 col-lg-6">
+          <div class="ran-card h-100">
+            <div class="ran-card-header">
+              <h6><i class="bi bi-speedometer2 me-2 text-success"></i>Current Usage</h6>
+              <span class="badge-ran badge-gray">Free Tier</span>
+            </div>
+            <div class="ran-card-body">
+
+              <div class="mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span style="font-size:.84rem;font-weight:600;">Products</span>
+                  <span style="font-size:.82rem;color:var(--ran-text-muted);">32 / 50</span>
+                </div>
+                <div class="progress-ran">
+                  <div class="progress-ran-bar warning" style="width:64%;"></div>
+                </div>
+                <div style="font-size:.75rem;color:var(--ran-text-muted);margin-top:.3rem;">64% used — 18 slots remaining</div>
+              </div>
+
+              <div class="mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span style="font-size:.84rem;font-weight:600;">Transactions This Month</span>
+                  <span style="font-size:.82rem;color:var(--ran-text-muted);">87 / 100</span>
+                </div>
+                <div class="progress-ran">
+                  <div class="progress-ran-bar danger" style="width:87%;"></div>
+                </div>
+                <div style="font-size:.75rem;color:var(--ran-danger);margin-top:.3rem;font-weight:600;"><i class="bi bi-exclamation-triangle me-1"></i>87% used — only 13 transactions left</div>
+              </div>
+
+              <div class="mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span style="font-size:.84rem;font-weight:600;">Staff Accounts</span>
+                  <span style="font-size:.82rem;color:var(--ran-text-muted);">0 / 1</span>
+                </div>
+                <div class="progress-ran">
+                  <div class="progress-ran-bar" style="width:0%;"></div>
+                </div>
+                <div style="font-size:.75rem;color:var(--ran-text-muted);margin-top:.3rem;">No staff added yet</div>
+              </div>
+
+              <div class="alert-ran alert-ran-warning mt-3">
+                <i class="bi bi-arrow-up-circle-fill"></i>
+                <div>
+                  <strong>Upgrade to get unlimited</strong>
+                  <div style="font-size:.78rem;margin-top:.15rem;">Pro gives you unlimited products, transactions, and 5 staff accounts.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Plan Comparison -->
+        <div class="col-12 col-lg-6">
+          <div class="ran-card h-100">
+            <div class="ran-card-header">
+              <h6><i class="bi bi-bar-chart me-2 text-success"></i>Plan Comparison</h6>
+            </div>
+            <div class="ran-card-body">
+              <div class="compare-head">
+                <div class="c-label">Feature</div>
+                <div class="c-free">Free</div>
+                <div class="c-pro" style="color:var(--ran-primary);">Pro</div>
+              </div>
+              <div class="compare-row">
+                <div class="c-label">Products</div>
+                <div class="c-free" style="color:var(--ran-text-muted);">50</div>
+                <div class="c-pro"><i class="bi bi-infinity text-success"></i></div>
+              </div>
+              <div class="compare-row">
+                <div class="c-label">Transactions / month</div>
+                <div class="c-free" style="color:var(--ran-text-muted);">100</div>
+                <div class="c-pro"><i class="bi bi-infinity text-success"></i></div>
+              </div>
+              <div class="compare-row">
+                <div class="c-label">Staff accounts</div>
+                <div class="c-free" style="color:var(--ran-text-muted);">1</div>
+                <div class="c-pro" style="color:var(--ran-primary);font-weight:700;">5</div>
+              </div>
+              <div class="compare-row">
+                <div class="c-label">WhatsApp reports</div>
+                <div class="c-free"><i class="bi bi-x-circle text-danger"></i></div>
+                <div class="c-pro"><i class="bi bi-check-circle-fill text-success"></i></div>
+              </div>
+              <div class="compare-row">
+                <div class="c-label">AI tax insights</div>
+                <div class="c-free"><i class="bi bi-x-circle text-danger"></i></div>
+                <div class="c-pro"><i class="bi bi-check-circle-fill text-success"></i></div>
+              </div>
+              <div class="compare-row">
+                <div class="c-label">Market intelligence</div>
+                <div class="c-free"><i class="bi bi-x-circle text-danger"></i></div>
+                <div class="c-pro"><i class="bi bi-check-circle-fill text-success"></i></div>
+              </div>
+              <div class="compare-row">
+                <div class="c-label">Tax report export</div>
+                <div class="c-free"><i class="bi bi-x-circle text-danger"></i></div>
+                <div class="c-pro"><i class="bi bi-check-circle-fill text-success"></i></div>
+              </div>
+              <div class="compare-row">
+                <div class="c-label">Priority support</div>
+                <div class="c-free"><i class="bi bi-x-circle text-danger"></i></div>
+                <div class="c-pro"><i class="bi bi-check-circle-fill text-success"></i></div>
+              </div>
+              <div class="mt-3">
+                <button class="btn-ran btn-ran-primary btn-ran-full" onclick="RANToast('Redirecting to payment...','info')">
+                  <i class="bi bi-stars me-1"></i> Upgrade to Solo Pro — ₦2,500/mo
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Billing History Table -->
+      <div class="ran-card" style="overflow:hidden; min-width:0;">
+        <div class="ran-card-header">
+          <h6><i class="bi bi-receipt me-2 text-success"></i>Billing History</h6>
+        </div>
+        <div class="table-responsive">
+          <div style="min-width:700px;">
+            <table id="solo-billing-table" data-paginate="true" class="rs-table">
+              <thead>
+                <tr>
+                  <th>Invoice</th>
+                  <th>Plan</th>
+                  <th>Amount</th>
+                  <th>Date</th>
+                  <th>Method</th>
+                  <th>Status</th>
+                  <th>Receipt</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td colspan="7" style="text-align:center;padding:3rem 1rem;">
+                    <div style="color:var(--ran-text-muted);">
+                      <i class="bi bi-credit-card" style="font-size:2.5rem;display:block;margin-bottom:.75rem;opacity:.4;"></i>
+                      <div style="font-weight:600;font-size:.88rem;margin-bottom:.3rem;">No payment history yet</div>
+                      <div style="font-size:.8rem;">You're on the free plan. Upgrade to Solo Pro to unlock all features.</div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div><!-- /table-responsive -->
+      </div><!-- /ran-card -->
+
+    </main>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../../assets/js/ran.js"></script>
+</body>
+</html>

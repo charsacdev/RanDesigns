@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Billing — RAN Business Pro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <link href="../../assets/css/ran.css" rel="stylesheet"/>
+  <link href="../../assets/css/business.css" rel="stylesheet"/>
+  
+</head>
+<body>
+<div class="ran-layout">
+
+  <aside class="ran-sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="bi bi-grid-fill"></i></div>
+      <div class="brand-text">Record Am Now <small>Business Suite</small></div>
+    </div>
+    <div class="sidebar-role">Manager</div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Overview</div>
+      <a href="manager.html" class="sidebar-link"><i class="bi bi-speedometer2"></i> Dashboard</a>
+      <div class="sidebar-section-label">Inventory</div>
+      <a href="add-product.html" class="sidebar-link"><i class="bi bi-plus-circle"></i> Add Product</a>
+      <a href="products.html" class="sidebar-link"><i class="bi bi-box-seam"></i> Products &amp; Prices</a>
+      <a href="inventory.html" class="sidebar-link"><i class="bi bi-arrow-left-right"></i> Inventory Journey</a>
+      <a href="orders.html" class="sidebar-link"><i class="bi bi-truck"></i> Purchase Orders</a>
+      <div class="sidebar-section-label">Sales</div>
+      <a href="sales.html" class="sidebar-link"><i class="bi bi-receipt"></i> Sales History</a>
+      <div class="sidebar-section-label">Team</div>
+      <a href="employees.html" class="sidebar-link"><i class="bi bi-people"></i> Team</a>
+      <div class="sidebar-section-label">Finance</div>
+      <a href="expenses.html" class="sidebar-link"><i class="bi bi-wallet2"></i> Expenses</a>
+      <a href="losses.html" class="sidebar-link"><i class="bi bi-exclamation-triangle"></i> Losses</a>
+      <a href="tax-report.html" class="sidebar-link"><i class="bi bi-file-earmark-text"></i> Tax Report</a>
+      <div class="sidebar-section-label">Intelligence</div>
+      <a href="market-intelligence.html" class="sidebar-link"><i class="bi bi-graph-up-arrow"></i> Market Intel <span class="badge-nav">Pro</span></a>
+      <div class="sidebar-section-label">Account</div>
+      <a href="profile.html" class="sidebar-link"><i class="bi bi-person-circle"></i> Profile</a>
+      <a href="billing.html" class="sidebar-link active"><i class="bi bi-credit-card"></i> Billing</a>
+      <a href="../../auth/login.html" class="sidebar-link"><i class="bi bi-box-arrow-right"></i> Sign Out</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="avatar">AM</div>
+        <div class="user-info"><div class="user-name">Ade Michael</div><div class="user-role">Manager</div></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="ran-overlay"></div>
+
+  <div class="ran-main">
+    <header class="ran-header">
+      <button class="header-toggle"><i class="bi bi-list"></i></button>
+      <h1 class="header-title">Billing &amp; Subscription</h1>
+      
+      <div class="header-actions ms-auto">
+        
+        <div class="header-avatar">AM</div>
+      </div>
+    </header>
+
+    <main class="ran-content">
+
+      <div class="d-flex align-items-start justify-content-between mb-4 flex-wrap gap-3">
+        <div>
+          <h2 class="mb-1 fw-700" style="font-size:1.4rem;">Billing &amp; Subscription</h2>
+          <nav aria-label="breadcrumb"><ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="manager.html" class="text-primary-ran">Account</a></li>
+            <li class="breadcrumb-item active text-muted-ran">Billing</li>
+          </ol></nav>
+        </div>
+      </div>
+
+      <!-- Current Plan Banner -->
+      <div class="ran-card mb-4" style="background:linear-gradient(135deg,var(--ran-primary) 0%,#0d7a4e 100%);color:#fff;border:none;">
+        <div class="ran-card-body" style="padding:1.5rem;">
+          <div class="row align-items-center g-3">
+            <div class="col-12 col-md-8">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <i class="bi bi-patch-check-fill" style="font-size:1.3rem;color:#a7f3d0;"></i>
+                <span style="font-size:.82rem;font-weight:700;background:rgba(255,255,255,.15);padding:.2rem .75rem;border-radius:20px;">ACTIVE PLAN</span>
+              </div>
+              <h3 class="fw-800 mb-1" style="font-size:1.5rem;color:#fff;">Business Pro Plan</h3>
+              <p style="opacity:.85;font-size:.85rem;margin-bottom:.75rem;">Unlimited staff · Market Intelligence · AI Tax Optimization · WhatsApp Reports · Priority Support</p>
+              <div class="d-flex gap-3 flex-wrap" style="font-size:.82rem;">
+                <span><i class="bi bi-calendar3 me-1"></i>Renews July 1, 2026</span>
+                <span><i class="bi bi-people me-1"></i>7 staff active</span>
+                <span><i class="bi bi-credit-card me-1"></i>Mastercard •••• 4521</span>
+              </div>
+            </div>
+            <div class="col-12 col-md-4 text-md-end">
+              <div style="font-size:.8rem;opacity:.75;margin-bottom:.25rem;">Monthly Plan</div>
+              <div style="font-size:2.5rem;font-weight:800;color:#fff;line-height:1;">₦12,000</div>
+              <div style="font-size:.78rem;opacity:.7;">/month · billed monthly</div>
+              <div class="d-flex gap-2 mt-3 justify-content-md-end flex-wrap">
+                <button class="btn-ran btn-ran-sm" style="background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.3);color:#fff;border-radius:8px;padding:.4rem 1rem;font-size:.82rem;font-weight:700;" onclick="RANToast('Opening payment method update...','info')"><i class="bi bi-pencil me-1"></i>Update Card</button>
+                <button class="btn-ran btn-ran-sm" style="background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.3);color:#fff;border-radius:8px;padding:.4rem 1rem;font-size:.82rem;font-weight:700;" onclick="RANConfirm('Cancel your Business Pro subscription? You will lose access to Market Intelligence and team features.',()=>RANToast('Cancellation request received. Your plan continues until July 1.','warning','Cancellation Requested'))"><i class="bi bi-x-circle me-1"></i>Cancel Plan</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4 mb-4">
+
+        <!-- Plan Comparison -->
+        <div class="col-12 col-lg-8">
+          <div class="ran-card">
+            <div class="ran-card-header"><h6><i class="bi bi-diagram-3 me-2 text-primary-ran"></i>Available Plans</h6><small class="text-muted-ran">Compare and switch plans</small></div>
+            <div class="ran-card-body">
+              <div class="row g-3">
+                <!-- Solo Plan -->
+                <div class="col-12 col-md-4">
+                  <div class="plan-card">
+                    <div class="fw-700 mb-1" style="font-size:.9rem;">Solo</div>
+                    <div class="plan-price">₦0<span>/mo</span></div>
+                    <div style="font-size:.78rem;color:var(--ran-text-muted);margin-bottom:1rem;">For individual traders</div>
+                    <ul class="feature-list">
+                      <li class="included"><i class="bi bi-check-circle-fill"></i>Basic inventory</li>
+                      <li class="included"><i class="bi bi-check-circle-fill"></i>Sales recording</li>
+                      <li class="included"><i class="bi bi-check-circle-fill"></i>Voice input</li>
+                      <li class="excluded"><i class="bi bi-x-circle"></i>Team features</li>
+                      <li class="excluded"><i class="bi bi-x-circle"></i>Market Intelligence</li>
+                      <li class="excluded"><i class="bi bi-x-circle"></i>Tax optimization</li>
+                    </ul>
+                    <button class="btn-ran btn-ran-outline btn-ran-full mt-3" onclick="RANToast('To downgrade to Solo, all staff accounts will be removed. Contact support.','warning')">Downgrade</button>
+                  </div>
+                </div>
+                <!-- Business Starter -->
+                <div class="col-12 col-md-4">
+                  <div class="plan-card">
+                    <div class="fw-700 mb-1" style="font-size:.9rem;">Business Starter</div>
+                    <div class="plan-price">₦6,000<span>/mo</span></div>
+                    <div style="font-size:.78rem;color:var(--ran-text-muted);margin-bottom:1rem;">Up to 3 staff</div>
+                    <ul class="feature-list">
+                      <li class="included"><i class="bi bi-check-circle-fill"></i>Everything in Solo</li>
+                      <li class="included"><i class="bi bi-check-circle-fill"></i>Up to 3 staff accounts</li>
+                      <li class="included"><i class="bi bi-check-circle-fill"></i>Multi-role (Cashier, Keeper)</li>
+                      <li class="included"><i class="bi bi-check-circle-fill"></i>Basic tax reports</li>
+                      <li class="excluded"><i class="bi bi-x-circle"></i>Market Intelligence</li>
+                      <li class="excluded"><i class="bi bi-x-circle"></i>AI optimization</li>
+                    </ul>
+                    <button class="btn-ran btn-ran-outline btn-ran-full mt-3" onclick="RANToast('To switch to Starter, Market Intelligence access will be removed.','warning')">Downgrade</button>
+                  </div>
+                </div>
+                <!-- Business Pro — Active -->
+                <div class="col-12 col-md-4">
+                  <div class="plan-card active-plan">
+                    <div class="plan-badge"><i class="bi bi-patch-check-fill me-1"></i>Your Current Plan</div>
+                    <div class="fw-700 mb-1" style="font-size:.9rem;">Business Pro</div>
+                    <div class="plan-price">₦12,000<span>/mo</span></div>
+                    <div style="font-size:.78rem;color:var(--ran-text-muted);margin-bottom:1rem;">Unlimited staff</div>
+                    <ul class="feature-list">
+                      <li class="included"><i class="bi bi-check-circle-fill"></i>Everything in Starter</li>
+                      <li class="included"><i class="bi bi-check-circle-fill"></i>Unlimited staff accounts</li>
+                      <li class="included"><i class="bi bi-check-circle-fill"></i><strong>Market Intelligence</strong></li>
+                      <li class="included"><i class="bi bi-check-circle-fill"></i>AI tax optimization</li>
+                      <li class="included"><i class="bi bi-check-circle-fill"></i>WhatsApp weekly reports</li>
+                      <li class="included"><i class="bi bi-check-circle-fill"></i>Priority support</li>
+                    </ul>
+                    <button class="btn-ran btn-ran-primary btn-ran-full mt-3" disabled style="opacity:.7;cursor:default;"><i class="bi bi-check-circle me-1"></i>Active</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Usage Stats -->
+        <div class="col-12 col-lg-4">
+          <div class="ran-card h-100">
+            <div class="ran-card-header"><h6><i class="bi bi-bar-chart me-2 text-primary-ran"></i>Usage This Month</h6></div>
+            <div class="ran-card-body d-flex flex-column gap-4">
+              <div>
+                <div class="d-flex justify-content-between mb-1" style="font-size:.82rem;"><span>Staff Accounts</span><span class="fw-600">7 / Unlimited</span></div>
+                <div class="usage-bar"><div class="usage-bar-fill" style="width:35%;"></div></div>
+                <div style="font-size:.72rem;color:var(--ran-text-muted);margin-top:.25rem;">7 active staff members</div>
+              </div>
+              <div>
+                <div class="d-flex justify-content-between mb-1" style="font-size:.82rem;"><span>Sales Transactions</span><span class="fw-600">187 / Unlimited</span></div>
+                <div class="usage-bar"><div class="usage-bar-fill" style="width:62%;"></div></div>
+                <div style="font-size:.72rem;color:var(--ran-text-muted);margin-top:.25rem;">187 sales recorded this month</div>
+              </div>
+              <div>
+                <div class="d-flex justify-content-between mb-1" style="font-size:.82rem;"><span>Products in System</span><span class="fw-600">8 / Unlimited</span></div>
+                <div class="usage-bar"><div class="usage-bar-fill" style="width:10%;"></div></div>
+              </div>
+              <div>
+                <div class="d-flex justify-content-between mb-1" style="font-size:.82rem;"><span>Market Data Points</span><span class="fw-600">1,847</span></div>
+                <div class="usage-bar"><div class="usage-bar-fill" style="width:92%;"></div></div>
+                <div style="font-size:.72rem;color:var(--ran-text-muted);margin-top:.25rem;">Real-time market intelligence</div>
+              </div>
+              <div class="alert-ran alert-ran-success mt-auto" style="padding:.65rem 1rem;">
+                <i class="bi bi-check-circle-fill"></i>
+                <div style="font-size:.78rem;">All Business Pro features are fully active. No limits reached.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Invoice History -->
+      <div class="ran-card">
+        <div class="ran-card-header"><h6><i class="bi bi-receipt me-2 text-primary-ran"></i>Invoice History</h6><small class="text-muted-ran">Last 6 payments</small></div>
+        <div class="ran-card-body p-0">
+          <div class="invoice-row">
+            <div style="width:36px;height:36px;border-radius:8px;background:var(--ran-primary-bg);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="bi bi-file-earmark-text" style="color:var(--ran-primary);"></i></div>
+            <div class="flex-grow-1"><div class="fw-600" style="font-size:.85rem;">Business Pro — July 2026</div><div style="font-size:.75rem;color:var(--ran-text-muted);">Upcoming · July 1, 2026</div></div>
+            <span class="invoice-status-upcoming">Upcoming</span>
+            <span class="fw-700" style="min-width:80px;text-align:right;">₦12,000</span>
+            <button class="btn-ran btn-ran-ghost btn-ran-sm ms-2" onclick="RANToast('Invoice not yet generated.','info')"><i class="bi bi-download"></i></button>
+          </div>
+          <div class="invoice-row">
+            <div style="width:36px;height:36px;border-radius:8px;background:var(--ran-primary-bg);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="bi bi-file-earmark-text" style="color:var(--ran-primary);"></i></div>
+            <div class="flex-grow-1"><div class="fw-600" style="font-size:.85rem;">Business Pro — June 2026</div><div style="font-size:.75rem;color:var(--ran-text-muted);">Paid June 1, 2026 · Mastercard •••• 4521</div></div>
+            <span class="invoice-status-paid"><i class="bi bi-check-circle me-1"></i>Paid</span>
+            <span class="fw-700" style="min-width:80px;text-align:right;">₦12,000</span>
+            <button class="btn-ran btn-ran-ghost btn-ran-sm ms-2" onclick="RANToast('Downloading June 2026 invoice...','info')"><i class="bi bi-download"></i></button>
+          </div>
+          <div class="invoice-row">
+            <div style="width:36px;height:36px;border-radius:8px;background:var(--ran-primary-bg);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="bi bi-file-earmark-text" style="color:var(--ran-primary);"></i></div>
+            <div class="flex-grow-1"><div class="fw-600" style="font-size:.85rem;">Business Pro — May 2026</div><div style="font-size:.75rem;color:var(--ran-text-muted);">Paid May 1, 2026 · Mastercard •••• 4521</div></div>
+            <span class="invoice-status-paid"><i class="bi bi-check-circle me-1"></i>Paid</span>
+            <span class="fw-700" style="min-width:80px;text-align:right;">₦12,000</span>
+            <button class="btn-ran btn-ran-ghost btn-ran-sm ms-2" onclick="RANToast('Downloading May 2026 invoice...','info')"><i class="bi bi-download"></i></button>
+          </div>
+          <div class="invoice-row">
+            <div style="width:36px;height:36px;border-radius:8px;background:var(--ran-primary-bg);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="bi bi-file-earmark-text" style="color:var(--ran-primary);"></i></div>
+            <div class="flex-grow-1"><div class="fw-600" style="font-size:.85rem;">Business Pro — Apr 2026</div><div style="font-size:.75rem;color:var(--ran-text-muted);">Paid Apr 1, 2026 · Mastercard •••• 4521</div></div>
+            <span class="invoice-status-paid"><i class="bi bi-check-circle me-1"></i>Paid</span>
+            <span class="fw-700" style="min-width:80px;text-align:right;">₦12,000</span>
+            <button class="btn-ran btn-ran-ghost btn-ran-sm ms-2" onclick="RANToast('Downloading April 2026 invoice...','info')"><i class="bi bi-download"></i></button>
+          </div>
+          <div class="invoice-row">
+            <div style="width:36px;height:36px;border-radius:8px;background:var(--ran-primary-bg);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="bi bi-file-earmark-text" style="color:var(--ran-primary);"></i></div>
+            <div class="flex-grow-1"><div class="fw-600" style="font-size:.85rem;">Business Pro — Mar 2026</div><div style="font-size:.75rem;color:var(--ran-text-muted);">Paid Mar 1, 2026 · Mastercard •••• 4521</div></div>
+            <span class="invoice-status-paid"><i class="bi bi-check-circle me-1"></i>Paid</span>
+            <span class="fw-700" style="min-width:80px;text-align:right;">₦12,000</span>
+            <button class="btn-ran btn-ran-ghost btn-ran-sm ms-2" onclick="RANToast('Downloading March 2026 invoice...','info')"><i class="bi bi-download"></i></button>
+          </div>
+        </div>
+        <div class="ran-card-footer"><small class="text-muted-ran"><i class="bi bi-shield-check me-1" style="color:var(--ran-primary);"></i>Payments are processed securely via Paystack. Your card data is never stored on RAN servers.</small></div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../../assets/js/ran.js"></script>
+</body>
+</html>

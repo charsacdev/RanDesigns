@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Platform Analytics — RAN Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="../assets/css/ran.css" rel="stylesheet" />
+  <link href="../assets/css/admin.css" rel="stylesheet"/>
+  
+</head>
+<body>
+<div class="ran-layout admin-layout">
+
+  <!-- Sidebar -->
+  <aside class="ran-sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="bi bi-shield-fill-check"></i></div>
+      <div class="brand-text">RAN Admin <small>Platform Management</small></div>
+    </div>
+    <div class="sidebar-role" style="background:rgba(96,165,250,.15);color:#93c5fd;">Super Admin</div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Overview</div>
+      <a href="dashboard.html" class="sidebar-link"><i class="bi bi-speedometer2"></i> Dashboard</a>
+      <div class="sidebar-section-label">Management</div>
+      <a href="businesses.html" class="sidebar-link"><i class="bi bi-building"></i> Businesses <span class="badge-nav">1,248</span></a>
+      <a href="partners.html" class="sidebar-link"><i class="bi bi-people"></i> Partners <span class="badge-nav">412</span></a>
+      <div class="sidebar-section-label">Revenue</div>
+      <a href="subscriptions.html" class="sidebar-link"><i class="bi bi-credit-card"></i> Subscriptions</a>
+      <div class="sidebar-section-label">Insights</div>
+      <a href="analytics.html" class="sidebar-link active"><i class="bi bi-graph-up-arrow"></i> Analytics</a>
+      <div class="sidebar-section-label">System</div>
+      <a href="settings.html" class="sidebar-link"><i class="bi bi-gear"></i> Settings</a>
+      <a href="login.html" class="sidebar-link"><i class="bi bi-box-arrow-right"></i> Sign Out</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="avatar" style="background:rgba(96,165,250,.2);">SA</div>
+        <div class="user-info">
+          <div class="user-name">Super Admin</div>
+          <div class="user-role">admin@ran.ng</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="ran-overlay"></div>
+
+  <div class="ran-main">
+    <header class="ran-header">
+      <button class="header-toggle"><i class="bi bi-list"></i></button>
+      <h1 class="header-title ms-2">Platform Analytics</h1>
+      <div class="header-actions ms-auto">
+        <!-- Date Range Filter -->
+        <div class="d-none d-lg-flex align-items-center gap-2 me-2">
+          <label class="text-muted-ran mb-0" style="font-size:.78rem;font-weight:600;">Date Range:</label>
+          <input type="date" id="startDatePicker" class="form-control form-control-sm" style="width:130px; font-size:.75rem; border:1px solid var(--ran-border);" value="2026-06-01" />
+          <span class="text-muted-ran" style="font-size:.75rem;font-weight:bold;">to</span>
+          <input type="date" id="endDatePicker" class="form-control form-control-sm" style="width:130px; font-size:.75rem; border:1px solid var(--ran-border);" value="2026-06-30" />
+          <button class="btn btn-sm btn-ran-primary py-1 px-2" onclick="applyCustomDateRange()" style="font-size:.75rem; border-radius:4px; font-weight:700;">Apply</button>
+        </div>
+        <div class="header-avatar" style="background:#1e3a5f;">SA</div>
+        <span class="fw-semibold d-none d-sm-inline" style="font-size: .85rem; color: var(--ran-text);">Super Admin</span>
+      </div>
+    </header>
+
+    <main class="ran-content">
+
+      <!-- Page Header -->
+      <div class="page-header mb-4">
+        <h1 style="font-size:1.35rem;margin-bottom:.2rem;">Platform Analytics</h1>
+        <p class="mb-0" style="font-size:.8rem;color:var(--ran-text-muted);">Deep insights into product listings, sales velocity, and inventory statistics</p>
+      </div>
+
+      <!-- Filters & State Select Toolbar -->
+      <div class="ran-card mb-4">
+        <div class="ran-card-body py-3">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <div class="d-flex gap-1 flex-wrap">
+              <button class="date-filter-btn active" id="btnPresetThisMonth" onclick="setPresetFilter('This Month', this)">This Month</button>
+              <button class="date-filter-btn" onclick="setPresetFilter('Last Month', this)">Last Month</button>
+              <button class="date-filter-btn" onclick="setPresetFilter('Last 3 Months', this)">Last 3 Months</button>
+              <button class="date-filter-btn" onclick="setPresetFilter('This Year', this)">This Year</button>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <label class="fw-semibold text-muted-ran mb-0" style="font-size:.84rem;">Filter by State:</label>
+              <select id="stateFilterSelect" class="form-select form-select-sm" style="width: 180px; font-size: .83rem; padding:.35rem .75rem; border: 1.5px solid var(--ran-border); border-radius: 8px;">
+                <option value="">All States</option>
+                <option value="Lagos">Lagos</option>
+                <option value="Abuja">Abuja FCT</option>
+                <option value="Kano">Kano</option>
+                <option value="Rivers">Rivers</option>
+                <option value="Oyo">Oyo</option>
+                <option value="Enugu">Enugu</option>
+                <option value="Delta">Delta</option>
+                <option value="Kaduna">Kaduna</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Metrics -->
+      <div class="row g-3 mb-4">
+        <div class="col-12 col-sm-6 col-md-3">
+          <div class="stat-card">
+            <div class="stat-icon teal"><i class="bi bi-box-seam"></i></div>
+            <div class="stat-label">Total Products Listed</div>
+            <div class="stat-value" id="statProductsListed" style="font-size:1.25rem;">284,512</div>
+            <div class="stat-change up" id="statProductsSub"><i class="bi bi-arrow-up-short"></i>+12,480 this week</div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-3">
+          <div class="stat-card">
+            <div class="stat-icon blue"><i class="bi bi-shop"></i></div>
+            <div class="stat-label">Avg Products / Store</div>
+            <div class="stat-value" id="statAvgProducts" style="font-size:1.25rem;">228 items</div>
+            <div class="stat-change up" id="statAvgSub"><i class="bi bi-arrow-up-short"></i>Active inventory</div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-3">
+          <div class="stat-card">
+            <div class="stat-icon green"><i class="bi bi-speedometer"></i></div>
+            <div class="stat-label">Sales Velocity</div>
+            <div class="stat-value" id="statSalesVelocity" style="font-size:1.25rem;">1,480 units/hr</div>
+            <div class="stat-change up" id="statVelocitySub"><i class="bi bi-arrow-up-short"></i>Platform checkout speed</div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-3">
+          <div class="stat-card">
+            <div class="stat-icon purple"><i class="bi bi-activity"></i></div>
+            <div class="stat-label">Listing Activity</div>
+            <div class="stat-value" id="statListingActivity" style="font-size:1.25rem;">94% active</div>
+            <div class="stat-change up" id="statActivitySub"><i class="bi bi-arrow-up-short"></i>Updated this week</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Growth Chart + Business Health -->
+      <div class="row g-3 mb-4">
+        <!-- Growth Chart -->
+        <div class="col-lg-7">
+          <div class="ran-card">
+            <div class="ran-card-header">
+              <h6><i class="bi bi-bar-chart-fill me-2" style="color:#059669;"></i>New Businesses — Monthly Growth</h6>
+              <span class="badge-ran badge-success">+185% YoY</span>
+            </div>
+            <div class="ran-card-body">
+              <div class="bar-chart">
+                <div class="bar-col">
+                  <div class="bar-value">86</div>
+                  <div class="bar-fill" style="height:33%;"></div>
+                  <div class="bar-label">Jan</div>
+                </div>
+                <div class="bar-col">
+                  <div class="bar-value">102</div>
+                  <div class="bar-fill" style="height:39%;"></div>
+                  <div class="bar-label">Feb</div>
+                </div>
+                <div class="bar-col">
+                  <div class="bar-value">148</div>
+                  <div class="bar-fill" style="height:57%;"></div>
+                  <div class="bar-label">Mar</div>
+                </div>
+                <div class="bar-col">
+                  <div class="bar-value">186</div>
+                  <div class="bar-fill" style="height:72%;"></div>
+                  <div class="bar-label">Apr</div>
+                </div>
+                <div class="bar-col">
+                  <div class="bar-value">224</div>
+                  <div class="bar-fill" style="height:86%;"></div>
+                  <div class="bar-label">May</div>
+                </div>
+                <div class="bar-col">
+                  <div class="bar-value">260</div>
+                  <div class="bar-fill" style="height:100%;background:linear-gradient(180deg,#34d399,#0f766e);"></div>
+                  <div class="bar-label" style="color:var(--ran-primary);font-weight:700;">Jun</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Stock Status Distribution -->
+        <div class="col-lg-5">
+          <div class="ran-card h-100">
+            <div class="ran-card-header">
+              <h6><i class="bi bi-pie-chart-fill me-2" style="color:#0a6640;"></i>Stock Status Distribution</h6>
+              <span style="font-size:.78rem;color:var(--ran-text-muted);">Platform listings</span>
+            </div>
+            <div class="ran-card-body">
+              <!-- Donut Chart Placeholder -->
+              <div style="position:relative;width:150px;height:150px;margin:0 auto 1.25rem;border-radius:50%;background:conic-gradient(#059669 0% 68%,#f59e0b 68% 86%,#ef4444 86% 100%);" id="stockStatusDonut">
+                <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:88px;height:88px;background:#fff;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+                  <div style="font-size:.65rem;color:var(--ran-text-muted);font-weight:600;">LISTINGS</div>
+                  <div style="font-size:1.05rem;font-weight:800;color:var(--ran-dark);" id="donutListingLabel">Active</div>
+                </div>
+              </div>
+              <div>
+                <div class="health-dist-row">
+                  <div class="health-color-dot" style="background:#059669;"></div>
+                  <div class="flex-grow-1" style="font-size:.83rem;font-weight:600;">In Stock (Optimal)</div>
+                  <div style="font-weight:700;font-size:.88rem;" id="stockInStockCount">193,468</div>
+                  <div style="font-size:.72rem;color:var(--ran-text-muted);min-width:32px;text-align:right;" id="stockInStockPct">68%</div>
+                </div>
+                <div class="health-dist-row">
+                  <div class="health-color-dot" style="background:#f59e0b;"></div>
+                  <div class="flex-grow-1" style="font-size:.83rem;font-weight:600;">Low Stock Warning</div>
+                  <div style="font-weight:700;font-size:.88rem;" id="stockLowStockCount">51,212</div>
+                  <div style="font-size:.72rem;color:var(--ran-text-muted);min-width:32px;text-align:right;" id="stockLowStockPct">18%</div>
+                </div>
+                <div class="health-dist-row">
+                  <div class="health-color-dot" style="background:#ef4444;"></div>
+                  <div class="flex-grow-1" style="font-size:.83rem;font-weight:600;">Out of Stock</div>
+                  <div style="font-weight:700;font-size:.88rem;" id="stockOutStockCount">39,832</div>
+                  <div style="font-size:.72rem;color:var(--ran-text-muted);min-width:32px;text-align:right;" id="stockOutStockPct">14%</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Geographic + Feature Adoption -->
+      <div class="row g-3 mb-4">
+        <!-- Geographic Breakdown -->
+        <div class="col-lg-6">
+          <div class="ran-card h-100" style="overflow:hidden; min-width:0;">
+            <div class="ran-card-header">
+              <h6><i class="bi bi-map me-2" style="color:#c2410c;"></i>Geographic Breakdown</h6>
+              <button class="btn-ran btn-ran-ghost btn-ran-sm"><i class="bi bi-download me-1"></i>Export</button>
+            </div>
+            <div class="table-responsive">
+              <div style="min-width:700px;">
+                <table class="rs-table w-100" id="geo-table">
+                    <thead>
+                      <tr>
+                        <th>#</th>
+                        <th>State</th>
+                        <th>Businesses</th>
+                        <th>Revenue</th>
+                        <th>Growth</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td style="font-weight:700;color:var(--ran-text-muted);">1</td>
+                        <td><strong>Lagos</strong></td>
+                        <td>642</td>
+                        <td>₦11.4M</td>
+                        <td><span class="stat-change up"><i class="bi bi-arrow-up-short"></i>+22%</span></td>
+                      </tr>
+                      <tr>
+                        <td style="font-weight:700;color:var(--ran-text-muted);">2</td>
+                        <td><strong>Abuja FCT</strong></td>
+                        <td>148</td>
+                        <td>₦2.8M</td>
+                        <td><span class="stat-change up"><i class="bi bi-arrow-up-short"></i>+31%</span></td>
+                      </tr>
+                      <tr>
+                        <td style="font-weight:700;color:var(--ran-text-muted);">3</td>
+                        <td><strong>Rivers</strong></td>
+                        <td>112</td>
+                        <td>₦1.9M</td>
+                        <td><span class="stat-change up"><i class="bi bi-arrow-up-short"></i>+28%</span></td>
+                      </tr>
+                      <tr>
+                        <td style="font-weight:700;color:var(--ran-text-muted);">4</td>
+                        <td><strong>Kano</strong></td>
+                        <td>94</td>
+                        <td>₦0.9M</td>
+                        <td><span class="stat-change up"><i class="bi bi-arrow-up-short"></i>+45%</span></td>
+                      </tr>
+                      <tr>
+                        <td style="font-weight:700;color:var(--ran-text-muted);">5</td>
+                        <td><strong>Anambra</strong></td>
+                        <td>82</td>
+                        <td>₦0.7M</td>
+                        <td><span class="stat-change up"><i class="bi bi-arrow-up-short"></i>+38%</span></td>
+                      </tr>
+                      <tr>
+                        <td style="font-weight:700;color:var(--ran-text-muted);">6</td>
+                        <td><strong>Abia</strong></td>
+                        <td>74</td>
+                        <td>₦0.6M</td>
+                        <td><span class="stat-change up"><i class="bi bi-arrow-up-short"></i>+52%</span></td>
+                      </tr>
+                      <tr>
+                        <td style="font-weight:700;color:var(--ran-text-muted);">7</td>
+                        <td><strong>Oyo</strong></td>
+                        <td>48</td>
+                        <td>₦0.4M</td>
+                        <td><span class="stat-change up"><i class="bi bi-arrow-up-short"></i>+19%</span></td>
+                      </tr>
+                      <tr>
+                        <td style="font-weight:700;color:var(--ran-text-muted);">8</td>
+                        <td><strong>Delta</strong></td>
+                        <td>22</td>
+                        <td>₦0.18M</td>
+                        <td><span class="stat-change up"><i class="bi bi-arrow-up-short"></i>+67%</span></td>
+                      </tr>
+                      <tr>
+                        <td style="font-weight:700;color:var(--ran-text-muted);">9</td>
+                        <td><strong>Enugu</strong></td>
+                        <td>14</td>
+                        <td>₦0.12M</td>
+                        <td><span class="stat-change up"><i class="bi bi-arrow-up-short"></i>+42%</span></td>
+                      </tr>
+                      <tr>
+                        <td style="font-weight:700;color:var(--ran-text-muted);">10</td>
+                        <td><strong>Others</strong></td>
+                        <td>12</td>
+                        <td>₦0.1M</td>
+                        <td><span class="stat-change up"><i class="bi bi-arrow-up-short"></i>+88%</span></td>
+                      </tr>
+                    </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Categories Distribution -->
+        <div class="col-lg-6">
+          <div class="ran-card h-100">
+            <div class="ran-card-header">
+              <h6><i class="bi bi-tags-fill me-2" style="color:#f59e0b;"></i>Product Categories Distribution</h6>
+              <span style="font-size:.78rem;color:var(--ran-text-muted);">Platform listings</span>
+            </div>
+            <div class="ran-card-body">
+              <div class="d-flex flex-column gap-3" id="categoryDistributionBody">
+                <!-- Dynamically populated via JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top Performing Businesses + AI Stats -->
+      <div class="row g-3">
+        <!-- Top Businesses -->
+        <div class="col-lg-7">
+          <div class="ran-card" style="overflow:hidden; min-width:0;">
+            <div class="ran-card-header">
+              <h6><i class="bi bi-trophy-fill me-2" style="color:#f59e0b;"></i>Top Performing Businesses</h6>
+              <span style="font-size:.78rem;color:var(--ran-text-muted);">By revenue recorded in RAN</span>
+            </div>
+            <div class="table-responsive">
+              <div style="min-width:700px;">
+                <table class="rs-table w-100" id="top-businesses-table">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Business</th>
+                      <th>Location</th>
+                      <th>Plan</th>
+                      <th id="revenueTableHeader">Revenue (Jun)</th>
+                      <th>Growth</th>
+                    </tr>
+                  </thead>
+                  <tbody id="topBusinessesTbody">
+                    <!-- Dynamically populated via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Usage Stats -->
+        <div class="col-lg-5">
+          <div class="ai-stat-card mb-3">
+            <div style="font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:rgba(147,197,253,.7);margin-bottom:1rem;">AI Usage — June 2026</div>
+            <div class="row g-3 mb-3">
+              <div class="col-6">
+                <div style="font-size:.72rem;color:rgba(147,197,253,.7);margin-bottom:.2rem;">Total AI Queries</div>
+                <div style="font-size:1.6rem;font-weight:800;line-height:1;">48,240</div>
+              </div>
+              <div class="col-6">
+                <div style="font-size:.72rem;color:rgba(147,197,253,.7);margin-bottom:.2rem;">Avg / Pro User</div>
+                <div style="font-size:1.6rem;font-weight:800;line-height:1;">57</div>
+              </div>
+            </div>
+            <hr style="border-color:rgba(255,255,255,.1);margin:.75rem 0;" />
+            <div style="font-size:.8rem;font-weight:600;color:rgba(147,197,253,.8);margin-bottom:.75rem;">Top Query Types</div>
+            <div class="d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center">
+                <span style="font-size:.8rem;">Stock restocking suggestions</span>
+                <span style="font-weight:700;font-size:.85rem;">32%</span>
+              </div>
+              <div class="adoption-bar" style="background:rgba(255,255,255,.1);"><div class="adoption-fill" style="width:32%;background:#60a5fa;"></div></div>
+              <div class="d-flex justify-content-between align-items-center">
+                <span style="font-size:.8rem;">Sales trend analysis</span>
+                <span style="font-weight:700;font-size:.85rem;">28%</span>
+              </div>
+              <div class="adoption-bar" style="background:rgba(255,255,255,.1);"><div class="adoption-fill" style="width:28%;background:#34d399;"></div></div>
+              <div class="d-flex justify-content-between align-items-center">
+                <span style="font-size:.8rem;">Tax calculation help</span>
+                <span style="font-weight:700;font-size:.85rem;">22%</span>
+              </div>
+              <div class="adoption-bar" style="background:rgba(255,255,255,.1);"><div class="adoption-fill" style="width:22%;background:#a78bfa;"></div></div>
+              <div class="d-flex justify-content-between align-items-center">
+                <span style="font-size:.8rem;">Price recommendations</span>
+                <span style="font-weight:700;font-size:.85rem;">18%</span>
+              </div>
+              <div class="adoption-bar" style="background:rgba(255,255,255,.1);"><div class="adoption-fill" style="width:18%;background:#fb923c;"></div></div>
+            </div>
+          </div>
+
+          <!-- AI Model info -->
+          <div class="ran-card">
+            <div class="ran-card-header">
+              <h6><i class="bi bi-cpu me-2" style="color:#6d28d9;"></i>AI Engine Stats</h6>
+            </div>
+            <div class="ran-card-body">
+              <div style="display:flex;justify-content:space-between;padding:.45rem 0;border-bottom:1px solid #f1f5f9;font-size:.83rem;">
+                <span style="color:var(--ran-text-muted);">Avg Response Time</span>
+                <span style="font-weight:700;">1.4s</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;padding:.45rem 0;border-bottom:1px solid #f1f5f9;font-size:.83rem;">
+                <span style="color:var(--ran-text-muted);">Query Success Rate</span>
+                <span style="font-weight:700;color:#059669;">98.6%</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;padding:.45rem 0;border-bottom:1px solid #f1f5f9;font-size:.83rem;">
+                <span style="color:var(--ran-text-muted);">Snap+Voice Accuracy</span>
+                <span style="font-weight:700;color:#059669;">94.2%</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;padding:.45rem 0;font-size:.83rem;">
+                <span style="color:var(--ran-text-muted);">Tokens Used (Jun)</span>
+                <span style="font-weight:700;">128M</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/ran.js"></script>
+<script>
+// Mock data structure by State
+const stateData = {
+  "All": {
+    totalProducts: 284512,
+    avgProducts: 228,
+    salesVelocity: 1480,
+    listingActivity: 94,
+    monthlyGrowth: [86, 102, 148, 186, 224, 260],
+    stockDist: { inStock: 193468, lowStock: 51212, outStock: 39832 },
+    categories: [
+      { name: "Electronics", count: 91043, pct: 32, color: "#1e3a5f", icon: "bi-laptop" },
+      { name: "Fashion & Apparel", count: 71128, pct: 25, color: "#10b981", icon: "bi-tag" },
+      { name: "Groceries & Food", count: 51212, pct: 18, color: "#f59e0b", icon: "bi-cart" },
+      { name: "Beauty & Cosmetics", count: 34141, pct: 12, color: "#a78bfa", icon: "bi-heart" },
+      { name: "Home & Kitchen", count: 22760, pct: 8, color: "#fb923c", icon: "bi-house" },
+      { name: "Others", count: 14228, pct: 5, color: "#6b7280", icon: "bi-box" }
+    ],
+    businesses: [
+      { name: "Victoria Island Supermart", location: "VI, Lagos", plan: "Biz Pro", rev: 2140000, growth: "+18%" },
+      { name: "Lekki Premium Store", location: "Lekki, Lagos", plan: "Biz Pro", rev: 1680000, growth: "+24%" },
+      { name: "Abuja Electronics Hub", location: "Wuse 2, Abuja", plan: "Biz Pro", rev: 1240000, growth: "+31%" },
+      { name: "Ikeja Electronics", location: "Ikeja, Lagos", plan: "Biz Pro", rev: 840000, growth: "+12%" },
+      { name: "Okafor Superstore", location: "Enugu, Enugu", plan: "Biz Pro", rev: 620000, growth: "+44%" }
+    ]
+  },
+  "Lagos": {
+    totalProducts: 142256,
+    avgProducts: 280,
+    salesVelocity: 820,
+    listingActivity: 96,
+    monthlyGrowth: [40, 52, 75, 96, 115, 138],
+    stockDist: { inStock: 99579, lowStock: 24183, outStock: 18494 },
+    categories: [
+      { name: "Electronics", count: 48367, pct: 34, color: "#1e3a5f", icon: "bi-laptop" },
+      { name: "Fashion & Apparel", count: 38409, pct: 27, color: "#10b981", icon: "bi-tag" },
+      { name: "Groceries & Food", count: 22760, pct: 16, color: "#f59e0b", icon: "bi-cart" },
+      { name: "Beauty & Cosmetics", count: 17070, pct: 12, color: "#a78bfa", icon: "bi-heart" },
+      { name: "Home & Kitchen", count: 11380, pct: 8, color: "#fb923c", icon: "bi-house" },
+      { name: "Others", count: 4270, pct: 3, color: "#6b7280", icon: "bi-box" }
+    ],
+    businesses: [
+      { name: "Victoria Island Supermart", location: "VI, Lagos", plan: "Biz Pro", rev: 2140000, growth: "+18%" },
+      { name: "Lekki Premium Store", location: "Lekki, Lagos", plan: "Biz Pro", rev: 1680000, growth: "+24%" },
+      { name: "Ikeja Electronics", location: "Ikeja, Lagos", plan: "Biz Pro", rev: 840000, growth: "+12%" },
+      { name: "Surulere Retailers", location: "Surulere, Lagos", plan: "Biz Pro", rev: 590000, growth: "+15%" },
+      { name: "Yaba Tech Store", location: "Yaba, Lagos", plan: "Solo Pro", rev: 320000, growth: "+8%" }
+    ]
+  },
+  "Abuja": {
+    totalProducts: 48512,
+    avgProducts: 210,
+    salesVelocity: 240,
+    listingActivity: 93,
+    monthlyGrowth: [15, 18, 26, 32, 39, 46],
+    stockDist: { inStock: 31532, lowStock: 9702, outStock: 7278 },
+    categories: [
+      { name: "Electronics", count: 14553, pct: 30, color: "#1e3a5f", icon: "bi-laptop" },
+      { name: "Fashion & Apparel", count: 12128, pct: 25, color: "#10b981", icon: "bi-tag" },
+      { name: "Groceries & Food", count: 9702, pct: 20, color: "#f59e0b", icon: "bi-cart" },
+      { name: "Beauty & Cosmetics", count: 5821, pct: 12, color: "#a78bfa", icon: "bi-heart" },
+      { name: "Home & Kitchen", count: 3880, pct: 8, color: "#fb923c", icon: "bi-house" },
+      { name: "Others", count: 2428, pct: 5, color: "#6b7280", icon: "bi-box" }
+    ],
+    businesses: [
+      { name: "Abuja Electronics Hub", location: "Wuse 2, Abuja", plan: "Biz Pro", rev: 1240000, growth: "+31%" },
+      { name: "Garki Grocers", location: "Garki, Abuja", plan: "Biz Pro", rev: 510000, growth: "+20%" },
+      { name: "Wuse Fashion", location: "Wuse II, Abuja", plan: "Solo Pro", rev: 280000, growth: "+15%" },
+      { name: "Maitama Boutique", location: "Maitama, Abuja", plan: "Biz Pro", rev: 720000, growth: "+10%" },
+      { name: "Gwarinpa Mart", location: "Gwarinpa, Abuja", plan: "Solo Pro", rev: 210000, growth: "+5%" }
+    ]
+  },
+  "Kano": {
+    totalProducts: 32410,
+    avgProducts: 195,
+    salesVelocity: 150,
+    listingActivity: 91,
+    monthlyGrowth: [10, 12, 16, 20, 25, 29],
+    stockDist: { inStock: 20094, lowStock: 7130, outStock: 5186 },
+    categories: [
+      { name: "Fashion & Apparel", count: 11343, pct: 35, color: "#10b981", icon: "bi-tag" },
+      { name: "Groceries & Food", count: 8102, pct: 25, color: "#f59e0b", icon: "bi-cart" },
+      { name: "Electronics", count: 4861, pct: 15, color: "#1e3a5f", icon: "bi-laptop" },
+      { name: "Beauty & Cosmetics", count: 3241, pct: 10, color: "#a78bfa", icon: "bi-heart" },
+      { name: "Home & Kitchen", count: 3241, pct: 10, color: "#fb923c", icon: "bi-house" },
+      { name: "Others", count: 1622, pct: 5, color: "#6b7280", icon: "bi-box" }
+    ],
+    businesses: [
+      { name: "Kano Textiles", location: "Kano Central, Kano", plan: "Biz Pro", rev: 490000, growth: "+25%" },
+      { name: "Sabon Gari Wholesale", location: "Sabon Gari, Kano", plan: "Biz Pro", rev: 410000, growth: "+14%" },
+      { name: "Nassarawa Traders", location: "Nassarawa, Kano", plan: "Solo Pro", rev: 190000, growth: "+10%" },
+      { name: "Kofar Wambai Markets", location: "Kano, Kano", plan: "Solo Pro", rev: 140000, growth: "+5%" },
+      { name: "Kano Plaza", location: "Kano, Kano", plan: "Biz Pro", rev: 330000, growth: "+8%" }
+    ]
+  },
+  "Rivers": {
+    totalProducts: 24510,
+    avgProducts: 220,
+    salesVelocity: 120,
+    listingActivity: 92,
+    monthlyGrowth: [8, 10, 13, 17, 21, 25],
+    stockDist: { inStock: 16666, lowStock: 4411, outStock: 3433 },
+    categories: [
+      { name: "Electronics", count: 7843, pct: 32, color: "#1e3a5f", icon: "bi-laptop" },
+      { name: "Fashion & Apparel", count: 6127, pct: 25, color: "#10b981", icon: "bi-tag" },
+      { name: "Groceries & Food", count: 4411, pct: 18, color: "#f59e0b", icon: "bi-cart" },
+      { name: "Beauty & Cosmetics", count: 2941, pct: 12, color: "#a78bfa", icon: "bi-heart" },
+      { name: "Home & Kitchen", count: 1960, pct: 8, color: "#fb923c", icon: "bi-house" },
+      { name: "Others", count: 1228, pct: 5, color: "#6b7280", icon: "bi-box" }
+    ],
+    businesses: [
+      { name: "Port Harcourt Galleria", location: "GRA Phase 2, PH", plan: "Biz Pro", rev: 740000, growth: "+21%" },
+      { name: "Trans-Amadi Supplies", location: "Trans-Amadi, PH", plan: "Biz Pro", rev: 580000, growth: "+18%" },
+      { name: "GRA Boutique", location: "GRA, PH", plan: "Solo Pro", rev: 250000, growth: "+12%" },
+      { name: "Oil Mill Mart", location: "PH, Rivers", plan: "Solo Pro", rev: 180000, growth: "+8%" },
+      { name: "D-Line Electronics", location: "D-Line, PH", plan: "Biz Pro", rev: 490000, growth: "+15%" }
+    ]
+  },
+  "Oyo": {
+    totalProducts: 18210,
+    avgProducts: 185,
+    salesVelocity: 75,
+    listingActivity: 89,
+    monthlyGrowth: [5, 7, 9, 12, 15, 18],
+    stockDist: { inStock: 12018, lowStock: 3824, outStock: 2368 },
+    categories: [
+      { name: "Groceries & Food", count: 5463, pct: 30, color: "#f59e0b", icon: "bi-cart" },
+      { name: "Fashion & Apparel", count: 4552, pct: 25, color: "#10b981", icon: "bi-tag" },
+      { name: "Electronics", count: 2731, pct: 15, color: "#1e3a5f", icon: "bi-laptop" },
+      { name: "Beauty & Cosmetics", count: 2185, pct: 12, color: "#a78bfa", icon: "bi-heart" },
+      { name: "Home & Kitchen", count: 1821, pct: 10, color: "#fb923c", icon: "bi-house" },
+      { name: "Others", count: 1458, pct: 8, color: "#6b7280", icon: "bi-box" }
+    ],
+    businesses: [
+      { name: "Ibadan Mega Mart", location: "Ring Road, Ibadan", plan: "Biz Pro", rev: 520000, growth: "+15%" },
+      { name: "Bodija Grocer", location: "Bodija, Ibadan", plan: "Solo Pro", rev: 190000, growth: "+12%" },
+      { name: "Challenge Phones", location: "Challenge, Ibadan", plan: "Solo Pro", rev: 150000, growth: "+8%" },
+      { name: "Ring Road Fashion", location: "Ibadan, Oyo", plan: "Solo Pro", rev: 210000, growth: "+10%" },
+      { name: "Oyo Ventures", location: "Oyo, Oyo", plan: "Biz Pro", rev: 380000, growth: "+19%" }
+    ]
+  },
+  "Enugu": {
+    totalProducts: 11200,
+    avgProducts: 155,
+    salesVelocity: 45,
+    listingActivity: 88,
+    monthlyGrowth: [3, 4, 6, 7, 9, 11],
+    stockDist: { inStock: 7168, lowStock: 2464, outStock: 1568 },
+    categories: [
+      { name: "Fashion & Apparel", count: 3360, pct: 30, color: "#10b981", icon: "bi-tag" },
+      { name: "Groceries & Food", count: 2800, pct: 25, color: "#f59e0b", icon: "bi-cart" },
+      { name: "Electronics", count: 1680, pct: 15, color: "#1e3a5f", icon: "bi-laptop" },
+      { name: "Beauty & Cosmetics", count: 1344, pct: 12, color: "#a78bfa", icon: "bi-heart" },
+      { name: "Home & Kitchen", count: 1120, pct: 10, color: "#fb923c", icon: "bi-house" },
+      { name: "Others", count: 896, pct: 8, color: "#6b7280", icon: "bi-box" }
+    ],
+    businesses: [
+      { name: "Okafor Superstore", location: "Enugu, Enugu", plan: "Biz Pro", rev: 620000, growth: "+44%" },
+      { name: "Enugu Tech Hub", location: "Independence Layout, Enugu", plan: "Biz Pro", rev: 410000, growth: "+20%" },
+      { name: "Coal Camp Spares", location: "Coal Camp, Enugu", plan: "Solo Pro", rev: 280000, growth: "+15%" },
+      { name: "Independence Layout Mart", location: "Enugu, Enugu", plan: "Solo Pro", rev: 190000, growth: "+12%" },
+      { name: "Zik Avenue Stores", location: "Enugu, Enugu", plan: "Solo Pro", rev: 140000, growth: "+5%" }
+    ]
+  },
+  "Delta": {
+    totalProducts: 6512,
+    avgProducts: 170,
+    salesVelocity: 20,
+    listingActivity: 90,
+    monthlyGrowth: [2, 3, 4, 5, 6, 7],
+    stockDist: { inStock: 4363, lowStock: 1237, outStock: 912 },
+    categories: [
+      { name: "Groceries & Food", count: 1953, pct: 30, color: "#f59e0b", icon: "bi-cart" },
+      { name: "Fashion & Apparel", count: 1628, pct: 25, color: "#10b981", icon: "bi-tag" },
+      { name: "Electronics", count: 976, pct: 15, color: "#1e3a5f", icon: "bi-laptop" },
+      { name: "Beauty & Cosmetics", count: 781, pct: 12, color: "#a78bfa", icon: "bi-heart" },
+      { name: "Home & Kitchen", count: 651, pct: 10, color: "#fb923c", icon: "bi-house" },
+      { name: "Others", count: 523, pct: 8, color: "#6b7280", icon: "bi-box" }
+    ],
+    businesses: [
+      { name: "Warri Mega Mall", location: "Warri, Delta", plan: "Biz Pro", rev: 480000, growth: "+20%" },
+      { name: "Asaba Retail", location: "Asaba, Delta", plan: "Solo Pro", rev: 220000, growth: "+12%" },
+      { name: "Delta Auto parts", location: "Warri, Delta", plan: "Solo Pro", rev: 190000, growth: "+15%" },
+      { name: "Effurun Groceries", location: "Effurun, Delta", plan: "Solo Pro", rev: 140000, growth: "+8%" },
+      { name: "Osubi Supermarket", location: "Osubi, Delta", plan: "Biz Pro", rev: 320000, growth: "+10%" }
+    ]
+  },
+  "Kaduna": {
+    totalProducts: 3012,
+    avgProducts: 160,
+    salesVelocity: 10,
+    listingActivity: 87,
+    monthlyGrowth: [1, 2, 2, 3, 3, 4],
+    stockDist: { inStock: 1807, lowStock: 753, outStock: 452 },
+    categories: [
+      { name: "Groceries & Food", count: 903, pct: 30, color: "#f59e0b", icon: "bi-cart" },
+      { name: "Fashion & Apparel", count: 753, pct: 25, color: "#10b981", icon: "bi-tag" },
+      { name: "Electronics", count: 451, pct: 15, color: "#1e3a5f", icon: "bi-laptop" },
+      { name: "Beauty & Cosmetics", count: 361, pct: 12, color: "#a78bfa", icon: "bi-heart" },
+      { name: "Home & Kitchen", count: 301, pct: 10, color: "#fb923c", icon: "bi-house" },
+      { name: "Others", count: 243, pct: 8, color: "#6b7280", icon: "bi-box" }
+    ],
+    businesses: [
+      { name: "Kaduna Central Store", location: "Kaduna Central, Kaduna", plan: "Biz Pro", rev: 340000, growth: "+12%" },
+      { name: "Barnava Boutique", location: "Barnava, Kaduna", plan: "Solo Pro", rev: 170000, growth: "+10%" },
+      { name: "Kakuri Hardware", location: "Kakuri, Kaduna", plan: "Solo Pro", rev: 120000, growth: "+5%" },
+      { name: "Rigasa Wholesale", location: "Rigasa, Kaduna", plan: "Solo Pro", rev: 110000, growth: "+8%" },
+      { name: "Kaduna Plaza", location: "Kaduna, Kaduna", plan: "Biz Pro", rev: 250000, growth: "+6%" }
+    ]
+  }
+};
+
+let currentPreset = 'This Month';
+let currentMultiplier = 1.0;
+
+function formatCurrency(val) {
+  return '₦' + Math.round(val).toLocaleString();
+}
+
+function updateDashboardData() {
+  const stateVal = document.getElementById('stateFilterSelect').value || 'All';
+  const data = stateData[stateVal];
+
+  if (!data) return;
+
+  // Update Metric Cards
+  document.getElementById('statProductsListed').textContent = data.totalProducts.toLocaleString();
+  document.getElementById('statAvgProducts').textContent = data.avgProducts + ' items';
+  document.getElementById('statSalesVelocity').textContent = Math.round(data.salesVelocity * currentMultiplier).toLocaleString() + ' units/hr';
+  document.getElementById('statListingActivity').textContent = data.listingActivity + '% active';
+
+  // Update Growth Chart
+  const cols = document.querySelectorAll('.bar-chart .bar-col');
+  const maxVal = Math.max(...data.monthlyGrowth);
+  data.monthlyGrowth.forEach((val, idx) => {
+    if (cols[idx]) {
+      cols[idx].querySelector('.bar-value').textContent = Math.round(val * currentMultiplier);
+      const heightPercent = maxVal > 0 ? (val / maxVal) * 100 : 8;
+      cols[idx].querySelector('.bar-fill').style.height = `${Math.max(heightPercent, 8)}%`;
+    }
+  });
+
+  // Update Stock Status Donut
+  const totalStock = data.stockDist.inStock + data.stockDist.lowStock + data.stockDist.outStock;
+  const inStockPct = Math.round((data.stockDist.inStock / totalStock) * 100);
+  const lowStockPct = Math.round((data.stockDist.lowStock / totalStock) * 100);
+  const outStockPct = 100 - inStockPct - lowStockPct;
+
+  document.getElementById('stockStatusDonut').style.background = `conic-gradient(#059669 0% ${inStockPct}%, #f59e0b ${inStockPct}% ${inStockPct + lowStockPct}%, #ef4444 ${inStockPct + lowStockPct}% 100%)`;
+  document.getElementById('donutListingLabel').textContent = stateVal === 'All' ? 'Active' : stateVal;
+
+  document.getElementById('stockInStockCount').textContent = data.stockDist.inStock.toLocaleString();
+  document.getElementById('stockInStockPct').textContent = inStockPct + '%';
+  document.getElementById('stockLowStockCount').textContent = data.stockDist.lowStock.toLocaleString();
+  document.getElementById('stockLowStockPct').textContent = lowStockPct + '%';
+  document.getElementById('stockOutStockCount').textContent = data.stockDist.outStock.toLocaleString();
+  document.getElementById('stockOutStockPct').textContent = outStockPct + '%';
+
+  // Update Category Distribution
+  const catBody = document.getElementById('categoryDistributionBody');
+  if (catBody) {
+    catBody.innerHTML = '';
+    data.categories.forEach(cat => {
+      const adjustedCount = Math.round(cat.count * currentMultiplier);
+      const div = document.createElement('div');
+      div.innerHTML = `
+        <div class="d-flex justify-content-between mb-1">
+          <span style="font-size:.83rem;font-weight:600;"><i class="bi ${cat.icon} me-1" style="color:${cat.color}"></i>${cat.name}</span>
+          <div class="d-flex gap-2 align-items-center">
+            <span style="font-size:.78rem;color:var(--ran-text-muted);">${adjustedCount.toLocaleString()} items</span>
+            <span style="font-size:.82rem;font-weight:700;">${cat.pct}%</span>
+          </div>
+        </div>
+        <div class="adoption-bar"><div class="adoption-fill" style="width:${cat.pct}%;background:${cat.color};"></div></div>
+      `;
+      catBody.appendChild(div);
+    });
+  }
+
+  // Update Top Performing Businesses
+  const headerText = currentPreset ? `Revenue (${currentPreset})` : 'Revenue (Custom)';
+  const revHeader = document.getElementById('revenueTableHeader');
+  if (revHeader) {
+    revHeader.textContent = headerText;
+  }
+
+  const bizTbody = document.getElementById('topBusinessesTbody');
+  if (bizTbody) {
+    bizTbody.innerHTML = '';
+    data.businesses.forEach((biz, index) => {
+      const row = document.createElement('tr');
+      const rankColors = [
+        { bg: '#fef9c3', text: '#a16207' }, // rank 1
+        { bg: '#f3f4f6', text: '#6b7280' }, // rank 2
+        { bg: '#ffedd5', text: '#c2410c' }  // rank 3
+      ];
+      const rankStyle = rankColors[index] 
+        ? `background:${rankColors[index].bg};color:${rankColors[index].text};` 
+        : 'background:#f1f5f9;color:#475569;';
+
+      row.innerHTML = `
+        <td>
+          <div style="width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800;${rankStyle}">${index + 1}</div>
+        </td>
+        <td><strong>${biz.name}</strong></td>
+        <td style="font-size:.8rem;">${biz.location}</td>
+        <td><span class="badge-ran badge-success">${biz.plan}</span></td>
+        <td style="font-weight:700;color:var(--ran-primary);">${formatCurrency(biz.rev * currentMultiplier)}</td>
+        <td><span class="stat-change up"><i class="bi bi-arrow-up-short"></i>${biz.growth}</span></td>
+      `;
+      bizTbody.appendChild(row);
+    });
+  }
+}
+
+function setPresetFilter(presetName, element) {
+  document.querySelectorAll('.date-filter-btn').forEach(b => b.classList.remove('active'));
+  if (element) {
+    element.classList.add('active');
+  }
+
+  currentPreset = presetName;
+  if (presetName === 'This Month') {
+    currentMultiplier = 1.0;
+    document.getElementById('startDatePicker').value = '2026-06-01';
+    document.getElementById('endDatePicker').value = '2026-06-30';
+  } else if (presetName === 'Last Month') {
+    currentMultiplier = 0.95;
+    document.getElementById('startDatePicker').value = '2026-05-01';
+    document.getElementById('endDatePicker').value = '2026-05-31';
+  } else if (presetName === 'Last 3 Months') {
+    currentMultiplier = 2.85;
+    document.getElementById('startDatePicker').value = '2026-03-01';
+    document.getElementById('endDatePicker').value = '2026-05-31';
+  } else if (presetName === 'This Year') {
+    currentMultiplier = 5.4;
+    document.getElementById('startDatePicker').value = '2026-01-01';
+    document.getElementById('endDatePicker').value = '2026-06-30';
+  }
+
+  updateDashboardData();
+}
+
+function applyCustomDateRange() {
+  const startVal = document.getElementById('startDatePicker').value;
+  const endVal = document.getElementById('endDatePicker').value;
+
+  if (!startVal || !endVal) {
+    alert('Please select both start and end dates.');
+    return;
+  }
+
+  const start = new Date(startVal);
+  const end = new Date(endVal);
+
+  if (end < start) {
+    alert('End date cannot be earlier than start date.');
+    return;
+  }
+
+  document.querySelectorAll('.date-filter-btn').forEach(b => b.classList.remove('active'));
+  currentPreset = null;
+
+  const diffTime = Math.abs(end - start);
+  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1;
+  currentMultiplier = diffDays / 30;
+
+  updateDashboardData();
+
+  // Toast notification for Premium feel
+  showToastNotification(`Date range applied: ${diffDays} days analyzed.`);
+}
+
+function showToastNotification(message) {
+  let container = document.getElementById('toastContainer');
+  if (!container) {
+    container = document.createElement('div');
+    container.id = 'toastContainer';
+    container.style.cssText = 'position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;flex-direction:column;gap:8px;';
+    document.body.appendChild(container);
+  }
+
+  const toast = document.createElement('div');
+  toast.className = 'ran-card py-2 px-3 shadow-lg d-flex align-items-center gap-2';
+  toast.style.cssText = 'background:#1e3a5f;color:#fff;border-left:4px solid #10b981;min-width:260px;font-size:.82rem;animation:slideIn 0.3s forwards;margin-bottom:0;';
+  toast.innerHTML = `<i class="bi bi-check-circle-fill text-success"></i> <span class="flex-grow-1">${message}</span>`;
+  container.appendChild(toast);
+
+  // Keyframes for premium animation
+  if (!document.getElementById('toast-styles')) {
+    const style = document.createElement('style');
+    style.id = 'toast-styles';
+    style.textContent = `
+      @keyframes slideIn {
+        from { transform: translateX(120%); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+      }
+      @keyframes fadeOut {
+        to { opacity: 0; transform: translateY(-10px); }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  setTimeout(() => {
+    toast.style.animation = 'fadeOut 0.4s forwards';
+    setTimeout(() => {
+      toast.remove();
+    }, 400);
+  }, 3000);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('stateFilterSelect').addEventListener('change', updateDashboardData);
+  updateDashboardData();
+});
+</script>
+</body>
+</html>

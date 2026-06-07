@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Earnings Ledger — RAN Partners</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <link href="../assets/css/ran.css" rel="stylesheet"/>
+  <link href="../assets/css/partners.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="ran-layout partner-layout">
+  <aside class="ran-sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="bi bi-people-fill text-success"></i></div>
+      <div class="brand-text">RAN Partners <small>Advisor Hub</small></div>
+    </div>
+    <div class="sidebar-role" style="background:rgba(16, 185, 129, 0.15);color:#10b981;">Growth Advisor</div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Overview</div>
+      <a href="index.html" class="sidebar-link"><i class="bi bi-speedometer2"></i> Dashboard</a>
+      <div class="sidebar-section-label">Action</div>
+      <a href="onboard-business.html" class="sidebar-link"><i class="bi bi-person-plus-fill"></i> Onboard Merchant</a>
+      <div class="sidebar-section-label">Finance</div>
+      <a href="earnings.html" class="sidebar-link active"><i class="bi bi-wallet2"></i> Earnings Ledger</a>
+      <a href="payout-history.html" class="sidebar-link"><i class="bi bi-clock-history"></i> Payout History</a>
+      <div class="sidebar-section-label">Learning</div>
+      <a href="resources.html" class="sidebar-link"><i class="bi bi-mortarboard"></i> Training Kit</a>
+      <div class="sidebar-section-label">Account</div>
+      <a href="profile.html" class="sidebar-link"><i class="bi bi-person-circle"></i> Profile &amp; Bank</a>
+      <a href="../auth/login.html" class="sidebar-link"><i class="bi bi-box-arrow-right"></i> Sign Out</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="avatar" id="sidebarAvatar" style="background:#10b981;color:#fff;">JO</div>
+        <div class="user-info">
+          <div class="user-name" id="sidebarName">John Obinna</div>
+          <div class="user-role">Lagos Advisor</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="ran-overlay"></div>
+
+  <div class="ran-main">
+    <header class="ran-header">
+      <button class="header-toggle"><i class="bi bi-list"></i></button>
+      <h1 class="header-title">Earnings Ledger</h1>
+      <div class="header-actions ms-auto">
+        <div class="location-badge me-2" id="headerLocation">
+          <i class="bi bi-geo-alt-fill"></i> Surulere LGA, Lagos State
+        </div>
+        <div class="header-avatar" id="headerAvatar" style="background:#10b981;color:#fff;font-weight:700;">JO</div>
+      </div>
+    </header>
+
+    <main class="ran-content">
+
+      <!-- Financial Header Card -->
+      <div class="row g-3 mb-4">
+        <div class="col-12 col-md-4">
+          <div class="stat-card">
+            <div class="stat-label">This Month Earnings</div>
+            <div class="stat-value text-success" id="monthEarningsText">₦54,000</div>
+            <div class="stat-change text-muted"><i class="bi bi-calendar3"></i> Period: June 1 - June 30</div>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="stat-card">
+            <div class="stat-label">Accrued Balance</div>
+            <div class="stat-value text-primary">₦18,000</div>
+            <div class="stat-change text-muted"><i class="bi bi-bank me-1"></i> Paid to Bank June 15</div>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="stat-card">
+            <div class="stat-label">Total Referrals</div>
+            <div class="stat-value" id="referralStatsText">8 Shops</div>
+            <div class="stat-change text-success"><i class="bi bi-check-circle-fill"></i> 6 active / 2 unpaid</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filters & Valuation Widget -->
+      <div class="ran-card mb-4">
+        <div class="ran-card-header">
+          <h6><i class="bi bi-funnel-fill me-1 text-success"></i>Filter Commissions by Date Range</h6>
+        </div>
+        <div class="ran-card-body p-3">
+          <div class="row g-3 align-items-center">
+            <div class="col-12 col-md-4">
+              <label class="form-label-ran mb-1" style="font-size:.75rem;">Start Date</label>
+              <input type="date" id="startDate" class="form-control" style="font-size:.85rem;border-radius:8px;"/>
+            </div>
+            <div class="col-12 col-md-4">
+              <label class="form-label-ran mb-1" style="font-size:.75rem;">End Date</label>
+              <input type="date" id="endDate" class="form-control" style="font-size:.85rem;border-radius:8px;"/>
+            </div>
+            <div class="col-12 col-md-4">
+              <button class="btn-ran btn-ran-ghost w-100" id="resetBtn" style="margin-top:1.45rem;"><i class="bi bi-arrow-counterclockwise"></i> Reset Date Filters</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dynamic Valuation Display Card -->
+      <div class="valuation-card">
+        <div>
+          <div class="val-title">Matched Earnings Summary</div>
+          <div class="val-amount" id="filteredTotal">₦54,000</div>
+        </div>
+        <div class="val-icon">
+          <i class="bi bi-currency-exchange"></i>
+        </div>
+      </div>
+
+      <!-- Monthly Commission Table -->
+      <div class="ran-card" style="overflow:hidden; min-width:0;">
+        <div class="ran-card-header d-flex justify-content-between align-items-center" style="border-bottom: 1px solid var(--ran-border);">
+          <h6><i class="bi bi-calculator-fill me-2 text-success"></i>Monthly Commission Split Ledger (30%)</h6>
+          <span class="badge bg-success" style="font-size:.65rem;padding:.3rem .5rem;">PASSIVE INCOME LOCK</span>
+        </div>
+        
+        <!-- Table Search Toolbar -->
+        <div class="rt-bar">
+          <div class="rt-search-wrap">
+            <i class="bi bi-search"></i>
+            <input class="rt-q" type="text" placeholder="Search table…" id="earningsSearch" autocomplete="off"/>
+          </div>
+          <div class="rt-info" id="earningsInfo"></div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="rs-table mb-0 w-100" id="earningsTable">
+            <thead>
+              <tr>
+                <th>Shop Name</th>
+                <th>Owner Details</th>
+                <th>Registration Date</th>
+                <th>Subscription Plan</th>
+                <th>Status</th>
+                <th>Your Share</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="commissionsTableBody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+        <div class="rs-footer" id="earningsPager"></div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/ran.js"></script>
+<script>
+(function() {
+  const commissions = [
+    { id: 1, name: 'Mama Chioma Provisions', owner: 'Chioma Nwosu', phone: '+2348162345678', date: '2026-06-02', plan: 'Business Standard', fee: 5000, share: 1500, status: 'Paid' },
+    { id: 2, name: 'Obinna Provisions Shop', owner: 'Obinna Nwosu', phone: '+2348037129841', date: '2026-06-03', plan: 'Solo Pro', fee: 2500, share: 750, status: 'Paid' },
+    { id: 3, name: 'Surulere Boutique', owner: 'Chioma Nwosu', phone: '+2348162345678', date: '2026-06-02', plan: 'Solo Pro', fee: 2500, share: 750, status: 'Paid' },
+    { id: 4, name: 'Lekki Event Rentals', owner: 'Ade Okafor', phone: '+2348034567890', date: '2026-06-01', plan: 'Enterprise Pro', fee: 15000, share: 4500, status: 'Paid' },
+    { id: 5, name: 'Abuja Skincare Studio', owner: 'Fatima Al-Hassan', phone: '+2348139012345', date: '2026-05-18', plan: 'Business Standard', fee: 5000, share: 0, status: 'Unpaid' },
+    { id: 6, name: 'PH Fuel Mart', owner: 'Tonye Briggs', phone: '+2347012345678', date: '2026-05-22', plan: 'Business Standard', fee: 5000, share: 1500, status: 'Paid' },
+    { id: 7, name: 'Alimosho Provision Store', owner: 'Yemi Badmus', phone: '+2348184567891', date: '2026-05-15', plan: 'Business Standard', fee: 5000, share: 1500, status: 'Paid' },
+    { id: 8, name: 'Konga Retail Point', owner: 'Chukwuemeka Obi', phone: '+2348037129841', date: '2026-05-02', plan: 'Enterprise Pro', fee: 15000, share: 0, status: 'Unpaid' }
+  ];
+
+  if (localStorage.getItem('partnerName')) {
+    const pName = localStorage.getItem('partnerName');
+    document.getElementById('sidebarName').textContent = pName;
+    document.getElementById('headerAvatar').textContent = pName.split(' ').map(n => n[0]).join('').substring(0, 2);
+    document.getElementById('sidebarAvatar').textContent = pName.split(' ').map(n => n[0]).join('').substring(0, 2);
+  }
+  
+  if (localStorage.getItem('partnerState') && localStorage.getItem('partnerLga')) {
+    const pState = localStorage.getItem('partnerState');
+    const pLga = localStorage.getItem('partnerLga');
+    document.getElementById('headerLocation').innerHTML = `<i class="bi bi-geo-alt-fill"></i> ${pLga} LGA, ${pState} State`;
+  }
+
+  const startDateInput = document.getElementById('startDate');
+  const endDateInput = document.getElementById('endDate');
+  const searchInput = document.getElementById('earningsSearch');
+  const resetBtn = document.getElementById('resetBtn');
+  const commissionsTableBody = document.getElementById('commissionsTableBody');
+  const filteredTotal = document.getElementById('filteredTotal');
+  const pagerContainer = document.getElementById('earningsPager');
+  const infoEl = document.getElementById('earningsInfo');
+
+  const itemsPerPage = 5;
+  let currentPage = 1;
+
+  function renderFilteredTable() {
+    const startVal = startDateInput.value || null;
+    const endVal = endDateInput.value || null;
+    const searchVal = searchInput.value.toLowerCase().trim();
+
+    // 1. Filter the raw data
+    const filteredCommissions = commissions.filter(c => {
+      if (startVal && c.date < startVal) return false;
+      if (endVal && c.date > endVal) return false;
+      
+      const formattedDate = new Date(c.date).toLocaleDateString('en-NG', { day: 'numeric', month: 'short', year: 'numeric' }).toLowerCase();
+      if (searchVal && 
+          !c.name.toLowerCase().includes(searchVal) && 
+          !c.owner.toLowerCase().includes(searchVal) &&
+          !c.plan.toLowerCase().includes(searchVal) &&
+          !c.status.toLowerCase().includes(searchVal) &&
+          !c.phone.toLowerCase().includes(searchVal) &&
+          !c.fee.toString().includes(searchVal) &&
+          !c.share.toString().includes(searchVal) &&
+          !formattedDate.includes(searchVal)
+      ) return false;
+      return true;
+    });
+
+    // 2. Calculate dynamic matching sum total
+    let totalCommissions = filteredCommissions.reduce((sum, item) => sum + item.share, 0);
+    filteredTotal.textContent = '₦' + totalCommissions.toLocaleString('en-NG');
+
+    // 3. Paginate the filtered slice
+    const totalItems = filteredCommissions.length;
+    const totalPages = Math.max(1, Math.ceil(totalItems / itemsPerPage));
+    currentPage = Math.max(1, Math.min(currentPage, totalPages));
+
+    const startIndex = (currentPage - 1) * itemsPerPage;
+    const endIndex = Math.min(startIndex + itemsPerPage, totalItems);
+    const pageSlice = filteredCommissions.slice(startIndex, endIndex);
+
+    // Update top toolbar info label
+    const infoText = totalItems ? `Showing ${startIndex + 1}–${endIndex} of ${totalItems}` : '';
+    if (infoEl) infoEl.textContent = infoText;
+
+    // 4. Render Table Body Rows
+    commissionsTableBody.innerHTML = '';
+    if (pageSlice.length === 0) {
+      commissionsTableBody.innerHTML = `<tr><td colspan="7" class="text-center p-4 text-muted"><i class="bi bi-inbox fs-4 d-block mb-1"></i>No commissions match your filters.</td></tr>`;
+      pagerContainer.innerHTML = '';
+      return;
+    }
+
+    pageSlice.forEach(c => {
+      const planBadge = c.plan === 'Enterprise Pro' ? '<span class="badge-ran badge-purple" style="font-size:.65rem;">Enterprise</span>' :
+                        c.plan === 'Business Standard' ? '<span class="badge-ran badge-info" style="font-size:.65rem;">Business</span>' :
+                        '<span class="badge-ran badge-orange" style="font-size:.65rem;">Solo Pro</span>';
+      
+      const subBadge = c.status === 'Paid' ? '<span class="badge-ran badge-success"><i class="bi bi-check-circle me-1"></i>Paid</span>' :
+                                '<span class="badge-ran badge-danger"><i class="bi bi-x-circle me-1"></i>Unpaid</span>';
+                                
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><strong>${c.name}</strong><br><small class="text-muted">${planBadge}</small></td>
+        <td><strong>${c.owner}</strong><br><small class="text-muted"><i class="bi bi-telephone-fill" style="font-size:.72rem;"></i> ${c.phone}</small></td>
+        <td>${new Date(c.date).toLocaleDateString('en-NG', { day: 'numeric', month: 'short', year: 'numeric' })}</td>
+        <td>₦${c.fee.toLocaleString()}/mo</td>
+        <td>${subBadge}</td>
+        <td class="text-success fw-bold">₦${c.share.toLocaleString()}</td>
+        <td>
+          <div class="d-flex gap-1">
+            <a href="tel:${c.phone}" class="btn-ran btn-ran-ghost btn-ran-sm" title="Call Owner"><i class="bi bi-telephone"></i></a>
+            <a href="https://api.whatsapp.com/send?phone=${c.phone.replace('+', '')}&text=Hello%20${c.owner.split(' ')[0]},%20hope%20your%20business%20is%20going%20well.%20Let%20me%20know%20if%20you%20need%20any%20help%20with%20your%20RAN%20recording%20app." target="_blank" class="btn-ran btn-ran-ghost btn-ran-sm text-success" title="WhatsApp Message"><i class="bi bi-whatsapp"></i></a>
+          </div>
+        </td>
+      `;
+      commissionsTableBody.appendChild(tr);
+    });
+
+    // 5. Render Pager UI
+    if (totalPages <= 1) {
+      pagerContainer.innerHTML = `<div class="rs-info">Showing all ${totalItems} entries</div>`;
+      return;
+    }
+
+    let pageButtons = '';
+    // Previous button
+    pageButtons += `<button ${currentPage === 1 ? 'disabled' : ''} onclick="window.changeEarningsPage(${currentPage - 1})"><i class="bi bi-chevron-left"></i></button>`;
+    
+    // Numbered buttons
+    for (let i = 1; i <= totalPages; i++) {
+      pageButtons += `<button class="${i === currentPage ? 'on' : ''}" onclick="window.changeEarningsPage(${i})">${i}</button>`;
+    }
+
+    // Next button
+    pageButtons += `<button ${currentPage === totalPages ? 'disabled' : ''} onclick="window.changeEarningsPage(${currentPage + 1})"><i class="bi bi-chevron-right"></i></button>`;
+
+    pagerContainer.innerHTML = `
+      <div class="rs-info">Showing ${startIndex + 1}–${endIndex} of ${totalItems}</div>
+      <div class="rs-pages">
+        ${pageButtons}
+      </div>
+    `;
+  }
+
+  window.changeEarningsPage = function(pageNumber) {
+    currentPage = pageNumber;
+    renderFilteredTable();
+  };
+
+  startDateInput.addEventListener('input', () => { currentPage = 1; renderFilteredTable(); });
+  startDateInput.addEventListener('change', () => { currentPage = 1; renderFilteredTable(); });
+  endDateInput.addEventListener('input', () => { currentPage = 1; renderFilteredTable(); });
+  endDateInput.addEventListener('change', () => { currentPage = 1; renderFilteredTable(); });
+  searchInput.addEventListener('input', () => { currentPage = 1; renderFilteredTable(); });
+
+  resetBtn.addEventListener('click', () => {
+    startDateInput.value = '';
+    endDateInput.value = '';
+    searchInput.value = '';
+    currentPage = 1;
+    renderFilteredTable();
+  });
+
+  renderFilteredTable();
+})();
+</script>
+</body>
+</html>

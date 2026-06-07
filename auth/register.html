@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Create your free RAN account — Start recording your business inventory and sales in minutes." />
+  <title>Create Account — RAN Record Am Now</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5.3.3 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <!-- Bootstrap Icons 1.11.3 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <!-- RAN Design System -->
+  <link rel="stylesheet" href="../assets/css/ran.css" />
+  <link href="../assets/css/auth.css" rel="stylesheet"/>
+
+  
+</head>
+<body class="auth-page">
+  <div class="auth-bg-pattern"></div>
+
+  <div class="auth-card animate-fade-up" style="position:relative;z-index:2;">
+
+    <!-- Header -->
+    <div class="auth-card-header">
+      <div class="auth-logo-mark">
+        <i class="bi bi-box-seam-fill"></i>
+      </div>
+      <div class="auth-logo">RAN<span>.ng</span></div>
+      <p class="auth-subtitle">Create your free account — takes 2 minutes</p>
+    </div>
+
+    <!-- Body -->
+    <div class="auth-card-body">
+
+      <!-- Step Progress -->
+      <div class="step-progress">
+        <div class="step-prog-item active" id="stepIndicator1">
+          <div class="step-prog-num">1</div>
+          <div class="step-prog-label">Account</div>
+        </div>
+        <div class="step-prog-item" id="stepIndicator2">
+          <div class="step-prog-num">2</div>
+          <div class="step-prog-label">Business</div>
+        </div>
+        <div class="step-prog-item" id="stepIndicator3">
+          <div class="step-prog-num">3</div>
+          <div class="step-prog-label">Setup</div>
+        </div>
+      </div>
+
+      <form id="registerForm" novalidate>
+
+        <!-- ══════ STEP 1: Account Details ══════ -->
+        <div class="reg-step" id="step1">
+          <div style="margin-bottom:1.25rem;">
+            <div style="font-size:.9rem;font-weight:700;color:var(--ran-dark);margin-bottom:.25rem;">Your Account Details</div>
+            <div style="font-size:.8rem;color:var(--ran-text-muted);">Let's start with your personal information</div>
+          </div>
+
+          <!-- Full Name -->
+          <div class="form-group-ran">
+            <label class="form-label-ran" for="fullName">Full Name <span style="color:var(--ran-danger);">*</span></label>
+            <div class="input-icon-wrap">
+              <i class="bi bi-person-fill input-icon"></i>
+              <input type="text" id="fullName" name="fullName" class="form-control-ran" placeholder="e.g. Adaeze Okonkwo" required />
+            </div>
+          </div>
+
+          <!-- Phone Number -->
+          <div class="form-group-ran">
+            <label class="form-label-ran" for="phone">Phone Number <span style="color:var(--ran-danger);">*</span></label>
+            <div class="input-icon-wrap">
+              <i class="bi bi-phone-fill input-icon"></i>
+              <input type="tel" id="phone" name="phone" class="form-control-ran" placeholder="e.g. 08012345678" pattern="[0-9]{11}" required />
+            </div>
+            <div class="form-hint">We'll send a verification code to this number</div>
+          </div>
+
+          <!-- Email -->
+          <div class="form-group-ran">
+            <label class="form-label-ran" for="email">Email Address <span style="color:var(--ran-text-muted);font-weight:400;">(optional)</span></label>
+            <div class="input-icon-wrap">
+              <i class="bi bi-envelope-fill input-icon"></i>
+              <input type="email" id="email" name="email" class="form-control-ran" placeholder="email@example.com" />
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="form-group-ran">
+            <label class="form-label-ran" for="regPassword">Password <span style="color:var(--ran-danger);">*</span></label>
+            <div class="input-icon-wrap">
+              <i class="bi bi-lock-fill input-icon"></i>
+              <input
+                type="password"
+                id="regPassword"
+                name="password"
+                class="form-control-ran"
+                placeholder="Create a strong password"
+                style="padding-right:2.75rem;"
+                required
+              />
+              <button type="button" id="toggleRegPassword" class="input-icon input-icon-right" style="background:none;border:none;padding:0;cursor:pointer;color:var(--ran-text-muted);">
+                <i class="bi bi-eye-fill" id="toggleRegPasswordIcon"></i>
+              </button>
+            </div>
+            <div class="password-strength" id="strengthWrapper" style="display:none;">
+              <div class="strength-bar"><div class="strength-bar-fill" id="strengthFill"></div></div>
+              <div class="strength-label" id="strengthLabel"></div>
+            </div>
+          </div>
+
+          <!-- Confirm Password -->
+          <div class="form-group-ran">
+            <label class="form-label-ran" for="confirmPassword">Confirm Password <span style="color:var(--ran-danger);">*</span></label>
+            <div class="input-icon-wrap">
+              <i class="bi bi-lock-fill input-icon"></i>
+              <input
+                type="password"
+                id="confirmPassword"
+                name="confirmPassword"
+                class="form-control-ran"
+                placeholder="Re-enter your password"
+                required
+              />
+            </div>
+            <div class="form-hint" id="passwordMatchHint"></div>
+          </div>
+
+          <!-- Terms -->
+          <div class="form-check form-check-ran d-flex align-items-start gap-2 mb-3">
+            <input class="form-check-input mt-1" type="checkbox" id="agreeTerms" required />
+            <label class="form-check-label" for="agreeTerms">
+              I agree to the <a href="../policy.html" target="_blank" style="color:var(--ran-primary);font-weight:600;">Privacy Policy</a> and <a href="#" style="color:var(--ran-primary);font-weight:600;">Terms of Service</a>
+            </label>
+          </div>
+
+          <div class="step-nav">
+            <button type="button" class="btn-ran btn-ran-primary btn-ran-full btn-next" data-next-step>
+              Next: Business Details <i class="bi bi-arrow-right ms-1"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- ══════ STEP 2: Business Details ══════ -->
+        <div class="reg-step d-none" id="step2">
+          <div style="margin-bottom:1.25rem;">
+            <div style="font-size:.9rem;font-weight:700;color:var(--ran-dark);margin-bottom:.25rem;">Your Business Details</div>
+            <div style="font-size:.8rem;color:var(--ran-text-muted);">Tell us about your business — you can update this later</div>
+          </div>
+
+          <!-- Business Name -->
+          <div class="form-group-ran">
+            <label class="form-label-ran" for="businessName">Business Name <span style="color:var(--ran-danger);">*</span></label>
+            <div class="input-icon-wrap">
+              <i class="bi bi-building-fill input-icon"></i>
+              <input type="text" id="businessName" name="businessName" class="form-control-ran" placeholder="e.g. Adaeze Provisions" required />
+            </div>
+          </div>
+
+          <!-- Business Type -->
+          <div class="form-group-ran">
+            <label class="form-label-ran" for="businessType">Business Type <span style="color:var(--ran-danger);">*</span></label>
+            <div class="input-icon-wrap">
+              <i class="bi bi-briefcase-fill input-icon"></i>
+              <select id="businessType" name="businessType" class="form-control-ran form-select-ran" required>
+                <option value="" disabled selected>Select business type</option>
+                <option value="sole">Sole Proprietor</option>
+                <option value="partnership">Partnership</option>
+                <option value="ltd">Limited Company (Ltd)</option>
+                <option value="informal">Informal / Unregistered</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Industry / Category -->
+          <div class="form-group-ran">
+            <label class="form-label-ran" for="industry">Industry / Category <span style="color:var(--ran-danger);">*</span></label>
+            <div class="input-icon-wrap">
+              <i class="bi bi-grid-fill input-icon"></i>
+              <select id="industry" name="industry" class="form-control-ran form-select-ran" required>
+                <option value="" disabled selected>Select your industry</option>
+                <option value="food">Food & Groceries (Provisions)</option>
+                <option value="fashion">Fashion & Clothing</option>
+                <option value="electronics">Electronics & Gadgets</option>
+                <option value="pharmacy">Pharmacy & Health</option>
+                <option value="building">Building Materials</option>
+                <option value="agro">Agro & Farm Produce</option>
+                <option value="beauty">Beauty & Cosmetics</option>
+                <option value="restaurant">Restaurant / Food Service</option>
+                <option value="auto">Auto Parts & Accessories</option>
+                <option value="telecom">Telecoms / Airtime Dealer</option>
+                <option value="printing">Printing & Stationery</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Business Address -->
+          <div class="form-group-ran">
+            <label class="form-label-ran" for="businessAddress">Business Address</label>
+            <div class="input-icon-wrap">
+              <i class="bi bi-geo-alt-fill input-icon"></i>
+              <input type="text" id="businessAddress" name="businessAddress" class="form-control-ran" placeholder="e.g. Shop 12, Balogun Market, Lagos Island" />
+            </div>
+          </div>
+
+          <!-- State -->
+          <div class="form-group-ran">
+            <label class="form-label-ran" for="state">State <span style="color:var(--ran-danger);">*</span></label>
+            <div class="input-icon-wrap">
+              <i class="bi bi-map-fill input-icon"></i>
+              <select id="state" name="state" class="form-control-ran form-select-ran" required>
+                <option value="" disabled selected>Select your state</option>
+                <option>Abia</option><option>Adamawa</option><option>Akwa Ibom</option>
+                <option>Anambra</option><option>Bauchi</option><option>Bayelsa</option>
+                <option>Benue</option><option>Borno</option><option>Cross River</option>
+                <option>Delta</option><option>Ebonyi</option><option>Edo</option>
+                <option>Ekiti</option><option>Enugu</option><option>FCT - Abuja</option>
+                <option>Gombe</option><option>Imo</option><option>Jigawa</option>
+                <option>Kaduna</option><option>Kano</option><option>Katsina</option>
+                <option>Kebbi</option><option>Kogi</option><option>Kwara</option>
+                <option>Lagos</option><option>Nasarawa</option><option>Niger</option>
+                <option>Ogun</option><option>Ondo</option><option>Osun</option>
+                <option>Oyo</option><option>Plateau</option><option>Rivers</option>
+                <option>Sokoto</option><option>Taraba</option><option>Yobe</option>
+                <option>Zamfara</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="step-nav">
+            <button type="button" class="btn-ran btn-ran-ghost btn-prev" data-prev-step style="padding:.6rem 1.25rem;">
+              <i class="bi bi-arrow-left"></i> Back
+            </button>
+            <button type="button" class="btn-ran btn-ran-primary btn-next" data-next-step style="flex:1;justify-content:center;display:flex;">
+              Next: Choose Your Mode <i class="bi bi-arrow-right ms-1"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- ══════ STEP 3: Mode Selection ══════ -->
+        <div class="reg-step d-none" id="step3">
+          <div style="margin-bottom:1.5rem;">
+            <div style="font-size:.9rem;font-weight:700;color:var(--ran-dark);margin-bottom:.25rem;">How do you run your business?</div>
+            <div style="font-size:.8rem;color:var(--ran-text-muted);">This sets up the right dashboard and features for you</div>
+          </div>
+
+          <!-- Mode Selection Cards -->
+          <div class="row g-3 mb-3">
+            <div class="col-6">
+              <div class="mode-select-card" data-mode="solo" tabindex="0" role="button">
+                <div class="mode-check"><i class="bi bi-check"></i></div>
+                <div class="mode-icon">👤</div>
+                <h6>Solo Business</h6>
+                <p>I run everything myself</p>
+                <div class="mode-features">
+                  <div class="mode-feature-item"><i class="bi bi-check-circle-fill"></i> Simple inventory</div>
+                  <div class="mode-feature-item"><i class="bi bi-check-circle-fill"></i> Sales recording</div>
+                  <div class="mode-feature-item"><i class="bi bi-check-circle-fill"></i> AI insights</div>
+                  <div class="mode-feature-item"><i class="bi bi-check-circle-fill"></i> Tax reports</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="mode-select-card" data-mode="business" tabindex="0" role="button">
+                <div class="mode-check"><i class="bi bi-check"></i></div>
+                <div class="mode-icon">🏢</div>
+                <h6>I have a team</h6>
+                <p>I have staff and multiple roles</p>
+                <div class="mode-features">
+                  <div class="mode-feature-item"><i class="bi bi-check-circle-fill"></i> Staff accounts</div>
+                  <div class="mode-feature-item"><i class="bi bi-check-circle-fill"></i> Role permissions</div>
+                  <div class="mode-feature-item"><i class="bi bi-check-circle-fill"></i> Multi-branch</div>
+                  <div class="mode-feature-item"><i class="bi bi-check-circle-fill"></i> All Solo features</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hidden input for mode -->
+          <input type="hidden" name="business_mode" id="businessModeInput" value="" />
+
+          <div id="modeError" class="form-hint" style="color:var(--ran-danger);display:none;margin-bottom:.75rem;">
+            <i class="bi bi-exclamation-circle-fill me-1"></i>Please select how you run your business
+          </div>
+
+          <!-- Summary box -->
+          <div class="ran-card mb-3" style="padding:1rem;background:var(--ran-primary-soft);border-color:var(--ran-primary-bg);" id="summaryBox" style="display:none;">
+            <div style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--ran-text-muted);margin-bottom:.6rem;">Account Summary</div>
+            <div style="font-size:.83rem;color:var(--ran-text);" id="summaryContent">
+              <!-- Filled by JS -->
+            </div>
+          </div>
+
+          <div class="step-nav">
+            <button type="button" class="btn-ran btn-ran-ghost btn-prev" data-prev-step style="padding:.6rem 1.25rem;">
+              <i class="bi bi-arrow-left"></i> Back
+            </button>
+            <button type="submit" class="btn-ran btn-ran-primary" style="flex:1;justify-content:center;display:flex;" id="createAccountBtn">
+              <i class="bi bi-rocket-takeoff-fill"></i> Create Account
+            </button>
+          </div>
+        </div>
+
+      </form>
+    </div>
+
+    <!-- Footer -->
+    <div class="auth-card-footer">
+      Already have an account?
+      <a href="login.html" style="color:var(--ran-primary);font-weight:700;"> Sign in</a>
+    </div>
+
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- RAN JS -->
+  <script src="../assets/js/ran.js"></script>
+
+  <script>
+    // Password show/hide
+    const toggleRegPassword = document.getElementById('toggleRegPassword');
+    const regPasswordInput = document.getElementById('regPassword');
+    const toggleRegPasswordIcon = document.getElementById('toggleRegPasswordIcon');
+
+    toggleRegPassword.addEventListener('click', function() {
+      const isPassword = regPasswordInput.type === 'password';
+      regPasswordInput.type = isPassword ? 'text' : 'password';
+      toggleRegPasswordIcon.className = isPassword ? 'bi bi-eye-slash-fill' : 'bi bi-eye-fill';
+    });
+
+    // Password strength
+    regPasswordInput.addEventListener('input', function() {
+      const val = this.value;
+      const wrapper = document.getElementById('strengthWrapper');
+      const fill = document.getElementById('strengthFill');
+      const label = document.getElementById('strengthLabel');
+      if (!val) { wrapper.style.display = 'none'; return; }
+      wrapper.style.display = 'block';
+      let score = 0;
+      if (val.length >= 8) score++;
+      if (/[A-Z]/.test(val)) score++;
+      if (/[0-9]/.test(val)) score++;
+      if (/[^A-Za-z0-9]/.test(val)) score++;
+      const configs = [
+        { w: '25%', bg: '#ef4444', text: 'Weak', color: '#ef4444' },
+        { w: '50%', bg: '#f59e0b', text: 'Fair', color: '#f59e0b' },
+        { w: '75%', bg: '#3b82f6', text: 'Good', color: '#3b82f6' },
+        { w: '100%', bg: '#059669', text: 'Strong', color: '#059669' }
+      ];
+      const c = configs[score - 1] || configs[0];
+      fill.style.width = c.w;
+      fill.style.background = c.bg;
+      label.textContent = c.text + ' password';
+      label.style.color = c.color;
+    });
+
+    // Password match
+    document.getElementById('confirmPassword').addEventListener('input', function() {
+      const hint = document.getElementById('passwordMatchHint');
+      if (this.value === regPasswordInput.value) {
+        hint.textContent = '✓ Passwords match';
+        hint.style.color = '#059669';
+      } else {
+        hint.textContent = 'Passwords do not match';
+        hint.style.color = 'var(--ran-danger)';
+      }
+    });
+
+    // Summary box update
+    function updateSummary() {
+      const name = document.getElementById('fullName').value.trim();
+      const biz = document.getElementById('businessName').value.trim();
+      const mode = document.getElementById('businessModeInput').value;
+      if (name || biz || mode) {
+        document.getElementById('summaryBox').style.display = 'block';
+        document.getElementById('summaryContent').innerHTML = `
+          ${name ? '<div><i class="bi bi-person-fill me-1" style="color:var(--ran-primary);"></i><strong>' + name + '</strong></div>' : ''}
+          ${biz ? '<div><i class="bi bi-building-fill me-1" style="color:var(--ran-primary);"></i>' + biz + '</div>' : ''}
+          ${mode ? '<div><i class="bi bi-check-circle-fill me-1" style="color:var(--ran-primary);"></i>' + (mode === 'solo' ? 'Solo Mode' : 'Business Mode') + '</div>' : ''}
+        `;
+      }
+    }
+
+    // Watch mode selection for summary update
+    document.querySelectorAll('.mode-select-card').forEach(card => {
+      card.addEventListener('click', function() {
+        document.getElementById('modeError').style.display = 'none';
+        setTimeout(updateSummary, 100);
+      });
+    });
+
+    // Final submit
+    document.getElementById('registerForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const mode = document.getElementById('businessModeInput').value;
+      if (!mode) {
+        document.getElementById('modeError').style.display = 'block';
+        return;
+      }
+      const btn = document.getElementById('createAccountBtn');
+      btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status"></span> Creating your account...';
+      btn.disabled = true;
+      setTimeout(function() {
+        window.location.href = 'verify.html';
+      }, 1800);
+    });
+  </script>
+</body>
+</html>
